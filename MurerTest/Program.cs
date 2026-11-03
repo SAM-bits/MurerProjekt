@@ -1,0 +1,18 @@
+﻿using MurerProjekt.Model;
+
+Console.WriteLine("Hello, World!");
+
+Person person = new();
+
+person.IsSupervisor = 2007;
+person.FirstName = "saif";
+person.LastName = "Madie";
+person.Email = "123@.";
+person.PhoneNumber = "+25252525";
+person.Address = "Majengen 12";
+person.CityName = "Solrød Strand";
+person.PostCode = 4600;
+person.UserName = "SaifMadie";
+person.UserPassword = "asd1asd!S";
+person.UserPasswordConfirm = "asd1asd!S";
+Console.WriteLine(person);

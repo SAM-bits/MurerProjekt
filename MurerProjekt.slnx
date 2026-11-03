@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MurerProjekt/MurerProjekt.csproj" />
+  <Project Path="MurerProjektWeb/MurerProjektWeb.csproj" />
+  <Project Path="MurerTest/MurerTest.csproj" />
+</Solution>
