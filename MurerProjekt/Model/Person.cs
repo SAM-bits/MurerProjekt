@@ -16,6 +16,7 @@ namespace MurerProjekt.Model
         public string _address;
         public string _cityName;
         public int _postCode;
+        public DateOnly Age { get; set; }
         public string _userName;
         public string _userPassword;
         public string _userPasswordConfirm;
@@ -266,15 +267,16 @@ namespace MurerProjekt.Model
             }
 
             return $"Er adminstrator : {admin}\n" +
-                     $"Fornavn: {FirstName}\n" +
-                     $"Email: {Email}\n" +
-                     $"Telefon nummber: {PhoneNumber}\n" +
-                      $"Adresse: {Address}\n" +
-                     $"Bynavn: {CityName}\n" +
-                      $"Postnummer: {PostCode}\n" +
-                      $"Brugernavn: {UserName}\n" +
-                      $"Kodetordet: {UserPassword}\n" +
-                      $"Gentag kode: {UserPasswordConfirm}\n";
+                        $"Fornavn: {FirstName}\n" +
+                        $"Email: {Email}\n" +
+                        $"Telefon nummber: {PhoneNumber}\n" +
+                        $"Adresse: {Address}\n" +
+                        $"Bynavn: {CityName}\n" +
+                        $"Postnummer: {PostCode}\n" +
+                        $"Alder: {Age}\n" +
+                        $"Brugernavn: {UserName}\n" +
+                        $"Kodetordet: {UserPassword}\n" +
+                        $"Gentag kode: {UserPasswordConfirm}\n";
         }
     }
 }

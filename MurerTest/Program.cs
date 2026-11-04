@@ -12,6 +12,7 @@ person.PhoneNumber = "+25252525";
 person.Address = "Majengen 12";
 person.CityName = "Solrød Strand";
 person.PostCode = 4600;
+person.Age = new DateOnly(1990, 12, 14);
 person.UserName = "SaifMadie";
 person.UserPassword = "asd1asd!S";
 person.UserPasswordConfirm = "asd1asd!S";
