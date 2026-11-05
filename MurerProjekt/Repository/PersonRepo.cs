@@ -1,0 +1,80 @@
+﻿using Microsoft.Data.SqlClient;
+using MurerProjekt.Model;
+
+namespace MurerProjekt.Repository
+{
+    public class PersonRepo
+    {
+        public void Create(Person person)
+        {
+            DBConnector.ConnectToDB();
+
+            string sqlComm = @"Insert Into Murer.Person(IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,CityId,UserName,UserPassword,Age)
+                                Values (@IsSupervisor,@FirstName,@LastName,@Email,@PhoneNumber,@Adress,(select CityId from City where City.CityName like @CityName and City.PostCode =@PostCode ),
+                                @UserName,@UserPassword,@Age)";
+
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+
+            cmd.Parameters.AddWithValue(@"IsSupervisor", person.IsSupervisor);
+            cmd.Parameters.AddWithValue(@"FirstName", person.FirstName);
+            cmd.Parameters.AddWithValue(@"LastName", person.LastName);
+            cmd.Parameters.AddWithValue(@"Email", person.Email);
+            cmd.Parameters.AddWithValue(@"PhoneNumber", person.PhoneNumber);
+            cmd.Parameters.AddWithValue(@"Adress", person.Address);
+            cmd.Parameters.AddWithValue(@"CityName", person.CityName);
+            cmd.Parameters.AddWithValue(@"PostCode", person.PostCode);
+            cmd.Parameters.AddWithValue(@"Age", person.DateOfBirth);
+            cmd.Parameters.AddWithValue(@"UserName", person.UserName);
+            cmd.Parameters.AddWithValue(@"UserPassword", person.UserPassword);
+
+            if (cmd.ExecuteNonQuery() > 0)
+            {
+                Console.WriteLine("Bruger er oprettet !");
+            }
+
+            DBConnector.DisconnectToDB();
+        }
+
+        public List<Person> Read(int? id)
+        {
+            DBConnector.ConnectToDB();
+
+            string sqlComm = @"select IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,City.PostCode,UserName,UserPassword,Sum(DateDiff(MONTH,Age,GETDATE()))/12 as ActuelAge from Murer.Person
+                                inner join City on Murer.Person.CityId=City.CityId
+                                where Personid = @id
+                                group by IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,City.PostCode,UserName,UserPassword;";
+
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+            cmd.Parameters.AddWithValue(@"id", id);
+
+            SqlDataReader reader = cmd.ExecuteReader();
+
+            List<Person> personList = new();
+
+            while (reader.Read())
+            {
+                Person person = new();
+                person.IsSupervisor = reader.GetInt32(0);
+                person.FirstName = reader.GetString(1);
+                person.LastName = reader.GetString(2);
+                person.Email = reader.GetString(3);
+                person.PhoneNumber = reader.GetString(4);
+                person.Address = reader.GetString(5);
+                person.CityName = reader.GetString(6);
+                person.PostCode = reader.GetInt32(7);
+                person.UserName = reader.GetString(8);
+                person.UserPassword = reader.GetString(9);
+                person.Age = reader.GetInt32(10);
+
+                personList.Add(person);
+
+                Console.WriteLine(reader.GetInt32(0));
+            }
+
+            reader.Close();
+            DBConnector.DisconnectToDB();
+
+            return personList;
+        }
+    }
+}

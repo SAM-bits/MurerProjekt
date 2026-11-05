@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Net.Cache;
 using System.Text;
 
 namespace MurerProjekt.Model
@@ -16,7 +17,8 @@ namespace MurerProjekt.Model
         public string _address;
         public string _cityName;
         public int _postCode;
-        public DateOnly Age { get; set; }
+        public DateOnly DateOfBirth { get; set; }
+        public int Age { get; set; }
         public string _userName;
         public string _userPassword;
         public string _userPasswordConfirm;
@@ -257,17 +259,18 @@ namespace MurerProjekt.Model
         public override string ToString()
         {
             string admin = "";
-            if (IsSupervisor > 0)
+            if (IsSupervisor >= 1)
             {
                 admin = "Ja";
             }
-            if (IsSupervisor < 1)
+            if (IsSupervisor == 0)
             {
                 admin = "Nej";
             }
 
             return $"Er adminstrator : {admin}\n" +
                         $"Fornavn: {FirstName}\n" +
+                        $"Efternavn: {LastName}\n" +
                         $"Email: {Email}\n" +
                         $"Telefon nummber: {PhoneNumber}\n" +
                         $"Adresse: {Address}\n" +
@@ -275,8 +278,7 @@ namespace MurerProjekt.Model
                         $"Postnummer: {PostCode}\n" +
                         $"Alder: {Age}\n" +
                         $"Brugernavn: {UserName}\n" +
-                        $"Kodetordet: {UserPassword}\n" +
-                        $"Gentag kode: {UserPasswordConfirm}\n";
+                        $"Kodetordet: {UserPassword}\n";
         }
     }
 }
