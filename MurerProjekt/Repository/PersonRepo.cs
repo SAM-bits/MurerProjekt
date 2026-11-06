@@ -1,9 +1,10 @@
 ﻿using Microsoft.Data.SqlClient;
+using MurerProjekt.Interface;
 using MurerProjekt.Model;
 
 namespace MurerProjekt.Repository
 {
-    public class PersonRepo
+    public class PersonRepo : IPersonRepo
     {
         public void Create(Person person)
         {
@@ -35,18 +36,26 @@ namespace MurerProjekt.Repository
             DBConnector.DisconnectToDB();
         }
 
-        public List<Person> Read(int? id)
+        public List<Person> Read(int? id = 0, string? name = "null", string? phoneNubmer = "null")
         {
             DBConnector.ConnectToDB();
 
             string sqlComm = @"select IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,City.PostCode,UserName,UserPassword,Sum(DateDiff(MONTH,Age,GETDATE()))/12 as ActuelAge from Murer.Person
                                 inner join City on Murer.Person.CityId=City.CityId
-                                where Personid = @id
+                                where Personid = @Id or FirstName=@FirstName or PhoneNumber= @PhoneNumber
                                 group by IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,City.PostCode,UserName,UserPassword;";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
-            cmd.Parameters.AddWithValue(@"id", id);
 
+            cmd.Parameters.AddWithValue(@"Id", id);
+
+            cmd.Parameters.AddWithValue(@"FirstName", name);
+
+            cmd.Parameters.AddWithValue(@"PhoneNumber", phoneNubmer);
+
+            Console.WriteLine(id);
+            Console.WriteLine(name);
+            Console.WriteLine(phoneNubmer);
             SqlDataReader reader = cmd.ExecuteReader();
 
             List<Person> personList = new();

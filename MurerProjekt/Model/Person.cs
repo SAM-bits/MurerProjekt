@@ -259,7 +259,7 @@ namespace MurerProjekt.Model
         public override string ToString()
         {
             string admin = "";
-            if (IsSupervisor >= 1)
+            if (IsSupervisor == 1)
             {
                 admin = "Ja";
             }
@@ -268,7 +268,7 @@ namespace MurerProjekt.Model
                 admin = "Nej";
             }
 
-            return $"Er adminstrator : {admin}\n" +
+            return      $"Er adminstrator : {admin}\n" +
                         $"Fornavn: {FirstName}\n" +
                         $"Efternavn: {LastName}\n" +
                         $"Email: {Email}\n" +

@@ -28,3 +28,8 @@ select IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,C
 inner join City on Murer.Person.CityId=City.CityId
 where Personid = 1
 group by IsSupervisor,FirstName,LastName,Email,PhoneNumber,Address,City.CityName,City.PostCode,UserName,UserPassword;
+
+
+
+select * from Murer.Person 
+where Personid=0 or FirstName = 'Saif' or PhoneNumber =null 

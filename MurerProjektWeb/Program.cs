@@ -1,7 +1,16 @@
+using MurerProjekt.Interface;
+using MurerProjekt.Repository;
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddScoped<IPersonRepo, PersonRepo>();
+
+
+
 
 var app = builder.Build();
 

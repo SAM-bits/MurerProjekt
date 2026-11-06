@@ -1,4 +1,26 @@
 ﻿@page
 @model MurerProjektWeb.Pages.TestOnly.PersonCreaterModel
+
 @{
+
+}
+
+
+	
+
+
+<form method="post" asp-page-handler="OnPostSearch">
+
+	<input asp-for="PersonId" placeholder="Søg efter navn..." />
+
+	<button type="submit">Søg</button>
+
+</form>
+
+
+@foreach (MurerProjekt.Model.Person person in Model.PersonList)
+{
+	
+	<pre>@person</pre>
+
 }

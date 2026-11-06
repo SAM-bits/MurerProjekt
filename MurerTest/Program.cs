@@ -19,12 +19,12 @@ Console.WriteLine("Hello, World!");
 //person.UserPasswordConfirm = "asd1asd!S";
 //Console.WriteLine(person);
 
-PersonRepo user = new();
+IPersonRepo user = new();
 //user.Create(person);
 
-user.Read(1);
+user.Read(0,"Saif");
 
-foreach (Person person in user.Read(1))
+foreach (Person person in user.Read(0, "Saif"))
 {
     Console.WriteLine(person);
 }
