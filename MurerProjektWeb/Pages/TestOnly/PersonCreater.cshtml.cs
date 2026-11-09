@@ -16,17 +16,15 @@ namespace MurerProjektWeb.Pages.TestOnly
         }
 
         [BindProperty]
-        public string? FirstName { get; set; }
-        [BindProperty]
-        public string? PhoneNumber { get; set; }
-        [BindProperty]
-        public int? PersonId { get; set; }
+        public string SearchOption { get; set; }
+
 
         public List<Person> PersonList { get; set; } = new();
 
         public void OnPostSearch()
         {
-            PersonList=  _person.Read(PersonId, FirstName, PhoneNumber);
+
+            PersonList=  _person.Read(SearchOption);
 
         }
 

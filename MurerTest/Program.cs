@@ -1,4 +1,5 @@
-﻿using MurerProjekt.Model;
+﻿using MurerProjekt.Interface;
+using MurerProjekt.Model;
 using MurerProjekt.Repository;
 
 Console.WriteLine("Hello, World!");
@@ -19,12 +20,20 @@ Console.WriteLine("Hello, World!");
 //person.UserPasswordConfirm = "asd1asd!S";
 //Console.WriteLine(person);
 
-IPersonRepo user = new();
-//user.Create(person);
+PersonRepo user = new();
+////user.Create(person);
 
-user.Read(0,"Saif");
+//user.Read(0,"Saif");
 
-foreach (Person person in user.Read(0, "Saif"))
+//foreach (Person person in user.Read(0, "Saif"))
+//{
+//    Console.WriteLine(person);
+//}
+
+
+List<Person> persons = user.Read("saif");
+
+foreach (Person person in persons)
 {
     Console.WriteLine(person);
 }

@@ -9,9 +9,10 @@
 	
 
 
-<form method="post" asp-page-handler="OnPostSearch">
+<form method="post" asp-page-handler="Search">
 
-	<input asp-for="PersonId" placeholder="Søg efter navn..." />
+	<input asp-for="SearchOption" placeholder="Søg efter navn,id eller tlf nr." />
+
 
 	<button type="submit">Søg</button>
 
