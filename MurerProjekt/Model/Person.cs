@@ -9,7 +9,8 @@ namespace MurerProjekt.Model
     public class Person
     {
         public int PersonId { get; set; }
-        public int _isSupervisor;
+        public int _isAdmin;
+        public int _isEmployee;
         public string _firstName;
         public string _lastName;
         public string _email;
@@ -27,19 +28,37 @@ namespace MurerProjekt.Model
         /// properties
         /// </summary>
 
-        public int IsSupervisor
+        public int IsEmployee
         {
-            get { return _isSupervisor; }
+            get { return _isEmployee; }
+            set
+            {
+                if (value == 1990)
+                {
+                    _isEmployee = 1;
+                }
+                else
+                {
+                    _isEmployee = 0;
+                }
+                _isEmployee = value;
+            }
+        }
+
+        public int IsAdmin
+        {
+            get { return _isAdmin; }
             set
             {
                 if (value == 2007)
                 {
-                    _isSupervisor = 1;
+                    _isAdmin = 1;
                 }
                 else
                 {
-                    _isSupervisor = 0;
+                    _isAdmin = 0;
                 }
+                _isAdmin = value;
             }
         }
 
@@ -163,9 +182,9 @@ namespace MurerProjekt.Model
             get { return _postCode; }
             set
             {
-                if (value > 10000 && value > 0000)
+                if (value > 9999 && value > 0000)
                 {
-                    throw new ArgumentException("Post nummer har 3-4 cifre prøv igen, prøv igen . ");
+                    throw new ArgumentException("Post nummer har 3-4 cifre , prøv igen . ");
                 }
                 _postCode = value;
             }
@@ -259,16 +278,25 @@ namespace MurerProjekt.Model
         public override string ToString()
         {
             string admin = "";
-            if (IsSupervisor == 1)
+            string employee = "";
+            if (IsAdmin > 0)
             {
                 admin = "Ja";
             }
-            if (IsSupervisor == 0)
+            if (IsAdmin < 1)
             {
                 admin = "Nej";
             }
-
-            return      $"Er adminstrator : {admin}\n" +
+            if (IsEmployee > 0)
+            {
+                employee = "Ja";
+            }
+            if (IsEmployee < 1)
+            {
+                employee = "Nej";
+            }
+            return $"Er adminstrator : {admin}\n" +
+                        $"Er Medarbejder : {employee}\n" +
                         $"Fornavn: {FirstName}\n" +
                         $"Efternavn: {LastName}\n" +
                         $"Email: {Email}\n" +
