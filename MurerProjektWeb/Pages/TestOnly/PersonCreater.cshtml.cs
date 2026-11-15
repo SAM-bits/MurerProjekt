@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MurerProjekt.Interface;
 using MurerProjekt.Model;
 using MurerProjekt.Repository;
 
@@ -8,24 +7,21 @@ namespace MurerProjektWeb.Pages.TestOnly
 {
     public class PersonCreaterModel : PageModel
     {
-        private  IPersonRepo _person;
+        private readonly IPersonRepo _admin;
 
         public PersonCreaterModel(IPersonRepo person)
         {
-            _person = person;
+            _admin = person;
         }
 
         [BindProperty]
         public string SearchOption { get; set; }
 
-
         public List<Person> PersonList { get; set; } = new();
 
         public void OnPostSearch()
         {
-
-            PersonList=  _person.Read(SearchOption);
-
+            PersonList = _admin.ReadAdmin(SearchOption);
         }
 
         public void OnGet()

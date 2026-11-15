@@ -15,13 +15,20 @@ namespace MurerProjekt.Enum
         KingspanIsolering,
 
         //Mørtel
-        MortelType,
+        Bakkemortel,
+
+        //Funktionsmørtel
+
+        FunktionsMortel,
 
         //Cement
         CementType,
 
         //Murerfolie
         MurerFolieType,
+
+        //Murerpap
+        MurerPapType,
 
         //Studsventil
         StudsventilType,
@@ -30,7 +37,7 @@ namespace MurerProjekt.Enum
         TjearType,
 
         //MurerSlidværktøj
-        OpmuringsVearktøjSlid,
+        OpmuringsVearktojSlid,
 
         //Pressninger
         Pressninger,
@@ -43,5 +50,11 @@ namespace MurerProjekt.Enum
 
         //Filtsning materialer
         Filtsning,
+
+        //lægter og lister
+        HobbyListerOgLægter,
+
+        //Musten
+        Mursten
     }
 }

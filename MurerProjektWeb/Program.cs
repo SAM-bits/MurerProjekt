@@ -1,16 +1,22 @@
-using MurerProjekt.Interface;
+using MurerProjekt.Model;
 using MurerProjekt.Repository;
-
-
+using MurerProjekt.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-builder.Services.AddScoped<IPersonRepo, CreaterRepo>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(config);
 
+builder.Services.AddAuthorization();
 
-
+builder.Services.AddScoped<IPersonRepo, PersonRepo>();
+builder.Services.AddScoped<MaterialsRepo>();
+builder.Services.AddScoped<ProjectHouse>();
+builder.Services.AddScoped<AmountRegister>();
+builder.Services.AddScoped<AmountService>();
+builder.Services.AddScoped<ProjektHouseRepo>();
 
 var app = builder.Build();
 
@@ -18,7 +24,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -26,10 +31,18 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseSession();
+
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
 app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+
+void config(SessionOptions option)
+{
+    option.IdleTimeout = TimeSpan.FromMinutes(1);
+}

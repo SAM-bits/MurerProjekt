@@ -9,20 +9,20 @@ namespace MurerProjekt.Model
     public class Person
     {
         public int PersonId { get; set; }
-        public int _isAdmin;
-        public int _isEmployee;
-        public string _firstName;
-        public string _lastName;
-        public string _email;
-        public string _phoneNumber;
-        public string _address;
-        public string _cityName;
-        public int _postCode;
+        private int _isAdmin;
+        private int _isEmployee;
+        private string _firstName;
+        private string _lastName;
+        private string _email;
+        private string _phoneNumber;
+        private string _address;
+        private string _cityName;
+        private int _postCode;
         public DateOnly DateOfBirth { get; set; }
         public int Age { get; set; }
-        public string _userName;
-        public string _userPassword;
-        public string _userPasswordConfirm;
+        private string _userName;
+        private string _userPassword;
+        private string _userPasswordConfirm;
 
         /// <summary>
         /// properties
@@ -41,7 +41,6 @@ namespace MurerProjekt.Model
                 {
                     _isEmployee = 0;
                 }
-                _isEmployee = value;
             }
         }
 
@@ -58,7 +57,6 @@ namespace MurerProjekt.Model
                 {
                     _isAdmin = 0;
                 }
-                _isAdmin = value;
             }
         }
 

@@ -14,27 +14,17 @@ namespace MurerProjekt.Model
         public bool IsEtageHus { get; set; }
 
         //Mursten
-        public string? SelectedMurstenPris { get; set; }
 
         //isolering Kingspan
         public bool IsKingspan { get; set; }
 
-        public double AmountOfKingspan { get; set; }
-        public string? SelectedKingspan { get; set; }
-
         //isolering Glasuld
         public bool IsGlasuld { get; set; }
-
-        public double AmountOfGlasuld { get; set; }
-        public string? SelectedGlasuld { get; set; }
 
         //fals isolering
         public bool IsFalsIsolering { get; set; }
 
         //public bool IsFalsIsoleringFalse { get; set; }
-        public double AmountOfFalsIsolering { get; set; }
-
-        public string? SelectedFalsIsolering { get; set; }
 
         //overlægger
         public int AmountOfDobbleOverlægger { get; set; }
@@ -44,20 +34,10 @@ namespace MurerProjekt.Model
         //sålbænk
         public bool IsSkifer { get; set; }
 
-        public double AmountOfSkifer { get; set; }
-
         public bool IsRulleSkifter { get; set; }
-        public double AmountOfRulleSkifter { get; set; }
 
         //Ekstra arbejde
-        public bool IsMountFlamingo { get; set; }
-
-        public int AmountOfWindows { get; set; }
-
         public bool IsCleaned { get; set; }
-
-        //Mørtel
-        public bool IsBakkeMortel { get; set; }
 
         //Gavl tillæg
         public bool IsGavl { get; set; }
@@ -76,10 +56,6 @@ namespace MurerProjekt.Model
 
         //filtsning tillæg
         public bool IsFilts { get; set; }
-
-        public double AmountOfFilts { get; set; }
-
-        public string? SelectedFilts { get; set; }
 
         //kvaderhjørne tillæg
         public bool IskvaderHjorner { get; set; }

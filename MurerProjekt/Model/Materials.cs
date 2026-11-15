@@ -17,12 +17,12 @@ namespace MurerProjekt.Model
         public double _width_mm;
         public double _height_mm;
         public double _weight;
-        public float _lamda;
+        public double _lamda;
         public string _store;
-        public float _amountPerM2;
+        public double _amountPerM2;
 
         //Double
-        public float Lambda
+        public double Lambda
         {
             get { return _lamda; }
             set
@@ -115,7 +115,7 @@ namespace MurerProjekt.Model
             }
         }
 
-        public float AmountPerM2
+        public double AmountPerM2
         {
             get { return _amountPerM2; }
             set
@@ -187,7 +187,7 @@ namespace MurerProjekt.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    _color = "Farven er ukendt";
+                    _color = "Farven er ikke angivet";
                 }
                 else
                 {
@@ -213,7 +213,7 @@ namespace MurerProjekt.Model
                 $"Pris : {Price}\n" +
                 $"Farve : {Color}\n" +
                 $"Butik : {Store}\n" +
-                $"Antal m2 pr enhed : {AmountPerM2}\n" +
+                $"Antal m² pr enhed : {AmountPerM2}\n" +
                 $"Vægt : {Weight_KG} KG \n";
         }
     }
