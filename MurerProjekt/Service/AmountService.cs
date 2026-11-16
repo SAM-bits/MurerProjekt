@@ -14,9 +14,10 @@ namespace MurerProjekt.Service
         private readonly Materials _materials;
         private readonly MaterialsRepo _getItemNumber;
         private readonly ProjectHouse _projectHouse;
-        private readonly Addition _addition;
+        private readonly AdditionRepo _addition;
+        
 
-        public AmountService(MaterialsRepo getItemNumber, ProjectHouse project, Addition addition)
+        public AmountService(MaterialsRepo getItemNumber, ProjectHouse project, AdditionRepo addition)
         {
             _getItemNumber = getItemNumber;
             _projectHouse = project;
@@ -203,15 +204,34 @@ namespace MurerProjekt.Service
         #endregion Cement sektion
 
         #region Husets højde og stillads
-
-        public double AmountOfHouseHeight(ProjectHouse amount)
+        public decimal GetStilladsPriceFromHouseHeight(ProjectHouse amount)
         {
-            double result = 0;
-
-            if (amount.HouseHeight > 4)
+            string stillads = "";
+            double hojde = amount.HouseHeight;
+            decimal price = 0;
+            if (hojde >= 3 && hojde < 4)
             {
-                result = _addition.Stilladstillaeg;
+                stillads = "Stillads3m";
             }
+            if (hojde >= 4 && hojde < 5)
+            {
+                stillads = "Stillads4m";
+            }
+            if (hojde >= 5 && hojde < 6)
+            {
+                stillads = "Stillads5m";
+            }
+            if (hojde >= 6 && hojde < 7)
+            {
+                stillads = "Stillads6m";
+            }
+            if (hojde >= 7)
+            {
+                stillads = "KontaktFirma";
+            }
+            price = _addition.ReadByAdditionIdPriceOnly(stillads);
+
+            return price;
         }
 
         #endregion Husets højde og stillads

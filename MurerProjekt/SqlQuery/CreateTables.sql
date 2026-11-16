@@ -68,11 +68,16 @@ BrickPrice float ,
 
 );
 
-Alter table Murer.AdditionRegister
-add  AdditionId NvarChar(50) foreign key (AdditionId) references Murer.Addition (AdditionId)
+Alter table Murer.AmountRegister
+add  HouseHeight Float
 select * from murer.AmountRegister
 
+select * from Murer.AmountRegister
+select * from Murer.AdditionRegister
 
+
+alter table Murer.AdditionRegister 
+drop column HouseHeight
 
 alter table Murer.Addition 
 drop column AmounterRegisterId

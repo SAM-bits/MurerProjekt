@@ -1,17 +1,30 @@
 ﻿DELETE FROM Murer.Person; DBCC CHECKIDENT ('Murer.Person', RESEED, 0);	
-
-
-
-
 DELETE FROM Murer.Materials ; DBCC CHECKIDENT ('Murer.Materials', RESEED, 0);	
 
+
+
+-- vis alle 
 select * from Murer.AmountRegister
 select * from Murer.ProjectHouse
 select * from Murer.Materials
 select * from Murer.Person
+select * from Murer.Addition
+select * from Murer.AdditionRegister
 
 
 
+select AdditionPrice from Murer.Addition
+where AdditionId='Stillads3m'
+
+
+insert into Murer.AdditionRegister(AmountRegisterId,AdditionId)
+values(1,'BakkeMortelOpmuringTillaeg')
+
+update Murer.Addition
+set AdditionPrice = 3501
+where AdditionId = 'BakkeMortelOpmuringTillaeg'
+
+exec sp_rename 'Murer.AdditionRegister.AdditionRegister','AdditionRegisterId','column'
 
 
 

@@ -6,6 +6,8 @@ namespace MurerProjekt.Model
 {
     public class AdditionsInput
     {
+
+
         //hus type
         public bool IsParcelHus { get; set; }
 
@@ -91,5 +93,7 @@ namespace MurerProjekt.Model
 
         public double AmoutOfMurfolie { get; set; }
         public string? SelectedMurfolie { get; set; }
+
+
     }
 }

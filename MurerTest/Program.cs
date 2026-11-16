@@ -9,12 +9,37 @@ ProjektHouseRepo opretProjekt = new();
 MaterialsRepo materialss = new();
 Materials materials = new();
 MaterialsRepo materialsCreater = new();
+AdditionRepo getPrice = new();
 
-AmountService amount = new(materialss, test);
 
-double price = amount.BakkeMortelPrice("318721", 2580);
+
+string stillads = "";
+double hojde = 7;
+decimal price = 0;
+if (hojde >= 3 && hojde < 4)
+{
+    stillads = "Stillads3m";
+}
+if (hojde >= 4 && hojde < 5)
+{
+    stillads = "Stillads4m";
+}
+if (hojde >= 5 && hojde < 6)
+{
+    stillads = "Stillads5m";
+}
+if (hojde >= 6 && hojde < 7)
+{
+    stillads = "Stillads6m";
+}
+if ( hojde >= 7)
+{
+    stillads = "KontaktFirma";
+}
+price = getPrice.ReadByAdditionIdPriceOnly(stillads);
 
 Console.WriteLine(price);
+Console.WriteLine(stillads);
 
 //materialsCreater.ReadType(15);
 

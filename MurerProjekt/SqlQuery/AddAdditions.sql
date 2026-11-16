@@ -25,8 +25,8 @@ VALUES
 ('EnkeltOverlaegger', 208),
 
 -- Sålbænke
-('SaalbaenkSkiferPrMeter', 280),
-('SaalbaenkOpmuringPrMeter', 350),
+('SaalbaenkSkiferPrMeter', 120),
+('SaalbaenkOpmuringPrMeter', 272),
 
 -- Opsætninger
 ('FalsIsolering', 2500),
@@ -68,3 +68,14 @@ VALUES
 
 -- Isolering glasuld
 ('Glasuld', 0);
+
+--StilladsTillæg
+INSERT INTO Murer.Addition (AdditionId, AdditionPrice)
+VALUES
+('Stillads4m',40000),
+('Stillads5m',60000),
+('Stillads6m',70000);
+
+INSERT INTO Murer.Addition (AdditionId, AdditionPrice)
+VALUES
+('KontaktFirma',0);

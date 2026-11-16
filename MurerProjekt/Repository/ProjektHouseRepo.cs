@@ -12,7 +12,25 @@ namespace MurerProjekt.Repository
         {
             DBConnector.ConnectToDB();
 
-            string sqlComm = @"Insert into Murer.ProjectHouse (Name,LenghtOfHouse,HouseOverallM2,AmountOfWindowsM2,AmountOfDoorsM2,PersonId)
+            string sqlComm = @"Insert into Murer.ProjectHouse (
+                            Name,
+                            LenghtOfHouse,
+                            HouseOverallM2,
+                            AmountOfWindowsM2,
+                            AmountOfDoorsM2,
+                            PersonId,
+                            HouseHeight,)
+                            
+                                
+                            
+                                    
+                            
+                                                        
+                                
+                            
+                                    
+                            
+                            
                             Output inserted.ProjectHouseId
             values (@Name,@LenghtOfHouse,@HouseOverallM2,@AmountOfWindowsM2,@AmountOfDoorsM2,@PersonId)";
 
