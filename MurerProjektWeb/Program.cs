@@ -19,8 +19,11 @@ builder.Services.AddScoped<AmountService>();
 builder.Services.AddScoped<ProjektHouseRepo>();
 builder.Services.AddScoped<AdditionsInput>();
 builder.Services.AddScoped<Addition>();
+builder.Services.AddScoped<AdditionRepo>();
 builder.Services.AddScoped<AdditionRegister>();
 builder.Services.AddScoped<AdditionRegisterRepo>();
+builder.Services.AddScoped<ProjectHouseChoicesRepo>();
+builder.Services.AddScoped<ProjectHouseChoices>();
 
 var app = builder.Build();
 

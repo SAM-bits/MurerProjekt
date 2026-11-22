@@ -58,7 +58,7 @@ DELETE FROM Murer.ProjectHouse ; DBCC CHECKIDENT ('Murer.ProjectHouse', RESEED, 
 
 
 
-
+--- opret flere værdier her.
 Create Table Murer.AmountRegister
 (
 AmounterRegisterId int primary key identity,
@@ -68,9 +68,62 @@ BrickPrice float ,
 
 );
 
+
+
+
 Alter table Murer.AmountRegister
-add  HouseHeight Float
+add StilladsGavlOnly decimal(10,2)
+
+
+
 select * from murer.AmountRegister
+
+
+
+CREATE TABLE Murer.ProjectHouseChoices
+(
+    ProjectHouseChoicesId INT PRIMARY KEY identity,
+
+    -- Husets valg
+    IsUdhaeng BIT NOT NULL DEFAULT 0,
+    HasGavl BIT NOT NULL DEFAULT 0,
+    IsKingSpan BIT NOT NULL DEFAULT 0,
+    IsGlasuld BIT NOT NULL DEFAULT 0,
+    IsFugningDoorWindows BIT NOT NULL DEFAULT 0,
+    IsGesims BIT NOT NULL DEFAULT 0,
+    IsSojler BIT NOT NULL DEFAULT 0,
+    IsKvader BIT NOT NULL DEFAULT 0,
+    HasSkraldspandSkjuler BIT NOT NULL DEFAULT 0,
+    HasCarlsberg BIT NOT NULL DEFAULT 0,
+    IsSkifer BIT NOT NULL DEFAULT 0,
+    IsRulleSkifte BIT NOT NULL DEFAULT 0,
+
+    -- Fugetyper
+    IsbrandteFuge BIT NOT NULL DEFAULT 0,
+    IsfladskaarenFuge BIT NOT NULL DEFAULT 0,
+    IsHamborgFuge BIT NOT NULL DEFAULT 0,
+    IsHulFuge BIT NOT NULL DEFAULT 0,
+    IsIndadkeletFuge BIT NOT NULL DEFAULT 0,
+    IsRygFuge BIT NOT NULL DEFAULT 0,
+    IsSkrabeFuge BIT NOT NULL DEFAULT 0,
+    IsTilbageliggendeFuge BIT NOT NULL DEFAULT 0,
+    IsTrykketFuge BIT NOT NULL DEFAULT 0,
+    IsVandfaldsFuge BIT NOT NULL DEFAULT 0
+);
+
+exec sp_help 'Murer.ProjectHouseChoices'
+
+update Murer.ProjectHouseChoices
+set IsFilt=0
+where PersonId = 7
+
+alter table Murer.ProjectHouseChoices
+add IsFilt BIT Default 0
+
+alter table Murer.ProjectHouseChoices
+drop column IsFilt 
+
+
 
 select * from Murer.AmountRegister
 select * from Murer.AdditionRegister

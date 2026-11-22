@@ -1,5 +1,6 @@
 ﻿DELETE FROM Murer.Person; DBCC CHECKIDENT ('Murer.Person', RESEED, 0);	
 DELETE FROM Murer.Materials ; DBCC CHECKIDENT ('Murer.Materials', RESEED, 0);	
+DELETE FROM Murer.ProjectHouseChoices ; DBCC CHECKIDENT ('Murer.ProjectHouseChoices', RESEED, 0);	
 
 
 
@@ -9,7 +10,149 @@ select * from Murer.ProjectHouse
 select * from Murer.Materials
 select * from Murer.Person
 select * from Murer.Addition
+select * from Murer.ProjectHouseChoices
+ 
+update Murer.ProjectHouseChoices
+set AmountOfWindows=20
+where ProjectHouseChoicesId = 15
+
+update Murer.Addition
+set AdditionPrice = 180
+where AdditionId = 'SaalbaenkSkiferPrMeter'
+
+Update Murer.Materials
+set Price=235
+where MaterialsId = 35
+
+alter table Murer.ProjectHouse
+add WindowsLenght1 Float default 0 ;
+
+ALTER TABLE Murer.ProjectHouseChoices
+alter column AmountOfWindows int 
+
+select * from Murer.ProjectHouseChoices where PersonId=@personId and ProjectHouseChoicesId=@choiceId 
+
+
+update Murer.ProjectHouseChoices
+set IsUdhaeng=1 , HasGavl = 1 , IsKingSpan = 0 , IsGlasuld = 1 , IsFugningDoorWindows = 1 ,IsKvader = 1, IsGesims = 0 , IsSojler = 1 , HasCarlsberg = 1 , HasDoubleOverLigger = 0 , IsSkifer = 0 , IsRulleSkifte = 1 , IsHulFuge = 1 , IsLoberforbandt1 = 1 , IsFilt = 0 
+where PersonId = 7 and ProjectHouseChoicesId = 10 
+
+
+
+
+delete Murer.ProjectHouse 
+where ProjectHouseId=52
+
+
+
+Select ProjectHouseId,
+                            Name,
+                            LenghtOfHouse,
+                            HouseOverallM2,
+                            AmountOfWindowsM2,
+                            AmountOfDoorsM2,
+                            
+                            HouseHeight,
+                            AmountWindowSaalBaenk,
+                            AmountOfSpidsGavl,
+                            AmountOfUdhaengGavl,
+                            HeightOfGavl,
+                            AmountOfSojler ,
+                            AmountOfHjorner,
+                            AmountOfCarlsberg,
+                            AmountOfDoubleOverligger,
+                            HeightOfSojler
+
+                            from Murer.ProjectHouse
+                            where PersonId = 1  and ProjectHouseId=1 
+
+
+
+insert into Murer.ProjectHouse(Name,LenghtOfHouse,HouseOverallM2,ProjectHouseChoicesId,PersonId)
+values ('TestChoise',111,17,1,1)
+
+insert into Murer.ProjectHouseChoices(IsUdhaeng,HasGavl,IsKingSpan,IsGlasuld)
+values (1,1,0,1)
+
+Alter table Murer.ProjectHouse
+add HeightOfSojler float ;
+
+
+select * from Murer.ProjectHouseChoices where PersonId=7 
+
+SELECT ChoiceValue AS ValuePicked
+FROM Murer.ProjectHouseChoices
+UNPIVOT
+(ChoiceValue FOR ChoiceName IN
+(
+    IsUdhaeng,
+    HasGavl,
+    IsKingSpan,
+    IsGlasuld,
+    IsFugningDoorWindows,
+    IsGesims,
+    IsSojler,
+    IsKvader,
+    HasSkraldspandSkjuler,
+    HasCarlsberg,
+    IsSkifer,
+    IsRulleSkifte,
+    IsFilt,
+
+    -- Fugetyper
+    IsbrandteFuge,
+    IsfladskaarenFuge,
+    IsHamborgFuge,
+    IsHulFuge,
+    IsIndadkeletFuge,
+    IsRygFuge,
+    IsSkrabeFuge,
+    IsTilbageliggendeFuge,
+    IsTrykketFuge,
+    IsVandfaldsFuge,
+
+    -- Forbandt
+    IsKrydsforbandt,
+    IsLoberforbandt1,
+    IsLoberforbandt2,
+    Is1_4StensforbandtA,
+    Is1_4StensforbandtB,
+    Is1_2Stensforbandt,
+    IsBlokforbandt
+)) AS ShowPickedValue
+WHERE ChoiceValue between 0 and 1  and personid =7
+
+
+
+--sletning sektion 
+alter table Murer.AmountRegister
+drop column HouseHeight
+
+
+
+
 select * from Murer.AdditionRegister
+ 
+
+ EXEC sp_help 'Murer.ProjectHouse';
+
+
+
+SELECT
+    COLUMN_NAME,
+    DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'Murer'
+AND TABLE_NAME = 'ProjectHouse';
+
+
+
+
+
+
+
+
+
 
 
 
@@ -51,11 +194,36 @@ update murer.Materials
 set name='Mursten rød Blødstrøgne'
 where materialsid = 30
 
-select * from Murer.MaterialsType
+select * from Murer.Materials
 
 
 insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
-values (4,'FunktionsMørtel 2MPa','1050',2,'Grå',0,0,0,1,'Bygma',70)
+values (17,'RIO Sålbænk1210','68202164592',170,'Sort',1210,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk1330','68202164593',190,'Sort',1330,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk1450','68202164594',215,'Sort',1450,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk1550','68202164595',215,'Sort',1550,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk1800','68202164597',270,'Sort',1800,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk2000','68202164599',300,'Sort',2000,150,0,0,'Stark',0)
+
+insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
+values (17,'RIO Sålbænk2200','68202164600',300,'Sort',2200,150,0,0,'Stark',0)
+
+update Murer.Materials
+set Price = 331
+where MaterialsId = 38
+
+
+
 
 insert into Murer.Materials (MaterialsType,Name,ItemNumber,Price,Color,Lenght_mm,Width_mm,Height_mm,Weight_kg,Store,AmountPerM2)
 values (0,'IsoOver200','2333264',269,'Yellow',2000,1810,190,5,'Bygma',1.9)

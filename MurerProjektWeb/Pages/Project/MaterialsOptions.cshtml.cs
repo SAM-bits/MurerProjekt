@@ -23,12 +23,6 @@ namespace MurerProjektWeb.Pages.Project
             _project = project;
         }
 
-        #region Bools
-
-        public bool IsMortel = false;
-
-        #endregion Bools
-
         public List<Materials> Materials { get; set; } = new();
 
         #region BindProperty Sektion
@@ -68,6 +62,35 @@ namespace MurerProjektWeb.Pages.Project
 
         public double CementAmount { get; set; }
 
+        //skifer
+        public double SkiferPriceAddition { get; set; }
+
+        public double AmountOfSkiferMeter { get; set; }
+        public double SkiferPriceMaterials { get; set; }
+
+        //stillads
+        public double HouseHeightForStillads { get; set; }
+
+        public double GetPriceForStillads { get; set; }
+
+        #region PersonId and ProjectId From Session
+
+        public int? PersonId()
+        {
+            int test = 7;
+            int? personId = HttpContext.Session.GetInt32("LoggedId");
+            return test;
+        }
+
+        public int? ProjectId()
+        {
+            int test = 57;
+            int? ProjectId = HttpContext.Session.GetInt32("ProjectId");
+            return test;
+        }
+
+        #endregion PersonId and ProjectId From Session
+
         #endregion
         //Mursten
 
@@ -77,11 +100,9 @@ namespace MurerProjektWeb.Pages.Project
 
         public void OnPostBrickAmount()
         {
-            int? id = HttpContext.Session.GetInt32("LoggedId");
-            int? projectId = HttpContext.Session.GetInt32("ProjectId");
             Materials = _materials.ReadType(15);
 
-            BrickAmount = _amount.AmountOfBrickByM2(_project.Read(id, projectId));
+            BrickAmount = _amount.AmountOfBrickByM2(_project.Read(PersonId(), ProjectId()));
 
             if (BrickItemNumber != null)
             {
@@ -90,23 +111,15 @@ namespace MurerProjektWeb.Pages.Project
 
             if (BrickAmount > 0 && BrickPrice > 0)
             {
-                _amount.AddBrickAmountPriceDB(id, BrickAmount, BrickPrice);
+                _amount.AddBrickAmountPriceDB(PersonId(), BrickAmount, BrickPrice);
             }
-
-            Console.WriteLine("Du er i opret projekt ");
-            Console.WriteLine($"id = {id}");
-            Console.WriteLine($"projekt id  = {projectId}");
-            Console.WriteLine($"antal sten   = {BrickAmount}");
-            Console.WriteLine($"sten pris   = {BrickPrice}");
         }
 
         public void OnPostBakkeMortel()
         {
-            int? id = HttpContext.Session.GetInt32("LoggedId");
-            int? projectId = HttpContext.Session.GetInt32("ProjectId");
             Materials = _materials.ReadType(3);
 
-            BakkeMortelAmount = _amount.AmountOfBakkeMortelByM2(_project.Read(id, projectId));
+            BakkeMortelAmount = _amount.AmountOfBakkeMortelByM2(_project.Read(PersonId(), ProjectId()));
 
             if (BakkeMortelItemNumber != null)
             {
@@ -115,25 +128,15 @@ namespace MurerProjektWeb.Pages.Project
             if (BakkeMortelAmount > 0 && BakkeMortelPrice > 0)
             {
                 HttpContext.Session.SetInt32("IsCement", 1);
-                _amount.AddBakkeMortelAmountPriceDB(id, BakkeMortelAmount, BakkeMortelPrice);
+                _amount.AddBakkeMortelAmountPriceDB(PersonId(), BakkeMortelAmount, BakkeMortelPrice);
             }
-
-            Console.WriteLine("Du er i opret projekt ");
-            Console.WriteLine($"id = {id}");
-            Console.WriteLine($"projekt id  = {projectId}");
-            Console.WriteLine($"itemnumber   = {BakkeMortelItemNumber}");
-
-            Console.WriteLine($"antal Mørtel   = {BakkeMortelAmount}");
-            Console.WriteLine($"Mørtel pris   = {BakkeMortelPrice}");
         }
 
         public void OnPostCement()
         {
-            int? id = HttpContext.Session.GetInt32("LoggedId");
-            int? projectId = HttpContext.Session.GetInt32("ProjectId");
             Materials = _materials.ReadType(5);
 
-            CementAmount = _amount.AmountOfMortelCementByM2(_project.Read(id, projectId));
+            CementAmount = _amount.AmountOfMortelCementByM2(_project.Read(PersonId(), ProjectId()));
 
             if (CementItemNumber != null)
             {
@@ -142,33 +145,32 @@ namespace MurerProjektWeb.Pages.Project
 
             if (CementAmount > 0 && CementPrice > 0)
             {
-                _amount.AddCementPriceDB(id, CementAmount, CementPrice);
+                _amount.AddCementPriceDB(PersonId(), CementAmount, CementPrice);
             }
         }
 
         public void OnPostFunktionsMortel()
         {
-            int? id = HttpContext.Session.GetInt32("LoggedId");
-            int? projectId = HttpContext.Session.GetInt32("ProjectId");
             Materials = _materials.ReadType(4);
-
-            FunktionsMortelAmount = _amount.AmountOfFunktionsMortel(_project.Read(id, projectId));
-
+            FunktionsMortelAmount = _amount.AmountOfFunktionsMortel(_project.Read(PersonId(), ProjectId()));
             if (FunktionsMortelItemNumber != null)
             {
                 FunktionsMortelPrice = _amount.FunktionsMortelPrice(FunktionsMortelItemNumber, FunktionsMortelAmount);
             }
             if (FunktionsMortelAmount > 0 && FunktionsMortelPrice > 0)
             {
-                _amount.AddFunktionsMortelPriceDB(id, FunktionsMortelAmount, FunktionsMortelPrice);
+                _amount.AddFunktionsMortelPriceDB(PersonId(), FunktionsMortelAmount, FunktionsMortelPrice);
             }
+        }
 
-            Console.WriteLine("Du er i opret projekt ");
-            Console.WriteLine($"id = {id}");
-            Console.WriteLine($"projekt id  = {projectId}");
-            Console.WriteLine($"itemnumber   = {FunktionsMortelItemNumber}");
-            Console.WriteLine($"antal Mørtel   = {FunktionsMortelAmount}");
-            Console.WriteLine($"Mørtel pris   = {FunktionsMortelPrice}");
+        public void OnPostSkifer()
+        {
+            AmountOfSkiferMeter = _amount.GetAmountOfSkifer(_project.Read(PersonId(), ProjectId()));
+            SkiferPriceAddition = _amount.GetSkiferPriceAddition(AmountOfSkiferMeter);
+            SkiferPriceMaterials = _amount.SkiferPriceMaterials(_project.Read(PersonId(), ProjectId()));
+
+            Console.WriteLine(AmountOfSkiferMeter);
+            Console.WriteLine(SkiferPriceAddition);
         }
 
         public void OnGetPrice()

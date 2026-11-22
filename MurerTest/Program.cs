@@ -10,36 +10,56 @@ MaterialsRepo materialss = new();
 Materials materials = new();
 MaterialsRepo materialsCreater = new();
 AdditionRepo getPrice = new();
+ProjectHouseChoicesRepo choices = new();
+AmountService service = new(materialsCreater, test, getPrice);
+List<Materials> listeBack = new();
 
+Console.WriteLine(service.SkiferPriceMaterials(opretProjekt.Read(7, 57)));
 
+//materialss.ReadMaterialsByProject(opretProjekt.Read(7, 57));
 
-string stillads = "";
-double hojde = 7;
-decimal price = 0;
-if (hojde >= 3 && hojde < 4)
-{
-    stillads = "Stillads3m";
-}
-if (hojde >= 4 && hojde < 5)
-{
-    stillads = "Stillads4m";
-}
-if (hojde >= 5 && hojde < 6)
-{
-    stillads = "Stillads5m";
-}
-if (hojde >= 6 && hojde < 7)
-{
-    stillads = "Stillads6m";
-}
-if ( hojde >= 7)
-{
-    stillads = "KontaktFirma";
-}
-price = getPrice.ReadByAdditionIdPriceOnly(stillads);
+//foreach (Materials item in materialss.ReadMaterialsByProject(opretProjekt.Read(7, 57)))
+//{
+//    Console.WriteLine(item);
+//}
+//materialss.ReadItemNumber("68202164592");
 
-Console.WriteLine(price);
-Console.WriteLine(stillads);
+//foreach (Materials item in materialss.ReadItemNumber("68202164592"))
+//{
+//    Console.WriteLine(item);
+//}
+
+//AmountService GetPriceORAmount = new(materialsCreater, test, getPrice);
+
+//Console.WriteLine(GetPriceORAmount.SkiferPriceMaterials(opretProjekt.Read(7, 56)));
+
+//string stillads = "";
+//double hojde = 7;
+//decimal price = 0;
+//if (hojde >= 3 && hojde < 4)
+//{
+//    stillads = "Stillads3m";
+//}
+//if (hojde >= 4 && hojde < 5)
+//{
+//    stillads = "Stillads4m";
+//}
+//if (hojde >= 5 && hojde < 6)
+//{
+//    stillads = "Stillads5m";
+//}
+//if (hojde >= 6 && hojde < 7)
+//{
+//    stillads = "Stillads6m";
+//}
+//if (hojde >= 7)
+//{
+//    stillads = "KontaktFirma";
+//}
+//price = getPrice.ReadByAdditionIdPriceOnly(stillads);
+
+//Console.WriteLine(price);
+//Console.WriteLine(stillads);
 
 //materialsCreater.ReadType(15);
 

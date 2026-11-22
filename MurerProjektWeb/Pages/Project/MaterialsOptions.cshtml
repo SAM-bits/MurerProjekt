@@ -3,162 +3,204 @@
 @{
 }
 
-@* Mursten section *@
-<form method="post" asp-page-handler="BrickAmount">
+<div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
 
-	<div class="btn-group-custom-center" role="group">
+<fieldset class="box">
 
-		<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-			<label>Valg mursten:</label>
+	@* Mursten section *@
+	<fieldset class="BoxPrice">
+		<form method="post" asp-page-handler="BrickAmount">
 
-			<button type="submit" class="btn btn-secondary">
-				Hvis tilgeængelig mursten
-			</button>
+			<div class="btn-group-custom-center" role="group">
 
-			@if (@Model.BrickAmount > 0)
-			{
-				<div class="mb-3 col-10">
-					<br />
-					<label>Antal af mursten </label>
-					<p>@Model.BrickAmount</p>
-				</div>
+				<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+					<label>Valg mursten:</label>
 
-				<select asp-for="BrickItemNumber">
-
-					@foreach (var item in Model.Materials)
-					{
-
-						<option value="@item.ItemNumber">
-
-							@item.Name
-						</option>
-
-					}
-				</select>
-
-				<button type="submit" class="btn btn-secondary">
-					gem
-				</button>
-
-				<div class="mb-3 col-10">
-					<br />
-					<label>pris for mursten </label>
-					<p>@Model.BrickPrice -,Kr</p>
-				</div>
-
-			}
-		</div>
-	</div>
-</form>
-
-@* Bakkemørtel section *@
-<form method="post" asp-page-handler="BakkeMortel">
-	<div class="btn-group-custom-center" role="group">
-		<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-			<label>Valg Mørtel:</label>
-			<button type="submit" class="btn btn-secondary">
-				Hvis tilgænglig Bakkemørtel
-			</button>
-			@if (@Model.BakkeMortelAmount > 0)
-			{
-				<div class="mb-3 col-10">
-					<br />
-					<label>Bakkemørtel i kg.</label>
-					<p>@Model.BakkeMortelAmount</p>
-				</div>
-				<select asp-for="BakkeMortelItemNumber">
-					@foreach (var item in Model.Materials)
-					{
-						<option value="@item.ItemNumber">
-							@item.Name
-						</option>
-					}
-				</select>
-				<button type="submit" class="btn btn-secondary">
-					gem
-				</button>
-				<div class="mb-3 col-10">
-					<br />
-					<label>Pris for Bakkemørtel </label>
-					<p>@Model.BakkeMortelPrice -,Kr</p>
-				</div>
-			}
-		</div>
-	</div>
-</form>
-
-@* Cement section *@
-
-@if (Model.HttpContext.Session.GetInt32("IsCement") > 0)
-{
-	<form method="post" asp-page-handler="Cement">
-		<div class="btn-group-custom-center" role="group">
-			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-				<label>Valg Cement:</label>
-				<button type="submit" class="btn btn-secondary">
-					Hvis tilgænglig Cement
-				</button>
-				@if (@Model.CementAmount > 0)
-				{
-					<div class="mb-3 col-10">
-						<br />
-						<label>Antal cement poser .</label>
-						<p>@Model.CementAmount</p>
-					</div>
-					<select asp-for="CementItemNumber">
-						@foreach (var item in Model.Materials)
-						{
-							<option value="@item.ItemNumber">
-								@item.Name
-							</option>
-						}
-					</select>
 					<button type="submit" class="btn btn-secondary">
-						gem
+						Hvis tilgeængelig mursten
 					</button>
-					<div class="mb-3 col-10">
-						<br />
-						<label>Pris for Cement </label>
-						<p>@Model.CementPrice -,Kr</p>
-					</div>
-				}
-			</div>
-		</div>
-	</form>
-}
 
-@* FunktionsMortel section *@
-<form method="post" asp-page-handler="FunktionsMortel">
-	<div class="btn-group-custom-center" role="group">
-		<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-			<label>Valg Funktions Mørtel:</label>
-			<button type="submit" class="btn btn-secondary">
-				Hvis tilgænglig Funktionsmørtel
-			</button>
-			@if (@Model.FunktionsMortelAmount > 0)
-			{
-				<div class="mb-3 col-10">
-					<br />
-					<label>Bakkemørtel i kg.</label>
-					<p>@Model.FunktionsMortelAmount</p>
-				</div>
-				<select asp-for="FunktionsMortelItemNumber">
-					@foreach (var item in Model.Materials)
+					@if (@Model.BrickAmount > 0)
 					{
-						<option value="@item.ItemNumber">
-							@item.Name
-						</option>
+						<div class="mb-3 col-10">
+							<br />
+							<label>Antal af mursten </label>
+							<p>@Model.BrickAmount</p>
+						</div>
+
+						<select asp-for="BrickItemNumber">
+
+							@foreach (var item in Model.Materials)
+							{
+
+								<option value="@item.ItemNumber">
+
+									@item.Name
+								</option>
+
+							}
+						</select>
+
+						<button type="submit" class="btn btn-secondary">
+							gem
+						</button>
+
+						<div class="mb-3 col-10">
+							<br />
+							<label>pris for mursten </label>
+							<p>@Model.BrickPrice -,Kr</p>
+						</div>
+
 					}
-				</select>
-				<button type="submit" class="btn btn-secondary">
-					gem
-				</button>
-				<div class="mb-3 col-10">
-					<br />
-					<label>Pris for Funktionsmørtel </label>
-					<p>@Model.FunktionsMortelPrice -,Kr</p>
 				</div>
+			</div>
+		</form>
+	</fieldset>
+
+	@* Bakkemørtel section *@
+		<fieldset class="boxPrice">
+			<form method="post" asp-page-handler="BakkeMortel">
+				<div class="btn-group-custom-center" role="group">
+					<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+						<label>Valg Mørtel:</label>
+						<button type="submit" class="btn btn-secondary">
+							Hvis tilgænglig Bakkemørtel
+						</button>
+						@if (@Model.BakkeMortelAmount > 0)
+						{
+							<div class="mb-3 col-10">
+								<br />
+								<label>Bakkemørtel i kg.</label>
+								<p>@Model.BakkeMortelAmount</p>
+							</div>
+							<select asp-for="BakkeMortelItemNumber">
+								@foreach (var item in Model.Materials)
+								{
+									<option value="@item.ItemNumber">
+										@item.Name
+									</option>
+								}
+							</select>
+							<button type="submit" class="btn btn-secondary">
+								gem
+							</button>
+							<div class="mb-3 col-10">
+								<br />
+								<label>Pris for Bakkemørtel </label>
+								<p>@Model.BakkeMortelPrice -,Kr</p>
+							</div>
+						}
+					</div>
+				</div>
+			</form>
+		</fieldset>
+
+	@* Cement section *@
+
+			@if (Model.HttpContext.Session.GetInt32("IsCement") > 0)
+			{
+			<fieldset class="boxPrice">
+				<form method="post" asp-page-handler="Cement">
+					<div class="btn-group-custom-center" role="group">
+						<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+							<label>Valg Cement:</label>
+							<button type="submit" class="btn btn-secondary">
+								Hvis tilgænglig Cement
+							</button>
+							@if (@Model.CementAmount > 0)
+							{
+								<div class="mb-3 col-10">
+									<br />
+									<label>Antal cement poser .</label>
+									<p>@Model.CementAmount</p>
+								</div>
+								<select asp-for="CementItemNumber">
+									@foreach (var item in Model.Materials)
+									{
+										<option value="@item.ItemNumber">
+											@item.Name
+										</option>
+									}
+								</select>
+								<button type="submit" class="btn btn-secondary">
+									gem
+								</button>
+								<div class="mb-3 col-10">
+									<br />
+									<label>Pris for Cement </label>
+									<p>@Model.CementPrice -,Kr</p>
+								</div>
+							}
+						</div>
+					</div>
+				</form>
+			</fieldset>
 			}
-		</div>
-	</div>
-</form>
+
+	@* FunktionsMortel section *@
+		<fieldset class="boxPrice">
+			<form method="post" asp-page-handler="FunktionsMortel">
+				<div class="btn-group-custom-center" role="group">
+					<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+						<label>Valg Funktions Mørtel:</label>
+						<button type="submit" class="btn btn-secondary">
+							Hvis tilgænglig Funktionsmørtel
+						</button>
+						@if (@Model.FunktionsMortelAmount > 0)
+						{
+							<div class="mb-3 col-10">
+								<br />
+								<label>Bakkemørtel i kg.</label>
+								<p>@Model.FunktionsMortelAmount</p>
+							</div>
+							<select asp-for="FunktionsMortelItemNumber">
+								@foreach (var item in Model.Materials)
+								{
+									<option value="@item.ItemNumber">
+										@item.Name
+									</option>
+								}
+							</select>
+							<button type="submit" class="btn btn-secondary">
+								gem
+							</button>
+							<div class="mb-3 col-10">
+								<br />
+								<label>Pris for Funktionsmørtel </label>
+								<p>@Model.FunktionsMortelPrice -,Kr</p>
+							</div>
+						}
+					</div>
+				</div>
+			</form>
+		</fieldset>
+
+	@* Stillads section *@
+
+			<fieldset class="boxPrice">
+				<form method="post" asp-page-handler="Skifer">
+					<div class="btn-group-custom-center" role="group">
+						<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+							<label>Skifer </label>
+						<button type="submit" class="btn btn-secondary">
+							Vis skifer
+						</button>
+						@if (Model.SkiferPriceAddition > 0)
+							{
+							<div class="mb-3 col-10">
+								<br />
+								<label>Pris for Skifer  </label>
+								<p>@Model.SkiferPriceMaterials -,Kr</p>
+								<label>Pris tillæg  </label>
+								<p>@Model.SkiferPriceAddition -,Kr</p>
+								<label>Ialt  </label>
+								<p>@(@Model.SkiferPriceMaterials + @Model.SkiferPriceAddition)-,Kr</p>
+							</div>
+
+							}
+						</div>
+					</div>
+				</form>
+			</fieldset>
+</fieldset>
+</div>

@@ -1,0 +1,714 @@
+﻿@page
+@model MurerProjektWeb.Pages.Project.YesNoOptionsModel
+@{
+}
+
+<div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
+
+	<form method="post" asp-page-handler="Options">
+
+		@*Opmurings  ?   *@
+		<fieldset class="box">
+			<legend>Skalmurings </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<div class="mb-4">
+					<p>
+						Du vil her blive spurgt om forskellige forhold, inden du går videre til næste side.
+						Vi beder dig udfylde oplysningerne så korrekt som muligt og kun sætte flueben
+						ved de forhold, der er relevante. Hvis du undlader at sætte flueben,
+						bliver punktet automatisk fravalgt.
+					</p>
+
+					<h5>Hvad inkluderer den almindelige murerpris?</h5>
+
+					<p>
+						En murermester tager typisk 12-15 kr. pr. mursten ekskl. moms.
+						Denne pris inkluderer normalt følgende arbejdsopgaver:
+					</p>
+
+					<ul>
+						<li>Opsætning af murfolie og påføring af tjære for at forhindre opstigende fugt i murværket.</li>
+						<li>Afdækning af vinduer og døre.</li>
+						<li>Opsætning af falsisolering (flamingo), dog uden fugning.</li>
+						<li>Opsætning af isolering (Kun ved glasuld/mineraluld).</li>
+						<li>Stillads ved arbejdshøjder under 3 meter.</li>
+						<li>Opmuring af huset.</li>
+						<li>Sokkelpuds.</li>
+						<li>Oprydning, når huset er færdigbygget.</li>
+					</ul>
+
+					<div class="alert alert-info mt-3">
+						<strong>Vigtigt:</strong>
+						Alle de tilvalg og ekstraarbejder, du finder nedenfor,
+						er ikke inkluderet i den almindelige murerpris.
+						Der kan derfor forekomme ekstra tillæg afhængigt af dine valg.
+					</div>
+				</div>
+				<br />
+			</fieldset>
+		</fieldset>
+
+		@*Forbandt  ?   *@
+		<fieldset class="box">
+			<legend>Forbandt  </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+				<p>
+					Løberforbandtet har primært en æstetisk funktion og har ingen væsentlig betydning for murværkets stabilitet. Her kan du/i vælge mellem flere forskellige typer løberforbandt, alt efter hvilket udtryk I ønsker til jeres murværk.
+
+					Løberforbandt 1 er den mest anvendte løsning til typehuse og er et klassisk og populært valg.
+				</p>
+				<img src="~/Picture/loberforbandt.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+
+				<br />
+				<br />
+
+				<fieldset class="boxRadio">
+					<label style="font-weight: bold;">vælg følgende:</label>
+					<br />
+					<br />
+					<div class="mb-3">
+
+						<label>Krydsforbandt</label>
+						<input type="checkbox" asp-for="Choices.IsKrydsforbandt" />
+					</div>
+
+					<div class="mb-3">
+						<label>Løberforbandt 1 </label>
+						<input type="checkbox" asp-for="Choices.IsLoberforbandt1" />
+					</div>
+
+					<div class="mb-3">
+						<label>Løberforbandt 2 </label>
+						<input type="checkbox" asp-for="Choices.IsLoberforbandt2" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>1/4-stenforbandt A </label>
+						<input type="checkbox" asp-for="Choices.Is1_4StensforbandtA" />
+					</div>
+
+					<div class="mb-3">
+						<label>1/4-stenforbandt B</label>
+						<input type="checkbox" asp-for="Choices.Is1_4StensforbandtB" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>1/2 stensforbandt </label>
+						<input type="checkbox" asp-for="Choices.Is1_2Stensforbandt" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Blok forbandt </label>
+						<input type="checkbox" asp-for="Choices.IsBlokforbandt" />
+					</div>
+
+					@if (!string.IsNullOrEmpty(Model.ErrorLoberforbandt))
+					{
+						<p class="text-danger"> @Model.ErrorLoberforbandt	</p>
+
+					}
+				</fieldset>
+			</fieldset>
+		</fieldset>
+
+		@*Med udhæng ?   *@
+		<fieldset class="box">
+			<legend>Udhæng </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Et hus med udhæng beskytter facaden mod regn og sne, reducerer risikoen for fugtskader og giver samtidig skygge omkring vinduer og døre..</p>
+
+				<img src="~/Picture/udhaeng.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Er huset med udhæng</label>
+					<input type="checkbox" asp-for="Choices.IsUdhaeng" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* med gavle ? *@
+		<fieldset class="box">
+			<legend>Gavltillæg </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Opmuring af gavle er mere arbejdskrævende og kræver ekstra tidsforbrug. Der pålægges derfor et tillæg for denne ydelse plus tillæg for stillads.</p>
+
+				<img src="~/Picture/HasGavl.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Har huset gavle ? </label>
+					<input type="checkbox" asp-for="Choices.HasGavl" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* KingSpan ? *@
+		<fieldset class="box">
+			<legend>KingSpan </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+				<br />
+				<br />
+				<p>
+					<strong>Fordele:</strong><br>
+					- Meget god varmeisolering.<br>
+					- Kræver mindre plads end mange andre isoleringstyper.<br>
+					- Stive plader, som er nemme at tilpasse.<br>
+					- Lav vægt og god isoleringsevne.
+				</p>
+
+				<p>
+					<strong>Ulemper:</strong><br>
+					- Ofte dyrere end almindelig glasuld.<br>
+					- Kan være sværere at tilpasse omkring ujævne områder.<br>
+					- Kræver præcis montering for at undgå kuldebroer.<br>
+					- Har ikke samme lydisolerende egenskaber som mineraluld.
+				</p>
+
+				<strong>Obs! Ekstra tillæg for opsætning af kingspan kan forkomme:</strong>
+				<br>
+				<br>
+
+				<table style="border-collapse: collapse; width: 100%;">
+					<tr>
+						<th style="border: 1px solid black; padding: 8px;">Isolering</th>
+						<th style="border: 1px solid black; padding: 8px;">Tykkelsen</th>
+						<th style="border: 1px solid black; padding: 8px;">R-værdi</th>
+					</tr>
+
+					<tr>
+						<td style="border: 1px solid black; padding: 8px;">Kingspan</td>
+						<td style="border: 1px solid black; padding: 8px;">190 mm</td>
+						<td style="border: 1px solid black; padding: 8px;">9,05 m²K/W (38% bedre end glasuld)</td>
+					</tr>
+
+					<tr>
+						<td style="border: 1px solid black; padding: 8px;">Glasuld</td>
+						<td style="border: 1px solid black; padding: 8px;">190 mm</td>
+						<td style="border: 1px solid black; padding: 8px;">5,59 m²K/W</td>
+					</tr>
+				</table>
+
+				<img src="~/Picture/IsKingspan.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal huset isoleres med kingspan ? </label>
+					<input type="checkbox" asp-for="Choices.IsKingSpan" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* glasuld ? *@
+		<fieldset class="box">
+			<legend>Glasuld isolering </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>
+					<strong>Fordele:</strong><br>
+					- God varmeisolering.<br>
+					- God lydisolering.<br>
+					- Let materiale, som er nemt at tilpasse.<br>
+					- Ofte en billig isoleringsløsning.
+				</p>
+
+				<p>
+					<strong>Ulemper:</strong><br>
+					- Mister isoleringsevne, hvis det bliver vådt.<br>
+					- Kræver korrekt montering for at undgå kuldebroer.
+				</p>
+
+				<img src="~/Picture/IsGlasuld.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>skal huset isoleres med glasuld ? </label>
+					<input type="checkbox" asp-for="Choices.IsGlasuld" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* vindues sektion  *@
+		<fieldset class="box">
+			<legend>Falsisolering med fugning </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>For at opnå et mere tæt og energieffektivt hus anbefaler jeg personligt, at der fuges omkring alle døre og vinduer mellem karmene og flamingoen.</p>
+				<p>Dette vil mindske risikoen for luftgennemtrængning og dermed forbedre husets tæthed og isolering.</p>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/FalsisoleringMedFuge.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal der fuges omkring vinduer/døre? </label>
+					<input type="checkbox" asp-for="Choices.IsFugningDoorWindows" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* Sålbænke *@
+		<fieldset class="box">
+			<legend>Skifer </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>
+					Da en sålbænk er et krav i byggeriet, er det op til kunden
+					selv at vælge, hvilket materiale og hvilken løsning der ønskes.
+					Skifer er et moderne og stilrent valg, der passer godt til
+					både nye og eksisterende huse.
+				</p>
+
+				<p>
+				</p>
+
+				<h5>Fordele</h5>
+				<ul>
+					<li>Giver huset et moderne og eksklusivt udseende.</li>
+					<li>Er nem at rengøre.</li>
+					<li>Kræver minimal vedligeholdelse.</li>
+					<li>Har en lang levetid ved korrekt montering.</li>
+				</ul>
+
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Kan være dyrere end nogle traditionelle løsninger.</li>
+					<li>Kan knække eller få skader ved hårde slag.</li>
+					<li>Kræver korrekt montering for at sikre god afvanding og tæthed.</li>
+				</ul>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/skifer.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal skifer monteres til dit projekt?  </label>
+					<input type="checkbox" asp-for="Choices.IsSkifer" />
+					<br>
+					<br>
+					<div class="mb-3">
+						<label for="Name">Antal vinduer</label>
+						<input asp-for="Choices.AmountOfWindows" class="form-control" placeholder="For sålbænk " />
+					</div>
+				</div>
+
+				@if (!string.IsNullOrEmpty(Model.ErrorSaalbaenk))
+				{
+					<P class="text-danger"> @Model.ErrorSaalbaenk</P>
+				}
+			</fieldset>
+
+			<legend>Rulleskifte </legend>
+			<fieldset class="boxPrice">
+
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>
+					Rulleskifte er en traditionel løsning til afslutning under
+					vinduer. Det giver facaden et klassisk murværksudtryk
+					og kan samtidig være med til at fremhæve husets arkitektur.
+				</p>
+				<p>
+					Rulleskifte er derfor et godt valg for kunden, der ønsker
+					en traditionel og harmonisk løsning, hvor afslutningen
+					bliver en naturlig del af murværket.
+				</p>
+
+				<h5>Fordele</h5>
+				<ul>
+					<li>Giver huset et klassisk og traditionelt udseende.</li>
+					<li>Passer godt til murstensfacader.</li>
+					<li>Kan udføres i samme mursten som resten af facaden.</li>
+					<li>Skaber en flot og naturlig afslutning over vinduer og døre.</li>
+				</ul>
+
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Kræver mere håndværksmæssigt arbejde end nogle færdige løsninger.</li>
+					<li>Kræver korrekt udførelse for at sikre holdbarheden.</li>
+					<li>Kan med tiden kræve vedligeholdelse af fugerne.</li>
+				</ul>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/rulleSkifte.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal der fuges omkring vinduer/døre? </label>
+					<input type="checkbox" asp-for="Choices.IsRulleSkifte" />
+				</div>
+
+				@if (!string.IsNullOrEmpty(Model.ErrorSaalbaenk))
+				{
+					<P class="text-danger"> @Model.ErrorSaalbaenk</P>
+				}
+			</fieldset>
+		</fieldset>
+
+		@* er med gesims ? *@
+		<fieldset class="box">
+			<legend>Skal huset mures med gesims?  </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Opmuring af Gesims er mere arbejdskrævende og kræver ekstra tidsforbrug. ydelsen er pr løbende meter som senere hen bliver registeret.</p>
+				<p>Der blive normalt muret 3-4 skifter med gesims hvor hvert skifter trækkes 20-30 mm ud.  </p>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/Gesims.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal huset mures med gesims? </label>
+					<input type="checkbox" asp-for="Choices.IsGesims" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* er med sojler ? *@
+		<fieldset class="box">
+			<legend>Har huset søjler ?   </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Opmuring af sjøler er mere arbejdskrævende og kræver ekstra tidsforbrug. billedet er kun til illision , søjlen kan også mures op i forbindelse med garage/post osv.</p>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/Sojler.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>har huset søjler til opmuring? </label>
+					<input type="checkbox" asp-for="Choices.IsSojler" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* skal filtses ? *@
+		<fieldset class="box">
+			<legend>filtsning </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>En filtet facade giver et moderne og ensartet udseende, men kræver generelt mere vedligeholdelse end en traditionel muret facade. Vælg denne løsning, hvis facaden ønskes udført med filt</p>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/filtsning.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>skal huset filtses? </label>
+					<input type="checkbox" asp-for="Choices.IsFilt" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* kvader hjørner  ? *@
+		<fieldset class="box">
+			<legend>Kvaderhjørner </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>
+					Opmuring af kvaderhjørner er mere arbejdskrævende end traditionelt murværk og kræver derfor ekstra tidsforbrug. Der pålægges et tillæg pr. kvaderhjørne.
+				</p>
+
+				<p> Størrelsen og antallet af kvaderhjørner afhænger af murværkets højde og det ønskede udtryk. Som udgangspunkt anbefales et kvaderhjørne med en højde på ca. 40 cm og en bredde på 66 cm på begge facader. Dette svarer til en opbygning med 2 hele sten og 1 trekvart sten, hvilket giver et harmonisk og klassisk udseende. .</p>
+
+				<strong>Obs! Der pålægges et tillæg pr. kvaderhjørne.. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/KvaderHjørner.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>skal der mures kvaderhjørner? </label>
+					<input type="checkbox" asp-for="Choices.IsKvader" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@*carlsbjer bjælker  ?   *@
+		<fieldset class="box">
+			<legend>Carlsberg bjækler </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Carlsberg-bjælker er tunge og kræver derfor kran til løft og montering sammen med mureren. Der vil derfor være både et krantillæg og et opsætningstillæg.</p>
+
+				<p>Carlsberg-bjælker monteres typisk over garageindgange eller ved større åbninger, eksempelvis en dobbeltgarage med plads til to biler. De anvendes til at understøtte murværket over åbningen og sikre en stabil konstruktion. </p>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+				<img src="~/Picture/HasCarlsberg.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Har huset Carlsberg bjælker?</label>
+					<input type="checkbox" asp-for="Choices.HasCarlsberg" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@*dobblet overligger  ?   *@
+		<fieldset class="box">
+			<legend>2-stens overligger </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Dobbelte overliggere er tunge og kræver ekstra arbejde i forbindelse med opbæring og montering. Der tilægges et tillæg pr. dobbelt overligger.</p>
+
+				<p>Tabellen nedenfor viser, hvornår der typisk er behov for en dobbelt overlægger. Dette er som regel relevant, når vinduets/døre bredde overstiger 2880 mm.</p>
+
+				<table style="border-collapse: collapse; width: 100%;">
+					<tr>
+						<th style="border: 1px solid black; padding: 8px;">Type</th>
+						<th style="border: 1px solid black; padding: 8px;">vindue/døre bredde</th>
+						<th style="border: 1px solid black; padding: 8px;">Antal mursten</th>
+					</tr>
+
+					<tr>
+						<td style="border: 1px solid black; padding: 8px;">1-stens</td>
+						<td style="border: 1px solid black; padding: 8px;">720 mm - 2880 mm</td>
+						<td style="border: 1px solid black; padding: 8px;">3 - 12 mursten</td>
+					</tr>
+
+					<tr>
+						<td style="border: 1px solid black; padding: 8px;">2-stens</td>
+						<td style="border: 1px solid black; padding: 8px;">1440 mm - 5280 mm</td>
+						<td style="border: 1px solid black; padding: 8px;">6 - 22 mursten</td>
+					</tr>
+				</table>
+
+				<strong>Obs! Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
+				<img src="~/Picture/doubleoverligger.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Har huset 2-stens overligger</label>
+					<input type="checkbox" asp-for="Choices.HasDoubleOverLigger" />
+				</div>
+			</fieldset>
+		</fieldset>
+
+		@* fugning type ? *@
+		<fieldset class="box">
+			<legend>Fugning type </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Der findes forskellige fugetyper. Den mest anvendte er hulfugen, som er en komprimeret fuge. Komprimeringen gør fugen mere tæt og holdbar, hvilket bidrager til en længere levetid og bedre modstandsdygtighed over for vejrpåvirkninger, der er ingen tilæg for Hulfuge</p>
+
+				<strong>Obs! Hulfuge* og skrabefuge* er med i stenspris , ved valg af andre type fuger påføres der ekstra tillæg pr m2. </strong>
+
+				<br />
+				<br />
+
+				<img src="~/Picture/fugetyper.jpg"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<fieldset class="boxRadio">
+
+					<div class="mb-3">
+						<label style="font-weight: bold;"> Vælg følgende : </label>
+						<br />
+						<br />
+						<label>* Hulfuge</label>
+						<input type="checkbox" asp-for="Choices.IsHulFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>* Skrabe fuge </label>
+						<input type="checkbox" asp-for="Choices.IsSkrabeFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>Brandte fuge </label>
+						<input type="checkbox" asp-for="Choices.IsbrandteFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Fladskåren fuge </label>
+						<input type="checkbox" asp-for="Choices.IsfladskaarenFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>HamborgFuge </label>
+						<input type="checkbox" asp-for="Choices.IsHamborgFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Indadkelet fuge </label>
+						<input type="checkbox" asp-for="Choices.IsIndadkeletFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Ryg fuge </label>
+						<input type="checkbox" asp-for="Choices.IsRygFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Tilbagelagte </label>
+						<input type="checkbox" asp-for="Choices.IsTilbageliggendeFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Vandflads fuge </label>
+						<input type="checkbox" asp-for="Choices.IsVandfaldsFuge" />
+					</div>
+					@if (!string.IsNullOrEmpty(Model.ErrorFuge))
+					{
+						<p class="text-danger"> @Model.ErrorFuge	</p>
+
+					}
+				</fieldset>
+			</fieldset>
+		</fieldset>
+
+		@* Skraldspandskjuler ? *@
+		<fieldset class="box">
+			<legend>Skraldespandsskjuler </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p> En opmuret skraldespandsskjuler er en solid og holdbar løsning, som er vedligeholdelsesfri og passer flot til husets udseende. Postkassen kan desuden integreres direkte i muren, så man får en praktisk og stilren helhed.</p>
+
+				<strong>Obs! der går omkring 1000-1100 murstesten til en skraldspandsskjuler , derfor det aftale murstenspris+tillæg</strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/skraldskjuler.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal dit hus opmures med Skraldespandsskjuler?</label>
+					<input type="checkbox" asp-for="Choices.HasSkraldspandSkjuler" />
+				</div>
+			</fieldset>
+		</fieldset>
+		<button type="submit" class="btn btn-secondary">Næste </button>
+	</form>
+</div>
+<br />
+<br />

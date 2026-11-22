@@ -53,6 +53,47 @@ namespace MurerProjekt.Repository
             DBConnector.DisconnectToDB();
         }
 
+        public List<Materials> ReadMaterialsByProject(Materials item)
+        {
+            DBConnector.ConnectToDB();
+
+            string sqlComm = @" Select * from Materials
+                            where ItemNumber = @item";
+
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+
+            cmd.Parameters.AddWithValue(@"ItemNumber", item.ItemNumber);
+
+            SqlDataReader reader = cmd.ExecuteReader();
+
+            List<Materials> emptyList = new();
+
+            while (reader.Read())
+            {
+                Materials materials = new();
+                materials.MaterialType = (MaterialsType)reader.GetInt32(0);
+                materials.Name = reader.GetString(1);
+                materials.ItemNumber = reader.GetString(2);
+                materials.Price = reader.GetDecimal(3);
+                materials.Color = reader.GetString(4);
+                materials.Length_mm = reader.GetFloat(5);
+                materials.Width_mm = reader.GetFloat(6);
+                materials.Height_mm = reader.GetFloat(7);
+                materials.Weight_KG = reader.GetFloat(8);
+                materials.Lambda = reader.GetFloat(9);
+                materials.Store = reader.GetString(10);
+                materials.AmountPerM2 = reader.GetFloat(11);
+
+                emptyList.Add(materials);
+            }
+
+            reader.Close();
+
+            DBConnector.DisconnectToDB();
+
+            return emptyList;
+        }
+
         public List<Materials> ReadItemNumber(string search)
         {
             DBConnector.ConnectToDB();

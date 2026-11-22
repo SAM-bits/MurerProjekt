@@ -1,44 +1,307 @@
 ﻿@page
-@model MurerProjektWeb.Pages.TestOnly.CreateProjectModel
+@model MurerProjektWeb.Pages.CreateProjectModel
 @{
 
 }
 
+@* Info til bruger *@
+<fieldset class="boxPrice">
+	<label style="font-weight: bold;"> Info	</label>
+	<br />
+	<br />
+	<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+		<div class="mb-4">
+			<p>
+				I denne sektion bliver du bedt om at angive målene for dit projekt. Jo mere præcise målene er, desto mere præcist kan vi estimere både projektets pris og det forventede tidsforbrug.
+			</p>
+
+			<div class="alert alert-info mt-3">
+				<strong>Vigtigt:</strong>
+				De felter, der skal udfyldes, vises automatisk ud fra de tillæg og valgmuligheder, du har valgt tidligere i projektet. Dermed bliver du kun bedt om at indtaste de mål, der er relevante for netop dit projekt.
+			</div>
+		</div>
+		<br />
+	</div>
+</fieldset>
+
 <form method="post" asp-page-handler="Create">
 
-	<div class="mb-3">
-		<label for="Name">Projekt navn</label>
-		<input asp-for="NewHouseProject.Name" class="form-control" placeholder="Projekts navn" />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Længenden på sokkel</label>
-		<input asp-for="NewHouseProject.LenghtOfHouse" class="form-control" placeholder="længe på huset i meter " />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Højde på huset </label>
-		<input asp-for="NewHouseProject.HouseHeight" class="form-control" placeholder="højde på huset i meter " />
-	</div>
+	@* husets mål   *@
+	<fieldset class="boxPrice">
+		<label style="font-weight: bold;"> Husets mål	</label>
+		<br />
+		<br />
+		<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+			<div class="mb-3">
+				<label for="Name">Projekt navn</label>
+				<input asp-for="NewHouseProject.Name" class="form-control" placeholder="Projekts navn" />
+			</div>
+			<div class="mb-3">
+				<label for="Name">Længenden på sokkel</label>
+				<input asp-for="NewHouseProject.LenghtOfHouse" class="form-control" placeholder="længe på huset i meter " />
+			</div>
+			<div class="mb-3">
+				<label for="Name">Højde på huset </label>
+				<input asp-for="NewHouseProject.HouseHeight" class="form-control" placeholder="Fra sokkel til sluthøjde " />
+			</div>
+			<div class="mb-3">
+				<label for="Name">Opmurings areal </label>
+				<input asp-for="NewHouseProject.HouseOverAllM2" class="form-control" placeholder="areal for opmuring i m²" />
+			</div>
+		</div>
+	</fieldset>
 
-	<div class="mb-3">
-		<label for="Name">Opmurings areal </label>
-		<input asp-for="NewHouseProject.HouseOverAllM2" class="form-control" placeholder="areal for opmuring i m²" />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Antal vinduer</label>
-		<input asp-for="NewHouseProject.AmountOfWindowsForSaalBaenk" class="form-control" placeholder="kun vinduer" />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Areal på vinduer</label>
-		<input asp-for="NewHouseProject.AmountOfWindowsM2" class="form-control" placeholder="vindues areal i m²" />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Areal på døre</label>
-		<input asp-for="NewHouseProject.AmountOfDoorsM2" class="form-control" placeholder="døre areal i m²" />
-	</div>
-	<div class="mb-3">
-		<label for="Name">Antal gavle</label>
-		<input asp-for="NewHouseProject.AmountOfGavl" class="form-control" placeholder="Antal gavl over 3.5 meter" />
-	</div>
+	@* vindues mål og antal *@
+	<fieldset class="boxPrice">
+		<label style="font-weight: bold;"> Vinduer og døre	</label>
+		<br />
+		<br />
+		<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+
+			@for (int i = 0; i <= @Model.Choices.AmountOfWindows; ++i)
+			{
+				@switch (i)
+				{
+
+					case 1:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (1)</label>
+							<input asp-for="NewHouseProject.WindowsLenght1" class="form-control" placeholder="mål i mm" />
+						</div>
+
+						break;
+
+					case 2:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (2)</label>
+							<input asp-for="NewHouseProject.WindowsLenght2" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 3:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (3)</label>
+							<input asp-for="NewHouseProject.WindowsLenght3" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 4:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (4)</label>
+							<input asp-for="NewHouseProject.WindowsLenght4" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 5:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (5)</label>
+							<input asp-for="NewHouseProject.WindowsLenght5" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 6:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (6)</label>
+							<input asp-for="NewHouseProject.WindowsLenght6" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 7:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (7)</label>
+							<input asp-for="NewHouseProject.WindowsLenght7" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 8:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (8)</label>
+							<input asp-for="NewHouseProject.WindowsLenght8" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 9:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (9)</label>
+							<input asp-for="NewHouseProject.WindowsLenght9" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 10:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (10)</label>
+							<input asp-for="NewHouseProject.WindowsLenght10" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 11:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (11)</label>
+							<input asp-for="NewHouseProject.WindowsLenght11" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 12:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (12)</label>
+							<input asp-for="NewHouseProject.WindowsLenght12" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 13:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (13)</label>
+							<input asp-for="NewHouseProject.WindowsLenght13" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 14:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (14)</label>
+							<input asp-for="NewHouseProject.WindowsLenght14" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 15:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (15)</label>
+							<input asp-for="NewHouseProject.WindowsLenght15" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 16:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (16)</label>
+							<input asp-for="NewHouseProject.WindowsLenght16" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 17:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (17)</label>
+							<input asp-for="NewHouseProject.WindowsLenght17" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 18:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (18)</label>
+							<input asp-for="NewHouseProject.WindowsLenght18" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 19:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (19)</label>
+							<input asp-for="NewHouseProject.WindowsLenght19" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+					case 20:
+						<div class="mb-3">
+							<label for="Name">Vindues bredde (20)</label>
+							<input asp-for="NewHouseProject.WindowsLenght20" class="form-control" placeholder="mål i mm." />
+						</div>
+						break;
+
+				}
+
+			}
+		</div>
+
+			<div class="mb-3">
+				<label for="Name">Areal på vinduer</label>
+				<input asp-for="NewHouseProject.AmountOfWindowsM2" class="form-control" placeholder="vindues areal i m²" />
+			</div>
+			<div class="mb-3">
+				<label for="Name">Areal på døre</label>
+				<input asp-for="NewHouseProject.AmountOfDoorsM2" class="form-control" placeholder="døre areal i m²" />
+			</div>
+	</fieldset>
+
+	@* spids gavl  *@
+
+	@if (Model.Choices.IsUdhaeng == false && Model.Choices.HasGavl == true) // hvis det true så vis frem .
+	{
+		<fieldset class="boxPrice">
+			<label style="font-weight: bold;"> Spids gavle	</label>
+			<br />
+			<br />
+
+			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+				<div class="mb-3">
+					<label for="Name">Antal spids gavle</label>
+					<input asp-for="NewHouseProject.AmountOfSpidsGavl" class="form-control" placeholder="Antal gavl over 3 meter" />
+				</div>
+
+				<div class="mb-3">
+					<label for="Name">Højde på Gavl(StilladsTillæg)</label>
+					<input asp-for="NewHouseProject.HeightOfGavl" class="form-control" placeholder="Fra sokkel til slut gavls højde ( meter ) " />
+				</div>
+			</div>
+		</fieldset>
+
+	}
+
+	@* udhæng gavl *@
+
+	@if (Model.Choices.HasGavl == true && Model.Choices.IsUdhaeng == true)
+	{
+		<fieldset class="boxPrice">
+			<label style="font-weight: bold;"> Udhængs gavle	</label>
+			<br />
+			<br />
+			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+				<div class="mb-3">
+					<label for="Name">Antal gavle med udhæng  </label>
+					<input asp-for="NewHouseProject.AmountOfSpidsGavl" class="form-control" placeholder="Antal gavl over 3 meter" />
+				</div>
+
+				<div class="mb-3">
+					<label for="Name">Højde på Gavl(StilladsTillæg)</label>
+					<input asp-for="NewHouseProject.HeightOfGavl" class="form-control" placeholder="Fra sokkel til slut gavls højde(meter)" />
+				</div>
+			</div>
+		</fieldset>
+	}
+
+	@* Søjler *@
+
+	@if (Model.Choices.IsSojler == true)
+	{
+		<fieldset class="boxPrice">
+			<label style="font-weight: bold;"> Søjler</label>
+			<br />
+			<br />
+			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+				<div class="mb-3">
+					<label for="Name">Antal søjler </label>
+					<input asp-for="NewHouseProject.AmountOfSojler" class="form-control" placeholder="Søjler " />
+				</div>
+				<div class="mb-3">
+					<label for="Name">Indtast det højeste søjle .  </label>
+					<input asp-for="NewHouseProject.HeightOfSojler" class="form-control" placeholder="Højde i mm " />
+				</div>
+			</div>
+		</fieldset>
+	}
+
+	@* Kvader hjørner *@
+
+	@if (Model.Choices.IsKvader == true)
+	{
+		<fieldset class="boxPrice">
+			<label style="font-weight: bold;"> Kvader hjørner	</label>
+			<br />
+			<br />
+			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+				<div class="mb-3">
+					<label for="Name">Antal hjørner  </label>
+					<input asp-for="NewHouseProject.AmountOfHjorner" class="form-control" placeholder="Bruges til beregn antal Kvaderhjørner. " />
+				</div>
+			</div>
+		</fieldset>
+	}
 
 	<button type="submit" class="btn btn-secondary">Opret Projekt</button>
 </form>

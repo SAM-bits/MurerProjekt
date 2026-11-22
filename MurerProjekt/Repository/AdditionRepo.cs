@@ -9,7 +9,6 @@ namespace MurerProjekt.Repository
 {
     public class AdditionRepo
     {
-       
         public void CreateAddition(Addition addition)
         {
             DBConnector.ConnectToDB();
@@ -39,7 +38,6 @@ namespace MurerProjekt.Repository
 
             while (reader.Read())
             {
-                
                 Addition retur = new();
                 retur.AdditionId = reader.GetString(0);
                 retur.AdditionPrice = reader.GetDecimal(1);
@@ -51,6 +49,7 @@ namespace MurerProjekt.Repository
             DBConnector.DisconnectToDB();
             return emptyList;
         }
+
         public decimal ReadByAdditionIdPriceOnly(string additionName)
         {
             DBConnector.ConnectToDB();
@@ -73,10 +72,6 @@ namespace MurerProjekt.Repository
             return price;
         }
 
-
-
-
-
         public void UpdatePrice(Addition addition)
         {
             DBConnector.ConnectToDB();
@@ -94,6 +89,7 @@ namespace MurerProjekt.Repository
             }
             DBConnector.DisconnectToDB();
         }
+
         public void RemoveAddition(Addition addition)
         {
             DBConnector.ConnectToDB();
@@ -108,6 +104,5 @@ namespace MurerProjekt.Repository
             }
             DBConnector.DisconnectToDB();
         }
-
     }
 }

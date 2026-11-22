@@ -55,6 +55,9 @@ namespace MurerProjekt.Enum
         HobbyListerOgLægter,
 
         //Musten
-        Mursten
+        Mursten,
+
+        //skifer
+        Skifer
     }
 }

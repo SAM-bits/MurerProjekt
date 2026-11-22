@@ -72,10 +72,9 @@ VALUES
 --StilladsTillæg
 INSERT INTO Murer.Addition (AdditionId, AdditionPrice)
 VALUES
-('Stillads4m',40000),
-('Stillads5m',60000),
-('Stillads6m',70000);
+('Gavlstillads2m',0);
+
+
 
 INSERT INTO Murer.Addition (AdditionId, AdditionPrice)
 VALUES
-('KontaktFirma',0);

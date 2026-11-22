@@ -1,4 +1,6 @@
-html {
+/*ht*/
+
+ml {
     font-size: 14px;
 }
 
@@ -68,3 +70,251 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+/*Dette er til boksen fields (Ai genereret. )*/
+
+.box {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 600px;
+}
+
+.boxPrice {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 560px;
+}
+.boxRadio {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 250px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .form-row label {
+        width: 180px;
+    }
+
+    .form-row input {
+        width: 180px;
+    }
+
+.box legend {
+    font-weight: bold;
+}
+
+.checkbox-right {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .checkbox-right label {
+        width: 180px;
+    }
+
+    .checkbox-right input {
+        width: 180px;
+    }
+
+    .checkbox-right legend {
+        font-weight: bold;
+    }
+
+.thumbnail {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+    .thumbnail:hover {
+        transform: scale(5);
+    }
+
+/* MOBIL SECTION AI GENERET; */
+
+/*alt det her er blevet rettet af AI for at kunne virke til mobil , den øverste del har jeg selv prøvet at få til at fungere uden held. */
+/*html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}*/
+
+/* Fokus på knapper og inputfelter */
+/*.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}*/
+
+/* Placeholder */
+/*.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}*/
+
+/* Knapper */
+/*.btn-group-custom,
+.btn-group-custom-center {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.btn-group-custom-center {
+    justify-content: center;
+}*/
+
+/* Centreret tekst */
+/*.centerText {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+}*/
+
+/* Bokse */
+/*.box,
+.boxPrice {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+.boxPrice {
+    max-width: 560px;
+}
+
+.box legend,
+.checkbox-right legend {
+    font-weight: bold;
+}*/
+
+/* Formularrækker */
+/*.form-row,
+.checkbox-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+    .form-row label,
+    .checkbox-right label {
+        width: 180px;
+        flex-shrink: 0;
+    }
+
+    .form-row input,
+    .checkbox-right input {
+        width: 100%;
+        max-width: 180px;
+        min-width: 0;
+    }*/
+
+/* Billeder */
+/*.thumbnail {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+    .thumbnail:hover {
+        transform: scale(1.5);
+    }*/
+
+/* Mobil */
+/*@media (max-width: 576px) {
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        margin-bottom: 30px;
+    }*/
+
+/* Bokse fylder skærmen korrekt */
+/*.box,
+    .boxPrice {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+    }*/
+
+/* Formularer placeres under hinanden */
+/*.form-row,
+    .checkbox-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+        .form-row label,
+        .checkbox-right label {
+            width: 100%;
+        }
+
+        .form-row input,
+        .checkbox-right input {
+            width: 100%;
+            max-width: 100%;
+        }*/
+
+/* Knapper fylder hele bredden */
+/*.btn-group-custom .btn {
+        width: 100%;
+    }*/
+
+/* Billeder */
+/*.thumbnail {
+        max-width: 120px;
+    }
+
+        .thumbnail:hover {
+            transform: none;
+        }*/
+
+/* Centreret tekst */
+/*.centerText {
+        justify-content: center;
+        text-align: center;
+    }
+}*/
