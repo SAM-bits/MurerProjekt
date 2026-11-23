@@ -1,17 +1,63 @@
 ﻿DELETE FROM Murer.Person; DBCC CHECKIDENT ('Murer.Person', RESEED, 0);	
 DELETE FROM Murer.Materials ; DBCC CHECKIDENT ('Murer.Materials', RESEED, 0);	
 DELETE FROM Murer.ProjectHouseChoices ; DBCC CHECKIDENT ('Murer.ProjectHouseChoices', RESEED, 0);	
+DELETE FROM Murer.ProjectMaterialsPicked ; DBCC CHECKIDENT ('Murer.ProjectMaterialsPicked', RESEED, 0);	
 
-
-
--- vis alle 
 select * from Murer.AmountRegister
 select * from Murer.ProjectHouse
 select * from Murer.Materials
 select * from Murer.Person
 select * from Murer.Addition
 select * from Murer.ProjectHouseChoices
+select * from Murer.ProjectMaterialsPicked
+select * from Murer.AdditionRegister
+
+
+
+
+
+
+
+
+
+
+
+
+-- vis alle 
+
  
+
+ -- vigtigt kom tilbag her hvis du er i tvivl 
+ select Murer.ProjectMaterialsPicked.MaterialsId as MaterialId, Murer.ProjectMaterialsPicked.ProjectMaterialsPickedId as PickedId , Murer.ProjectMaterialsPicked.MaterialsAmount as Antal,Murer.Materials.Name as MaterialsName , Murer.Materials.ItemNumber as ItemNumber from Murer.ProjectMaterialsPicked
+ inner join Murer.ProjectHouse on Murer.ProjectHouse.ProjectHouseId = Murer.ProjectMaterialsPicked.ProjectHouseId
+ inner join Murer.Materials on Murer.Materials.MaterialsId = Murer.ProjectMaterialsPicked.MaterialsId
+ where Murer.ProjectHouse.ProjectHouseId = 11
+
+ update Murer.AmountRegister
+ set ProjectMaterialsPickedId=1
+ where ProjectHouseId = 7
+
+ insert into Murer.ProjectMaterialsPicked(ProjectHouseId,MaterialsId,MaterialsAmount)
+ values(11,4,2)
+
+ --
+
+
+
+ create table Murer.ProjectMaterialsPicked 
+ (
+ ProjectMaterialsPickedId int primary key identity ,
+ MaterialsId int foreign key (MaterialsId) references Murer.Materials(MaterialsId),
+ MaterialsAmount int ,
+ 
+ );
+ 
+
+
+
+
+
+
 update Murer.ProjectHouseChoices
 set AmountOfWindows=20
 where ProjectHouseChoicesId = 15

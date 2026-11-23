@@ -203,86 +203,100 @@ namespace MurerProjekt.Model
 
         public override string ToString()
         {
-            string name = "";
-            string itemNumber = "";
-            string color = "";
-            string store = "";
-            double length_mm = 0;
-            double width_mm = 0;
-            double height_mm = 0;
-            double lambda = 0;
-            decimal price = 0;
-            double amountPerM2 = 0;
-            double weight_KG = 0;
+            //string name = "";
+            //string itemNumber = "";
+            //string color = "";
+            //string store = "";
+            //double length_mm = 0;
+            //double width_mm = 0;
+            //double height_mm = Height_mm;
+            //double lambda = 0;
+            //decimal price = 0;
+            //double amountPerM2 = 0;
+            //double weight_KG = 0;
 
-            if (Name.Length > 0)
-            {
-                name = Name;
-            }
+            //if (Name.Length > 0)
+            //{
+            //    name = Name;
+            //}
 
-            if (ItemNumber.Length > 0)
-            {
-                itemNumber = ItemNumber;
-            }
+            //if (ItemNumber.Length > 0)
+            //{
+            //    itemNumber = ItemNumber;
+            //}
 
-            if (Length_mm > 0)
-            {
-                length_mm = Length_mm;
-            }
+            //if (Length_mm > 0)
+            //{
+            //    length_mm = Length_mm;
+            //}
 
-            if (Width_mm > 0)
-            {
-                width_mm = Width_mm;
-            }
+            //if (Width_mm > 1)
+            //{
+            //    width_mm = Width_mm;
+            //}
 
-            if (Height_mm > 0)
-            {
-                height_mm = Height_mm;
-            }
+            //if (height_mm > 0)
+            //{
+            //    height_mm = Height_mm;
+            //}
 
-            if (Lambda > 0)
-            {
-                lambda = Lambda;
-            }
+            //if (Lambda > 0)
+            //{
+            //    lambda = Lambda;
+            //}
 
-            if (Price > 0)
-            {
-                price = Price;
-            }
+            //if (Price > 0)
+            //{
+            //    price = Price;
+            //}
 
-            if (Color.Length > 0)
-            {
-                color = Color;
-            }
+            //if (Color.Length > 0)
+            //{
+            //    color = Color;
+            //}
 
-            if (Store.Length > 0)
-            {
-                store = Store;
-            }
+            //if (Store.Length > 0)
+            //{
+            //    store = Store;
+            //}
 
-            if (AmountPerM2 > 0)
-            {
-                amountPerM2 = AmountPerM2;
-            }
+            //if (AmountPerM2 > 0)
+            //{
+            //    amountPerM2 = AmountPerM2;
+            //}
 
-            if (Weight_KG > 1)
-            {
-                weight_KG = Weight_KG;
-            }
+            //if (Weight_KG > 1)
+            //{
+            //    weight_KG = Weight_KG;
+            //}
 
             return
 
-                $"Navn : {name}\n" +
-                $"Varenummer : {itemNumber}\n" +
-                $"Længde : {length_mm}\n" +
-                $"Bredde : {width_mm}\n" +
-                $"Dybde : {height_mm}\n" +
-                $"Lambda Værdi : {lambda} W/m.K \n" +
-                $"Pris : {price}\n" +
-                $"Farve : {color}\n" +
-                $"Butik : {store}\n" +
-                $"Antal m² pr enhed : {amountPerM2}\n" +
-                $"Vægt : {weight_KG} KG \n";
+                $"Navn : {Name}\n" +
+                $"Varenummer : {ItemNumber}\n" +
+                $"Længde : {Length_mm}\n" +
+                $"Bredde : {Width_mm}\n" +
+                $"Dybde : {Height_mm}\n" +
+                $"Lambda Værdi : {Lambda} W/m.K \n" +
+                $"Pris : {Price}\n" +
+                $"Farve : {Color}\n" +
+                $"Butik : {Store}\n" +
+                $"Antal m² pr enhed : {AmountPerM2}\n" +
+                $"Vægt : {Weight_KG} KG \n";
+
+            //return
+
+            //    $"Navn : {name}\n" +
+            //    $"Varenummer : {itemNumber}\n" +
+            //    $"Længde : {length_mm}\n" +
+            //    $"Bredde : {width_mm}\n" +
+            //    $"Dybde : {height_mm}\n" +
+            //    $"Lambda Værdi : {lambda} W/m.K \n" +
+            //    $"Pris : {price}\n" +
+            //    $"Farve : {color}\n" +
+            //    $"Butik : {store}\n" +
+            //    $"Antal m² pr enhed : {amountPerM2}\n" +
+            //    $"Vægt : {weight_KG} KG \n";
         }
     }
 }

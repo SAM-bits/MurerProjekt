@@ -621,7 +621,7 @@ namespace MurerProjekt.Service
 
         #endregion Kvaderhjørne beregner
 
-        #region
+        #region Skifer Sektion
 
         /// <summary>
         /// her skal du smide i razor reader med id og projekt id for at fange de rigtige mål .
@@ -764,71 +764,71 @@ namespace MurerProjekt.Service
 
                 if (windowLength > 100 && windowLength < 1210)
                 {
-                    Console.WriteLine("du er i 1 ");
+                    //Console.WriteLine("du er i 1 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164592");
                     ShowMaterials("68202164592");
                 }
 
                 if (windowLength > 1210 && windowLength < 1330)
                 {
-                    Console.WriteLine("du er i 2 ");
+                    //Console.WriteLine("du er i 2 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164593");
                 }
 
                 if (windowLength > 1330 && windowLength < 1450)
                 {
-                    Console.WriteLine("du er i 3");
+                    //Console.WriteLine("du er i 3");
                     price += GetAnyPriceFromItemNumberMaterials("68202164594");
                 }
 
                 if (windowLength > 1450 && windowLength < 1550)
                 {
-                    Console.WriteLine("du er i 4 ");
+                    //Console.WriteLine("du er i 4 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164595");
                 }
                 if (windowLength > 1550 && windowLength < 1800)
                 {
-                    Console.WriteLine("du er i 5 ");
+                    //Console.WriteLine("du er i 5 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164597");
                 }
                 if (windowLength > 1800 && windowLength < 2000)
                 {
-                    Console.WriteLine("du er i 6 ");
+                    //Console.WriteLine("du er i 6 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164599");
                 }
                 if (windowLength > 2000 && windowLength < 2200)
                 {
-                    Console.WriteLine("du er i 7 ");
+                    //Console.WriteLine("du er i 7 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164600");
                 }
                 if (windowLength > 2200 && windowLength < 2420)
                 {
-                    Console.WriteLine("du er i mellem 2200-2420 som der vil blive bestilt 2x1210 ");
+                    //Console.WriteLine("du er i mellem 2200-2420 som der vil blive bestilt 2x1210 ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164592") * 2;
                 }
                 if (windowLength > 2420 && windowLength < 2660)
                 {
-                    Console.WriteLine("du er i 2420-2660 som bestiler 2x1330mm  ");
+                    //Console.WriteLine("du er i 2420-2660 som bestiler 2x1330mm  ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164593") * 2;
                 }
                 if (windowLength > 2660 && windowLength < 2900)
                 {
-                    Console.WriteLine("du er i 2660-2900 som bestiler 2x1554mm  ");
+                    //Console.WriteLine("du er i 2660-2900 som bestiler 2x1554mm  ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164594") * 2;
                 }
                 if (windowLength > 2900 && windowLength < 3600)
                 {
-                    Console.WriteLine("du er i 2900-3600 som bestiler 2x1554mm  ");
+                    //Console.WriteLine("du er i 2900-3600 som bestiler 2x1554mm  ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164597") * 2;
                 }
                 if (windowLength > 3600 && windowLength < 4400)
                 {
-                    Console.WriteLine("du er i 3600-4400 som bestiler 2x2200  ");
+                    //Console.WriteLine("du er i 3600-4400 som bestiler 2x2200  ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164600") * 2;
                 }
                 if (windowLength > 4400 && windowLength < 5400)
                 {
-                    Console.WriteLine("du er i 4400-5400 som bestiler 3x1800  ");
+                    //Console.WriteLine("du er i 4400-5400 som bestiler 3x1800  ");
                     price += GetAnyPriceFromItemNumberMaterials("68202164597") * 2;
                 }
             }

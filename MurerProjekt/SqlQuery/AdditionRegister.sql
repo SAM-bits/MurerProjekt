@@ -1,14 +1,17 @@
-﻿-- tilføje tillæg til amounterRegister 
+﻿-- slet alle 
+DELETE FROM Murer.AdditionRegister; DBCC CHECKIDENT ('Murer.AdditionRegister', RESEED, 0);	
+
+--vise alle 
+select * from Murer.AdditionRegister
+
+
+
+-- tilføje tillæg til amounterRegister 
 
 insert into Murer.AmountAddition(AmountRegisterId,AdditionId)
 values (1,'BoksHus')
 insert into Murer.AmountAddition(AmountRegisterId,AdditionId)
 values (1,'Stillads')
-
-
-
-
-
 
 
 --tilføj tillæg : 
