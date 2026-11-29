@@ -17,9 +17,53 @@ select * from Murer.AdditionRegister
 
 
 
+SELECT Murer.Materials.Name as Name , Murer.Materials.Lenght_mm as Lenght , Murer.Materials.Width_mm as width , Amount
+FROM Murer.ProjectMaterialsPicked
+inner join Murer.Materials on Murer.ProjectMaterialsPicked.MaterialsId = Murer.Materials.MaterialsId
+WHERE Murer.Materials.MaterialsType BETWEEN 17 AND 23 and ProjectHouseId = 1 
+group by 
+Murer.Materials.Name,
+Murer.Materials.Lenght_mm,
+Murer.Materials.Width_mm,
+Amount
 
 
+SELECT 
+                                Murer.Materials.MaterialsId as Matid ,
+                                Murer.Materials.MaterialsType as MatType ,
+                                Murer.Materials.Name as Name ,
+                                Murer.Materials.ItemNumber as ItemNumber ,
+                                Murer.Materials.Price as Price ,
+                                Murer.Materials.Color as Color ,
+                                Murer.Materials.Lenght_mm as Lenght ,
+                                Murer.Materials.Width_mm as width ,
+                                Murer.Materials.Height_mm as Height,
+                                Murer.Materials.Weight_KG as Kg,
+                                Murer.Materials.Lamda as Lambda,
+                                Murer.Materials.Store as Store,
+                                Murer.Materials.AmountPerM2 as Store,
+                                Amount
 
+
+                                FROM Murer.ProjectMaterialsPicked
+                                inner join Murer.Materials on Murer.ProjectMaterialsPicked.MaterialsId = Murer.Materials.MaterialsId
+                                WHERE Murer.Materials.MaterialsType BETWEEN 17 AND 23 and ProjectHouseId = 1 
+                                group by 
+
+                                Murer.Materials.MaterialsId,
+                                Murer.Materials.MaterialsType,
+                                Murer.Materials.Name,
+                                Murer.Materials.ItemNumber,
+                                Murer.Materials.Price,
+                                Murer.Materials.Color,
+                                Murer.Materials.Lenght_mm,
+                                Murer.Materials.Width_mm,
+                                Murer.Materials.Height_mm,
+                                Murer.Materials.Weight_KG,
+                                Murer.Materials.Lamda,
+                                Murer.Materials.Store,
+                                Murer.Materials.AmountPerM2,
+                                Amount
 
 
 
@@ -124,7 +168,7 @@ Alter table Murer.ProjectHouse
 add HeightOfSojler float ;
 
 
-select * from Murer.ProjectHouseChoices where PersonId=7 
+select ChoiceValue from Murer.ProjectHouseChoices where PersonId=7 and ChoiceValue>0
 
 SELECT ChoiceValue AS ValuePicked
 FROM Murer.ProjectHouseChoices
@@ -166,7 +210,7 @@ UNPIVOT
     Is1_2Stensforbandt,
     IsBlokforbandt
 )) AS ShowPickedValue
-WHERE ChoiceValue between 0 and 1  and personid =7
+WHERE ChoiceValue> 0  and personid =7
 
 
 

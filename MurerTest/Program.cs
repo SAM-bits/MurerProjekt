@@ -14,7 +14,22 @@ ProjectHouseChoicesRepo choices = new();
 AmountService service = new(materialsCreater, test, getPrice);
 List<Materials> listeBack = new();
 
-Console.WriteLine(service.SkiferPriceMaterials(opretProjekt.Read(7, 57)));
+//double price = 0;
+//double amount = 0;
+
+//(amount, price) = service.GetAmountOfGlasIsolering(opretProjekt.Read(7, 1), 1);
+
+//Console.WriteLine(price);
+//Console.WriteLine(amount);
+
+//materialsCreater.ReadAutoPlacedMaterials(17, 23, 1);
+//foreach (Materials item in materialsCreater.ReadAutoPlacedMaterials(17, 23, 1))
+//{
+//    Console.WriteLine(item);
+//}
+//Console.WriteLine(service.SkiferPriceMaterials(opretProjekt.Read(7, 57)));
+
+//Console.WriteLine(choices.ReadChoicesById(7, 15));
 
 //materialss.ReadMaterialsByProject(opretProjekt.Read(7, 57));
 

@@ -21,6 +21,7 @@ namespace MurerProjektWeb.Pages.Project
         [BindProperty]
         public ProjectHouseChoices Choices { get; set; }
 
+        public string ErrorMortelType { get; set; }
         public string ErrorFuge { get; set; }
         public string ErrorSaalbaenk { get; set; }
         public string ErrorLoberforbandt { get; set; }
@@ -29,8 +30,9 @@ namespace MurerProjektWeb.Pages.Project
 
         public int? PersonId()
         {
+            int? test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return personId;
+            return test;
         }
 
         public int? ProjectId()
@@ -111,6 +113,30 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion Skifer eller rulleskifte ?
 
+            #region Mørteltype eller funktion ?
+
+            int mortelType = 0;
+            if (Choices.IsBakkeMortel == true)
+            {
+                mortelType++;
+            }
+            if (Choices.IsFunktionsMortel == true)
+            {
+                mortelType++;
+            }
+            if (mortelType > 1)
+            {
+                ErrorMortelType = "Der abefales kun en slags type mørtel. ";
+                return Page();
+            }
+            if (mortelType < 1)
+            {
+                ErrorMortelType = "Der kan kan vælges i slags mørtel type , prøv igen. ";
+                return Page();
+            }
+
+            #endregion Mørteltype eller funktion ?
+
             #region
 
             int loberforbandt = 0;
@@ -141,7 +167,7 @@ namespace MurerProjektWeb.Pages.Project
 
             int? personId = HttpContext.Session.GetInt32("LoggedId");
             int projectHouseChoices = 0;
-            projectHouseChoices = _choices.CreateChoices(Choices, 7);
+            projectHouseChoices = _choices.CreateChoices(Choices, PersonId());
             HttpContext.Session.SetInt32("ProjectHouseChoicesId", projectHouseChoices);
 
             #region debuggin med CW

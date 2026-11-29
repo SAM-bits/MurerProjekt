@@ -120,6 +120,191 @@
 			</fieldset>
 		</fieldset>
 
+		@* fugning type ? *@
+		<fieldset class="box">
+			<legend>Fugning type </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>Der findes forskellige fugetyper. Den mest anvendte er hulfugen, som er en komprimeret fuge. Komprimeringen gør fugen mere tæt og holdbar, hvilket bidrager til en længere levetid og bedre modstandsdygtighed over for vejrpåvirkninger, der er ingen tilæg for Hulfuge</p>
+
+				<strong>Obs! Hulfuge* og skrabefuge* er med i stenspris , ved valg af andre type fuger påføres der ekstra tillæg pr m2. </strong>
+
+				<br />
+				<br />
+
+				<img src="~/Picture/fugetyper.jpg"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<fieldset class="boxRadio">
+
+					<div class="mb-3">
+						<label style="font-weight: bold;"> Vælg følgende : </label>
+						<br />
+						<br />
+						<label>* Hulfuge</label>
+						<input type="checkbox" asp-for="Choices.IsHulFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>* Skrabe fuge </label>
+						<input type="checkbox" asp-for="Choices.IsSkrabeFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>Brandte fuge </label>
+						<input type="checkbox" asp-for="Choices.IsbrandteFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Fladskåren fuge </label>
+						<input type="checkbox" asp-for="Choices.IsfladskaarenFuge" />
+					</div>
+
+					<div class="mb-3">
+						<label>HamborgFuge </label>
+						<input type="checkbox" asp-for="Choices.IsHamborgFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Indadkelet fuge </label>
+						<input type="checkbox" asp-for="Choices.IsIndadkeletFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Ryg fuge </label>
+						<input type="checkbox" asp-for="Choices.IsRygFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Tilbagelagte </label>
+						<input type="checkbox" asp-for="Choices.IsTilbageliggendeFuge" />
+					</div>
+
+					<div class="mb-3">
+
+						<label>Vandflads fuge </label>
+						<input type="checkbox" asp-for="Choices.IsVandfaldsFuge" />
+					</div>
+					@if (!string.IsNullOrEmpty(Model.ErrorFuge))
+					{
+						<p class="text-danger"> @Model.ErrorFuge	</p>
+
+					}
+				</fieldset>
+			</fieldset>
+		</fieldset>
+
+		@*Bakkemortel eller funktions mortel *@
+		<fieldset class="box">
+			<legend>Mørtel valg </legend>
+			<fieldset class="box">
+				<legend>Bakke mørtel  </legend>
+				<fieldset class="boxPrice">
+					<label style="font-weight: bold;">Fakta boks:</label>
+
+					<p>
+						Bakkemørtel er en mørteltype, der typisk består af sand og kalk. Den har været anvendt i årtier og bruges stadig den dag i dag til almindeligt murerarbejde.
+						Bakkemørtel er kendt for sin gode bearbejdelighed og anvendes blandt andet til opmuring og fugning af murværk.
+					</p>
+
+					<h5>Fordele</h5>
+					<ul>
+						<li>Har en god bearbejdelighed og er nem at arbejde med.</li>
+						<li>Giver god vedhæftning til mursten.</li>
+						<li>Er velegnet til almindeligt murerarbejde.</li>
+						<li>Har været anvendt i årtier og er en gennemprøvet løsning.</li>
+					</ul>
+
+					<h5>Ulemper</h5>
+					<ul>
+						<li>Har typisk en lavere trykstyrke end stærkere cementholdige mørtler(Perfket til typehuse).</li>
+						<li>Kan have længere hærdetid afhængigt af blandingen.(Anbefales at mure i +5/10 grader)</li>
+						<li>Er ikke egnet til alle konstruktioner med høje styrkekrav.</li>
+					</ul>
+
+					<strong>Obs! en lille Ekstra tillæg kan forekomme ved flueben. </strong>
+					<br />
+					<br />
+
+					<img src="~/Picture/Bakkemortel.png"
+						 class="thumbnail"
+						 onclick="showImage(this.src)"
+						 alt="Hulfuge">
+					<img />
+					<br />
+					<br />
+					<div class="mb-3">
+
+						<label>Skal huset opmures med Bakkesmørtel? </label>
+						<input type="checkbox" asp-for="Choices.IsBakkeMortel" />
+					</div>
+				</fieldset>
+			</fieldset>
+
+			<legend>Funktions mørtel </legend>
+			<fieldset class="boxPrice">
+
+				<label style="font-weight: bold;">Fakta boks:</label>
+
+				<p>
+					i min efaring som murer vil jeg fravælge i hvert tid at bruge funktionsmørtel , medmindre man ønsker mørke fuger eller andre fugefarve en grå .
+				</p>
+				<p>
+					Rulleskifte er derfor et godt valg for kunden, der ønsker
+					en traditionel og harmonisk løsning, hvor afslutningen
+					bliver en naturlig del af murværket.
+				</p>
+
+				<h5>Fordele</h5>
+				<ul>
+					<li>Giver højere styrke (i typehuse ingen betydning)</li>
+					<li>Leveres som færdigblandet mørtel med ensartet kvalitet.</li>
+				</ul>
+
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Dilatationsfuger skal placeres flere steder i murværket for at optage bevægelser fra temperaturændringer og fugtpåvirkning. Uden tilstrækkelige dilatationsfuger kan der opstå spændinger, som kan føre til revner i murværket.</li>
+					<li>Er dyrere end traditionel mørtel.</li>
+					<li>Kan være mindre fleksibel og sværere at bearbejde ved nogle opgaver.</li>
+					<li>Kan have kortere arbejdstid, da den hærder hurtigere.</li>
+					<li>Er ikke altid nødvendig ved mindre byggeopgaver.</li>
+					<li>Er ikke altid nødvendig ved mindre byggeopgaver.</li>
+					<li>Indeholder kemiske tilsætningsstoffer </li>
+				</ul>
+
+				<strong> Vær opmærksom på, at et siloanlæg typisk koster omkring 250–350 kr. pr. dag at have stående på byggepladsen. Det er derfor vigtigt at planlægge arbejdet effektivt for at undgå unødvendige lejeomkostninger. </strong>
+				<br />
+				<br />
+
+				<img src="~/Picture/delefuge.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
+
+					<label>Skal huset opmures med funktionsmørtel? </label>
+					<input type="checkbox" asp-for="Choices.IsFunktionsMortel" />
+				</div>
+
+				@if (!string.IsNullOrEmpty(Model.ErrorSaalbaenk))
+				{
+					<P class="text-danger"> @Model.ErrorSaalbaenk</P>
+				}
+			</fieldset>
+		</fieldset>
+
 		@*Med udhæng ?   *@
 		<fieldset class="box">
 			<legend>Udhæng </legend>
@@ -595,89 +780,6 @@
 					<label>Har huset 2-stens overligger</label>
 					<input type="checkbox" asp-for="Choices.HasDoubleOverLigger" />
 				</div>
-			</fieldset>
-		</fieldset>
-
-		@* fugning type ? *@
-		<fieldset class="box">
-			<legend>Fugning type </legend>
-			<fieldset class="boxPrice">
-				<label style="font-weight: bold;">Fakta boks:</label>
-
-				<p>Der findes forskellige fugetyper. Den mest anvendte er hulfugen, som er en komprimeret fuge. Komprimeringen gør fugen mere tæt og holdbar, hvilket bidrager til en længere levetid og bedre modstandsdygtighed over for vejrpåvirkninger, der er ingen tilæg for Hulfuge</p>
-
-				<strong>Obs! Hulfuge* og skrabefuge* er med i stenspris , ved valg af andre type fuger påføres der ekstra tillæg pr m2. </strong>
-
-				<br />
-				<br />
-
-				<img src="~/Picture/fugetyper.jpg"
-					 class="thumbnail"
-					 onclick="showImage(this.src)"
-					 alt="Hulfuge">
-				<img />
-				<br />
-				<br />
-				<fieldset class="boxRadio">
-
-					<div class="mb-3">
-						<label style="font-weight: bold;"> Vælg følgende : </label>
-						<br />
-						<br />
-						<label>* Hulfuge</label>
-						<input type="checkbox" asp-for="Choices.IsHulFuge" />
-					</div>
-
-					<div class="mb-3">
-						<label>* Skrabe fuge </label>
-						<input type="checkbox" asp-for="Choices.IsSkrabeFuge" />
-					</div>
-
-					<div class="mb-3">
-						<label>Brandte fuge </label>
-						<input type="checkbox" asp-for="Choices.IsbrandteFuge" />
-					</div>
-
-					<div class="mb-3">
-
-						<label>Fladskåren fuge </label>
-						<input type="checkbox" asp-for="Choices.IsfladskaarenFuge" />
-					</div>
-
-					<div class="mb-3">
-						<label>HamborgFuge </label>
-						<input type="checkbox" asp-for="Choices.IsHamborgFuge" />
-					</div>
-
-					<div class="mb-3">
-
-						<label>Indadkelet fuge </label>
-						<input type="checkbox" asp-for="Choices.IsIndadkeletFuge" />
-					</div>
-
-					<div class="mb-3">
-
-						<label>Ryg fuge </label>
-						<input type="checkbox" asp-for="Choices.IsRygFuge" />
-					</div>
-
-					<div class="mb-3">
-
-						<label>Tilbagelagte </label>
-						<input type="checkbox" asp-for="Choices.IsTilbageliggendeFuge" />
-					</div>
-
-					<div class="mb-3">
-
-						<label>Vandflads fuge </label>
-						<input type="checkbox" asp-for="Choices.IsVandfaldsFuge" />
-					</div>
-					@if (!string.IsNullOrEmpty(Model.ErrorFuge))
-					{
-						<p class="text-danger"> @Model.ErrorFuge	</p>
-
-					}
-				</fieldset>
 			</fieldset>
 		</fieldset>
 

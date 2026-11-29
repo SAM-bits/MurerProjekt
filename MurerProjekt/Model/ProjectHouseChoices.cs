@@ -6,6 +6,11 @@ namespace MurerProjekt.Model
 {
     public class ProjectHouseChoices
     {
+        //mortel type
+        public bool IsBakkeMortel { get; set; }
+
+        public bool IsFunktionsMortel { get; set; }
+
         // gavle
         public bool IsUdhaeng { get; set; }
 
@@ -116,7 +121,11 @@ namespace MurerProjekt.Model
                             $"Har 1/4-stensforbandt A: {Is1_4StensforbandtA}\n" +
                             $"Har 1/4-stensforbandt B: {Is1_4StensforbandtB}\n" +
                             $"Har 1/2-stensforbandt: {Is1_2Stensforbandt}\n" +
-                            $"Har blokforbandt: {IsBlokforbandt}";
+                            $"Har blokforbandt: {IsBlokforbandt}\n" +
+
+                            // Morteltyper
+                            $"Bakkemørtel: {IsBakkeMortel}\n" +
+                            $"Funktionsmørtel: {IsFunktionsMortel}";
         }
     }
 }

@@ -49,15 +49,22 @@ namespace MurerProjekt.Enum
         AfdeakningsPlastikType,
 
         //Filtsning materialer
-        Filtsning,
+        HobbyLister,
 
         //lægter og lister
-        HobbyListerOgLægter,
-
-        //Musten
         Mursten,
 
+        //Musten
+        Filt,
+
         //skifer
-        Skifer
+        Skifer1210,
+
+        Skifer1330,
+        Skifer1450,
+        Skifer1550,
+        Skifer1800,
+        Skifer2000,
+        Skifer2200,
     }
 }

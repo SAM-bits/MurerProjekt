@@ -44,7 +44,9 @@ namespace MurerProjekt.Repository
                             Is1_4StensforbandtB,
                             Is1_2Stensforbandt,
                             IsBlokforbandt,
-                            AmountOfWindows
+                            AmountOfWindows,
+                            IsBakkeMortel,
+                            IsFunktionsMortel
                              )
                         output inserted.ProjectHouseChoicesId
                         VALUES
@@ -79,7 +81,9 @@ namespace MurerProjekt.Repository
                             @Is1_4StensforbandtB,
                             @Is1_2Stensforbandt,
                             @IsBlokforbandt,
-                            @AmountOfWindows
+                            @AmountOfWindows,
+                            @IsBakkeMortel,
+                            @IsFunktionsMortel
                         )";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
@@ -99,6 +103,8 @@ namespace MurerProjekt.Repository
             cmd.Parameters.AddWithValue("@IsSkifer", choices.IsSkifer);
             cmd.Parameters.AddWithValue("@IsRulleSkifte", choices.IsRulleSkifte);
             cmd.Parameters.AddWithValue("@AmountOfWindows", choices.AmountOfWindows);
+            cmd.Parameters.AddWithValue("@IsBakkeMortel", choices.IsBakkeMortel);
+            cmd.Parameters.AddWithValue("@IsFunktionsMortel", choices.IsFunktionsMortel);
 
             // Fugetyper
             cmd.Parameters.AddWithValue("@IsbrandteFuge", choices.IsbrandteFuge);
@@ -185,6 +191,8 @@ namespace MurerProjekt.Repository
                 list.IsFilt = reader.GetBoolean(31);
                 list.HasDoubleOverLigger = reader.GetBoolean(32);
                 list.AmountOfWindows = reader.GetInt32(33);
+                list.IsBakkeMortel = reader.GetBoolean(34);
+                list.IsFunktionsMortel = reader.GetBoolean(35);
             }
 
             reader.Close();

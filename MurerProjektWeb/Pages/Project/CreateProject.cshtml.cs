@@ -31,21 +31,23 @@ namespace MurerProjektWeb.Pages
 
         public int? PersonId()
         {
+            int? test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return personId;
+            return test;
         }
 
         public int? ProjectChoiseId()
         {
+            int? test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
-            return ProjectId;
+            return test;
         }
 
         public void OnPostCreate()
         {
             int projectId = 0;
             Console.WriteLine(NewHouseProject.Name);
-            projectId = _project.CreateProjekt(NewHouseProject, 7, 14);
+            projectId = _project.CreateProjekt(NewHouseProject, PersonId(), ProjectChoiseId());
             HttpContext.Session.SetInt32("ProjectId", projectId);
         }
 
@@ -53,7 +55,7 @@ namespace MurerProjektWeb.Pages
         {
             int? projectHouseChoices = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            Choices = _choices.ReadChoicesById(7, 15);
+            Choices = _choices.ReadChoicesById(PersonId(), ProjectChoiseId());
 
             Console.WriteLine(Choices.AmountOfWindows);
         }

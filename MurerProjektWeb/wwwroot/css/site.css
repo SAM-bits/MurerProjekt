@@ -61,6 +61,14 @@ body {
     flex-wrap: wrap;
     gap: 5px;
     justify-content: center;
+    width: 100%
+}
+.MaterialBoks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    justify-content: center;
+    width: 100%
 }
 
 .centerText {
@@ -88,6 +96,7 @@ body {
     border-radius: 6px;
     width: 560px;
 }
+
 .boxRadio {
     margin-bottom: 20px;
     padding: 15px;
