@@ -7,6 +7,6 @@ select * from Murer.Addition
 
 -- tilføj tillæg
 insert into Murer.Addition(AdditionId,AdditionPrice)
-values ('BoksHus',4500)
+values ('Murpap',3500)
 insert into Murer.Addition(AdditionId,AdditionPrice)
 values ('Stillads',4500)

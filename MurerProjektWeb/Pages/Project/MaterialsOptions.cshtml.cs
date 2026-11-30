@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Win32.SafeHandles;
 using MurerProjekt.Model;
 using MurerProjekt.Repository;
 using MurerProjekt.Service;
@@ -99,6 +100,19 @@ namespace MurerProjektWeb.Pages.Project
         [BindProperty]
         public int GlasuldMaterialsId { get; set; }
 
+        public bool ShowGlasuld { get; set; } = false;
+
+        //Kingspan
+        [BindProperty]
+        public double AmountOfKingspan { get; set; }
+
+        public double PriceOfKingspan { get; set; }
+
+        [BindProperty]
+        public int KingspanMaterialsId { get; set; }
+
+        public bool ShowKingspan { get; set; } = false;
+
         //filt
         [BindProperty]
         public double AmountOfFilt { get; set; }
@@ -106,9 +120,16 @@ namespace MurerProjektWeb.Pages.Project
         public double PriceOfFilt { get; set; }
 
         [BindProperty]
-        public double FiltMaterialsId { get; set; }
+        public int FiltMaterialsId { get; set; }
 
-        //
+        //fugtsparre
+        public double AmountOFFugtsparre { get; set; }
+
+        public double PriceOfFugtsparre { get; set; }
+
+        [BindProperty]
+        public int FugtsparreMaterialId { get; set; }
+        public bool ShowFugtsparre { get; set; } = false;
 
         #endregion BindProperty Sektion
 
@@ -269,6 +290,8 @@ namespace MurerProjektWeb.Pages.Project
         //isolering Glas eller Kingspan
         public void OnPostGlasuld()
         {
+            ShowGlasuld = true; // viser frem når man trykker på denne sektion
+
             Console.WriteLine("du i glasuld");
             LoadChoices();
             Console.WriteLine("Antal glasuld" + AmountOfGlasuldIso);
@@ -277,7 +300,8 @@ namespace MurerProjektWeb.Pages.Project
             Materials = _materials.ReadType(0);
 
             AmountOfGlasuldIso = _amount.GetAmountOfGlasIsolering(_project.Read(PersonId(), ProjectId()), GlasuldMaterialsId);
-            if (Materials.Count > 0)
+
+            if (AmountOfGlasuldIso > 0)
             {
                 PriceOfGlasuldIso = _amount.GetPriceOfGlasuld(GlasuldMaterialsId, AmountOfGlasuldIso);
             }
@@ -290,9 +314,77 @@ namespace MurerProjektWeb.Pages.Project
             return RedirectToPage();
         }
 
+        //kingspan
+        public void OnPostKingspan()
+        {
+            ShowKingspan = true; // viser frem når man trykker på denne sektion
+
+            Console.WriteLine("du i Kingspan");
+            LoadChoices();
+            Console.WriteLine("Antal Kingspan" + AmountOfKingspan);
+            Console.WriteLine("pris Kingspan" + PriceOfKingspan);
+            Console.WriteLine("material id " + KingspanMaterialsId);
+            Materials = _materials.ReadType(2);
+
+            AmountOfKingspan = _amount.GetAmountOfKingspan(_project.Read(PersonId(), ProjectId()), KingspanMaterialsId);
+
+            if (AmountOfKingspan > 0)
+            {
+                PriceOfKingspan = _amount.GetPriceOfKingspan(KingspanMaterialsId, AmountOfKingspan);
+            }
+        }
+
+        public IActionResult OnPostKingspanConfirm()
+        {
+            LoadChoices();
+            _amount.MaterialsPicked(KingspanMaterialsId, ProjectId(), 2, AmountOfKingspan, 0);
+            return RedirectToPage();
+        }
+
+        //fugtspærre sektion
+
+        public void OnPostFugtsparre()
+        {
+            ShowFugtsparre = true;
+            Console.WriteLine("du i Fugtspærre");
+            LoadChoices();
+            Console.WriteLine("Antal Fugtsparre" + AmountOFFugtsparre);
+            Console.WriteLine("pris Fugtsparre" + PriceOfFugtsparre);
+            Console.WriteLine("material id Fugtsparre " + FugtsparreMaterialId);
+            Materials = _materials.ReadType(6);
+
+            AmountOFFugtsparre = _amount.AmountOfFugtsparre(_project.Read(PersonId(), ProjectId()), FugtsparreMaterialId);
+
+            if (AmountOFFugtsparre > 0)
+            {
+                PriceOfFugtsparre = _amount.GetPriceOfFugtsparre(FugtsparreMaterialId, AmountOFFugtsparre);
+            }
+        }
+
+        public IActionResult OnPostFugtsparreConfirm()
+        {
+            LoadChoices();
+            _amount.MaterialsPicked(FugtsparreMaterialId, ProjectId(), 2, AmountOFFugtsparre, 0);
+            return RedirectToPage();
+        }
+
         //filt sektion
         public void OnPostFilt()
         {
+            LoadChoices();
+            Materials = _materials.ReadType(16);
+            AmountOfFilt = _amount.GetAmountOfFilt(_project.Read(PersonId(), ProjectId()));
+            if (FiltMaterialsId > 0)
+            {
+                PriceOfFilt = _amount.FiltsPriceMaterial(FiltMaterialsId, AmountOfFilt);
+            }
+        }
+
+        public IActionResult OnPostFiltConfirm()
+        {
+            LoadChoices();
+            _amount.MaterialsPicked(FiltMaterialsId, ProjectId(), 16, AmountOfFilt, 0);
+            return RedirectToPage();
         }
     }
 }

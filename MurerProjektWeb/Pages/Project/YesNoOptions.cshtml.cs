@@ -25,6 +25,8 @@ namespace MurerProjektWeb.Pages.Project
         public string ErrorFuge { get; set; }
         public string ErrorSaalbaenk { get; set; }
         public string ErrorLoberforbandt { get; set; }
+        public string ErrorFugtsparre { get; set; }
+
 
         #region PersonId and ProjectId From Session
 
@@ -137,6 +139,35 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion Mørteltype eller funktion ?
 
+
+            #region Murpap eller murfolie ?
+
+            int fugtsparre = 0;
+
+            if (Choices.IsMurpap == true)
+            {
+                fugtsparre++;
+            }
+            if (Choices.IsMurfolie == true)
+            {
+                fugtsparre++;
+            }
+            if (fugtsparre > 1)
+            {
+                ErrorFugtsparre = "Du kan kun vælge en slags fugtspærre løsning. ";
+                return Page();
+            }
+            if (mortelType < 1)
+            {
+                ErrorMortelType = "Du skal vælge min. vælge en salgs fugtsparre løsning. ";
+                return Page();
+            }
+
+            #endregion Mørteltype eller funktion ?
+
+
+            Console.WriteLine(Choices.IsMurpap);
+            Console.WriteLine(Choices.IsMurfolie);
             #region
 
             int loberforbandt = 0;

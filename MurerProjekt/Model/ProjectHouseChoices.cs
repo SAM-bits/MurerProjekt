@@ -67,6 +67,10 @@ namespace MurerProjekt.Model
         public bool Is1_2Stensforbandt { get; set; }
         public bool IsBlokforbandt { get; set; }
 
+       // fugtspærre
+       public bool IsMurpap { get; set; }
+        public bool IsMurfolie { get; set; }
+
         public int AmountOfWindows
         {
             get { return _amountOfWindows; }

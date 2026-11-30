@@ -12,10 +12,10 @@ values (16,'Alfix (CementGrå)DuraPuds 710','9033593',298,'Grå',0,0,0,20,0,'Jem
 
 --updatere materialer 
 update Murer.Materials
-set Price=169
-where MaterialsId = 43
+set AmountPerM2 = 15, Store = 'Bygma.dk' , ItemNumber = '074828' , Price = 430 , Name='ICOPAL PF Murpap' , Width_mm=500,Lenght_mm=15000
+where MaterialsId = 6
 
 -- slet fra id . 
 delete from Murer.Materials
-where MaterialsId = 39
+where MaterialsId = 28
 

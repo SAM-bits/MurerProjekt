@@ -16,16 +16,16 @@ values (7,1,1,1,1,1,1,3)
 
 --updater indeholde , brug 7 og 15 da jeg bruger den til razor tjek 
 update Murer.ProjectHouseChoices
-set IsFilt=1
+set IsMurfolie=1
 where PersonId = 7 and ProjectHouseChoicesId = 1
 update Murer.ProjectHouseChoices
-set IsBakkeMortel=0
+set IsMurpap=1
 where PersonId = 7 and ProjectHouseChoicesId = 1
 
 
 --tilføj flere datatyper til table 
 alter table Murer.ProjectHouseChoices
-add IsFunktionsMortel BIT Default 0
+add IsMurfolie BIT Default 0
 
 --Slet datatype . 
 alter table Murer.ProjectHouseChoices

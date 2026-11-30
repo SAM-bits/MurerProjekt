@@ -46,7 +46,9 @@ namespace MurerProjekt.Repository
                             IsBlokforbandt,
                             AmountOfWindows,
                             IsBakkeMortel,
-                            IsFunktionsMortel
+                            IsFunktionsMortel,
+                            IsMurpap,
+                            IsMurfolie
                              )
                         output inserted.ProjectHouseChoicesId
                         VALUES
@@ -83,7 +85,9 @@ namespace MurerProjekt.Repository
                             @IsBlokforbandt,
                             @AmountOfWindows,
                             @IsBakkeMortel,
-                            @IsFunktionsMortel
+                            @IsFunktionsMortel,
+                            @IsMurpap,
+                            @IsMurfolie
                         )";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
@@ -105,6 +109,8 @@ namespace MurerProjekt.Repository
             cmd.Parameters.AddWithValue("@AmountOfWindows", choices.AmountOfWindows);
             cmd.Parameters.AddWithValue("@IsBakkeMortel", choices.IsBakkeMortel);
             cmd.Parameters.AddWithValue("@IsFunktionsMortel", choices.IsFunktionsMortel);
+            cmd.Parameters.AddWithValue("@IsMurpap", choices.IsMurpap);
+            cmd.Parameters.AddWithValue("@IsMurfolie", choices.IsMurfolie);
 
             // Fugetyper
             cmd.Parameters.AddWithValue("@IsbrandteFuge", choices.IsbrandteFuge);
@@ -193,6 +199,8 @@ namespace MurerProjekt.Repository
                 list.AmountOfWindows = reader.GetInt32(33);
                 list.IsBakkeMortel = reader.GetBoolean(34);
                 list.IsFunktionsMortel = reader.GetBoolean(35);
+                list.IsMurpap = reader.GetBoolean(35);
+                list.IsMurfolie = reader.GetBoolean(35);
             }
 
             reader.Close();

@@ -675,7 +675,6 @@ namespace MurerProjekt.Service
             return price;
         }
 
-
         #endregion filt
 
         #region Kvaderhjørne beregner
@@ -1109,7 +1108,7 @@ namespace MurerProjekt.Service
         #region Isolering både Glas og Kingspan
 
         /// <summary>
-        /// her laver jeg en tuple hvor den første retunere Antal og den anden pris
+        /// Retuner antal stykker for glasisolering
         /// </summary>
         /// <param name="amount"></param>
         /// <param name="materialId"></param>
@@ -1194,7 +1193,137 @@ namespace MurerProjekt.Service
             return Math.Round(priceTotal);
         }
 
+        /// <summary>
+        /// kingspan
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="materialId"></param>
+        /// <returns></returns>
+        public double GetAmountOfKingspan(ProjectHouse amount, int materialId)
+        {
+            int King63 = 22;
+            int king74 = 23;
+            int king80 = 24;
+            int king100 = 25;
+            int king120 = 26;
+
+            double amountTotal = 0;
+
+            if (King63 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    amountTotal = amount.HouseOverAllM2 / (double)item.AmountPerM2;
+                }
+            }
+            if (king74 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    amountTotal = amount.HouseOverAllM2 / (double)item.AmountPerM2;
+                }
+            }
+            if (king80 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    amountTotal = amount.HouseOverAllM2 / (double)item.AmountPerM2;
+                }
+            }
+            if (king100 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    amountTotal = amount.HouseOverAllM2 / (double)item.AmountPerM2;
+                }
+            }
+            if (king120 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    amountTotal = amount.HouseOverAllM2 / (double)item.AmountPerM2;
+                }
+            }
+
+            return Math.Ceiling(amountTotal);
+        }
+
+        public double GetPriceOfKingspan(int materialId, double amount)
+        {
+            int King63 = 22;
+            int king74 = 23;
+            int king80 = 24;
+            int king100 = 25;
+            int king120 = 26;
+            double priceTotal = 0;
+
+            if (King63 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    priceTotal = amount * (double)item.Price;
+                }
+            }
+            if (king74 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    priceTotal = amount * (double)item.Price;
+                }
+            }
+            if (king80 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    priceTotal = amount * (double)item.Price;
+                }
+            }
+            if (king100 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    priceTotal = amount * (double)item.Price;
+                }
+            }
+            if (king120 == materialId)
+            {
+                foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+                {
+                    priceTotal = amount * (double)item.Price;
+                }
+            }
+
+            return Math.Round(priceTotal);
+        }
+
         #endregion Isolering både Glas og Kingspan
+
+        #region Fugtspærre (murfolie eller pap)
+
+        public double AmountOfFugtsparre(ProjectHouse amount, int materialId)
+        {
+            double totalAmount = 0;
+
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+            {
+                Console.WriteLine(item);
+                totalAmount = amount.LenghtOfHouse / item.AmountPerM2;
+            }
+            return Math.Ceiling(totalAmount);
+        }
+
+        public double GetPriceOfFugtsparre(int materialId, double amount)
+        {
+            double totalPrice = 0;
+
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+            {
+                totalPrice = amount * (double)item.Price;
+            }
+            return Math.Ceiling(totalPrice);
+        }
+
+        #endregion Fugtspærre (murfolie eller pap)
 
         #region denne her sektion er primært til de materialer hvor det er nødvendigt at have udfra de mål som er angivet fra brugeren for huset så som tjære grus osv.
 

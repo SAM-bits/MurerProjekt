@@ -14,6 +14,17 @@ ProjectHouseChoicesRepo choices = new();
 AmountService service = new(materialsCreater, test, getPrice);
 List<Materials> listeBack = new();
 
+
+
+
+//double amount = service.AmountOfMurpap(opretProjekt.Read(7, 1), 6);
+//double price = service.GetPriceOfMurpap(6, amount);
+
+
+
+
+
+
 //double price = 0;
 //double amount = 0;
 

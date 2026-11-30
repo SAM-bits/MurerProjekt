@@ -50,6 +50,81 @@
 			</fieldset>
 		</fieldset>
 
+		@*Murpap    *@
+		<fieldset class="box">
+
+
+		<fieldset class="box">
+			<legend>Murpap  </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+				<p>
+         Den korrekte udførelsesmetode er at anvende murpap kombineret med skråhjørner. Denne løsning kræver cirka 2 ekstra arbejdsdage at udføre korrekt, og der vil derfor blive beregnet et ekstra tillæg for arbejdet.
+
+					Alternativt kan du vælge den nuværende udførelsesmetode med murfolie, som udføres uden ekstra tillæg.
+
+				</p>
+				<img src="~/Picture/murpap.png
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+
+				<br />
+				<br />
+
+					<div class="mb-3">
+
+						<label>Skal husets udførses med murpap ? </label>
+						<input type="checkbox" asp-for="Choices.IsMurpap" />
+					</div>
+
+					@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
+					{
+					<p class="text-danger"> @Model.ErrorFugtsparre	</p>
+
+					}
+				</fieldset>
+			</fieldset>
+
+			@*Murfolie   *@
+		<fieldset class="box">
+			<legend>Murfolie  </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks:</label>
+				<p>
+						Murfolie anvendes af mange byggefirmaer, da det er en hurtigere og nemmere løsning, som effektiviserer arbejdsprocessen.
+
+						Det er dog uklart, om denne metode er godkendt i henhold til Murbogen. Hvis man ønsker at følge Murbogens anbefalinger, anbefales det derfor at anvende murpapmetoden med skråhjørner, som er den traditionelle udførelsesmetode.
+
+				</p>
+				<img src="~/Picture/Murfolie.png
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+
+				<br />
+				<br />
+
+					<div class="mb-3">
+
+						<label>Skal husets udførses med murfolie ? </label>
+						<input type="checkbox" asp-for="Choices.IsMurfolie" />
+					</div>
+
+					@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
+					{
+					<p class="text-danger"> @Model.ErrorFugtsparre	</p>
+
+					}
+				</fieldset>
+			</fieldset>
+
+
+
+		</fieldset>
+
+
+
 		@*Forbandt  ?   *@
 		<fieldset class="box">
 			<legend>Forbandt  </legend>
