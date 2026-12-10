@@ -16,7 +16,7 @@ values (7,1,1,1,1,1,1,3)
 
 --updater indeholde , brug 7 og 15 da jeg bruger den til razor tjek 
 update Murer.ProjectHouseChoices
-set IsMurfolie=1
+set IsParcelHus=1
 where PersonId = 7 and ProjectHouseChoicesId = 1
 update Murer.ProjectHouseChoices
 set IsMurpap=1
@@ -25,8 +25,13 @@ where PersonId = 7 and ProjectHouseChoicesId = 1
 
 --tilføj flere datatyper til table 
 alter table Murer.ProjectHouseChoices
-add IsMurfolie BIT Default 0
+add HasBinder BIT Default 1
 
 --Slet datatype . 
 alter table Murer.ProjectHouseChoices
-drop column IsFilt 
+drop column HasBinder 
+
+--slet rækker med projektid 
+delete from Murer.ProjectHouseChoices
+where ProjectHouseChoicesId = 2
+

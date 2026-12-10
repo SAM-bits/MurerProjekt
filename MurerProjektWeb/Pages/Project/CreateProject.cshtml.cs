@@ -33,22 +33,23 @@ namespace MurerProjektWeb.Pages
         {
             int? test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return test;
+            return personId;
         }
 
         public int? ProjectChoiseId()
         {
             int? test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
-            return test;
+            return ProjectId;
         }
 
-        public void OnPostCreate()
+        public IActionResult OnPostCreate()
         {
             int projectId = 0;
             Console.WriteLine(NewHouseProject.Name);
             projectId = _project.CreateProjekt(NewHouseProject, PersonId(), ProjectChoiseId());
             HttpContext.Session.SetInt32("ProjectId", projectId);
+            return RedirectToPage("/Project/MaterialsOptions");
         }
 
         public void OnGet()

@@ -4,7 +4,7 @@
 }
 
 <div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
-	<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+	<div style="border: 1px solid #ccc; padding: 25px; margin-bottom: 15px;">
 
 		<form method="post" asp-page-handler="CreatePerson">
 			<div class="mb-3">
@@ -12,8 +12,8 @@
 				<input asp-for="CreatePerson.IsAdmin" class="form-control" placeholder="Indtast en kode hvis du er amdin." />
 			</div>
 			<div class="mb-3">
-				<label for="Name">Fornavn </label>
-				<input asp-for="CreatePerson.IsEmployee" class="form-control" placeholder="Indtast en kode hvis du er ansat" />
+				<label for="Name">Er Du en ansat? </label>
+				<input asp-for="CreatePerson.IsEmployee" class="form-control" placeholder="Indtast en kode hvis du er en ansat" />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Fornavn </label>
@@ -54,6 +54,9 @@
 			<div class="mb-3">
 				<label for="Name">Kodeordet</label>
 				<input asp-for="CreatePerson.UserPassword" class="form-control" placeholder="12345678!A" />
+				<li>Mindst 8 tegn</li>
+				<li>Mindst 1 specialtegn (!" #¤%&)</li>
+				<li>Mindst 1 stort bogstav</li>
 			</div>
 			<div class="mb-3">
 				<label for="Name">Gentage kodetordet</label>
@@ -61,7 +64,7 @@
 			</div>
 
 			<button type="submit" class="btn btn-secondary">
-				Navnet på knap
+				Opret
 			</button>
 		</form>
 	</div>

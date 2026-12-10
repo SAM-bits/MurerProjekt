@@ -1,0 +1,136 @@
+﻿@page
+@using MurerProjekt.Model
+@model MurerProjektWeb.Pages.Project.ProjectOverviewModel
+@{
+}
+
+<div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
+
+	@*Material Picked sektion*@
+	<fieldset class="boxOverview">
+		<legend>Materialer :  </legend>
+		<table class="table table-striped">
+			<thead>
+
+				<tr>
+					<th scope="col">Navn</th>
+					<th scope="col">Butik</th>
+					<th scope="col">Varernummer</th>
+					<th scope="col">Antal</th>
+					<th scope="col">Antal Kg</th>
+					<th scope="col">Material pris</th>
+					<th scope="col">Pris antal kg</th>
+					<th scope="col">samlet pris </th>
+				</tr>
+			</thead>
+			<tbody>
+
+				@foreach (ProjectMaterialsPicked item in Model.PickedMaterials)
+				{
+					<tr>
+						<th scope="row" class="nameColumn">@item.Name</th>
+						<td>@item.Store</td>
+						<td>@item.ItemNumber</td>
+						<td>@item.Amount</td>
+						<td>@item.AmountKg </td>
+						<td>@item.MaterialPrice.ToString("N")</td>
+						<td>@item.PriceAmountKg.ToString("N")</td>
+						<td>@item.PriceAmount.ToString("N")</td>
+					</tr>
+				}
+				<tr>
+					<th colspan="6">Total pris</th>
+					<th colspan="2" class="text-end">
+						Total: @Model.MaterialPrice.ToString("N") ,-Kr
+					</th>
+				</tr>
+			</tbody>
+		</table>
+	</fieldset>
+
+	@*Tillægs sektion *@
+	<fieldset class="boxOverview">
+
+		<legend>Fast tillæg :  </legend>
+		<table class="table table-striped">
+			<thead>
+
+				<tr>
+					<th scope="col">Navn</th>
+					<th scope="col">Pris</th>
+				</tr>
+			</thead>
+			<tbody>
+
+				@foreach (AdditionRegister item in Model.AdditionRegisters)
+				{
+					<tr>
+						<th scope="row" class="nameColumn">@item.Name</th>
+						<td>@item.Price.ToString("N")</td>
+					</tr>
+				}
+				<tr>
+					<th colspan="5">Total pris</th>
+					<th colspan="2" class="text-end">
+						Total: @Model.AdditionPrice.ToString("N") ,-Kr
+					</th>
+				</tr>
+			</tbody>
+		</table>
+	</fieldset>
+
+	@*Tillægs med antal *@
+	<fieldset class="boxOverview">
+
+		<legend>Tillægs pr enhed :  </legend>
+		<table class="table table-striped">
+			<thead>
+
+				<tr>
+					<th scope="col">Navn</th>
+					<th scope="col">Pris for tillæg</th>
+					<th scope="col">Antal</th>
+					<th scope="col">Pris</th>
+				</tr>
+			</thead>
+			<tbody>
+
+				@foreach (AdditionOnAmount item in Model.AdditionOnAmounts)
+				{
+					<tr>
+						<th scope="row" class="nameColumn">@item.Name</th>
+						<td>@item.AdditionPrice.ToString("N")</td>
+						<td>@item.Amount</td>
+						<td>@item.Price.ToString("N")</td>
+					</tr>
+				}
+				<tr>
+					<th colspan="5">Total pris</th>
+					<th colspan="2" class="text-end">
+						Total: @Model.AdditionAmountPrice.ToString("N") ,-Kr
+					</th>
+				</tr>
+			</tbody>
+		</table>
+	</fieldset>
+
+	@*Total pris *@
+	<fieldset class="boxOverview">
+		<table class="table table-striped">
+			<tr>
+				<th colspan="5">Total pris</th>
+				<th colspan="2" class="text-end">
+					Total: @Model.TotalPrice.ToString("N") ,-Kr
+				</th>
+			</tr>
+		</table>
+	</fieldset>
+
+	@*Ny sektion*@
+	<fieldset class="boxOverview">
+	</fieldset>
+
+	@*Ny sektion*@
+	<fieldset class="boxOverview">
+	</fieldset>
+</div>

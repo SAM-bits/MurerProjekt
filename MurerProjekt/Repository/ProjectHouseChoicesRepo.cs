@@ -48,7 +48,11 @@ namespace MurerProjekt.Repository
                             IsBakkeMortel,
                             IsFunktionsMortel,
                             IsMurpap,
-                            IsMurfolie
+                            IsMurfolie,
+                            IsParcelHus,
+                            IsBoksHus,
+                            IsEtageHus,
+                            HasBinder
                              )
                         output inserted.ProjectHouseChoicesId
                         VALUES
@@ -87,7 +91,11 @@ namespace MurerProjekt.Repository
                             @IsBakkeMortel,
                             @IsFunktionsMortel,
                             @IsMurpap,
-                            @IsMurfolie
+                            @IsMurfolie,
+                            @IsParcelHus,
+                            @IsBoksHus,
+                            @IsEtageHus,
+                            @HasBinder
                         )";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
@@ -111,6 +119,10 @@ namespace MurerProjekt.Repository
             cmd.Parameters.AddWithValue("@IsFunktionsMortel", choices.IsFunktionsMortel);
             cmd.Parameters.AddWithValue("@IsMurpap", choices.IsMurpap);
             cmd.Parameters.AddWithValue("@IsMurfolie", choices.IsMurfolie);
+            cmd.Parameters.AddWithValue("@IsParcelHus", choices.IsParcelHus);
+            cmd.Parameters.AddWithValue("@IsBoksHus", choices.IsBoksHus);
+            cmd.Parameters.AddWithValue("@IsEtageHus", choices.IsEtageHus);
+            cmd.Parameters.AddWithValue("@HasBinder", choices.HasBinder);
 
             // Fugetyper
             cmd.Parameters.AddWithValue("@IsbrandteFuge", choices.IsbrandteFuge);
@@ -199,8 +211,12 @@ namespace MurerProjekt.Repository
                 list.AmountOfWindows = reader.GetInt32(33);
                 list.IsBakkeMortel = reader.GetBoolean(34);
                 list.IsFunktionsMortel = reader.GetBoolean(35);
-                list.IsMurpap = reader.GetBoolean(35);
-                list.IsMurfolie = reader.GetBoolean(35);
+                list.IsMurpap = reader.GetBoolean(36);
+                list.IsMurfolie = reader.GetBoolean(37);
+                list.IsBoksHus = reader.GetBoolean(38);
+                list.IsEtageHus = reader.GetBoolean(39);
+                list.IsParcelHus = reader.GetBoolean(40);
+                list.HasBinder = reader.GetBoolean(41);
             }
 
             reader.Close();

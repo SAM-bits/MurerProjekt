@@ -63,6 +63,7 @@ body {
     justify-content: center;
     width: 100%
 }
+
 .MaterialBoks {
     display: flex;
     flex-wrap: wrap;
@@ -92,9 +93,17 @@ body {
 .boxPrice {
     margin-bottom: 20px;
     padding: 15px;
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     border-radius: 6px;
-    width: 560px;
+    width: 570px;
+}
+
+.boxOverview {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    width: 10000px;
 }
 
 .boxRadio {

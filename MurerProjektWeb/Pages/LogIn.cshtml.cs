@@ -47,7 +47,7 @@ namespace MurerProjektWeb.Pages
             {
                 HttpContext.Session.SetInt32("LoggedId", personId);
                 HttpContext.Session.SetString("FirstLastName", firstLastName);
-                return RedirectToPage("/User/Index");
+                return RedirectToPage("/User/UserStart");
             }
 
             return RedirectToPage();

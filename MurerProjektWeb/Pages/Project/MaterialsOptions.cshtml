@@ -235,7 +235,7 @@
 		@* Skifer section *@
 		@if (Model.Choices.IsSkifer == true)
 		{
-			
+
 			<fieldset class="boxPrice">
 
 				<div class="MaterialBoks" role="group">
@@ -286,9 +286,7 @@
 					</div>
 				</div>
 			</fieldset>
-		
-		
-		
+
 		}
 		@*Glasuld iso  *@
 		@if (Model.Choices.IsGlasuld == true)
@@ -354,11 +352,11 @@
 							{
 								<div class="mb-3 col-20">
 									<br />
-									<label style="">Pris isolering </label>
+									<label style="">Pris for material </label>
 									<p style="font-weight: bold;">@Model.PriceOfKingspan -,Kr</p>
 									<label>Kingspan isolering  </label>
 									<label style="">Antal stykker </label>
-									<p style="font-weight: bold;">@Model.AmountOfKingspan pose(r)</p>
+									<p style="font-weight: bold;">@Model.AmountOfKingspan pakke(r)</p>
 									<label>Kingspan isolering  </label>
 									<select asp-for="KingspanMaterialsId">
 										@foreach (Materials item in Model.Materials)
@@ -388,8 +386,6 @@
 				</div>
 			</fieldset>
 		}
-
-		
 
 		@*Filt *@
 		@if (Model.Choices.IsFilt == true)
@@ -448,60 +444,174 @@
 
 		}
 
-
 		@*fugtspærre sektion *@
 
-			
-			<fieldset class="boxPrice">
+		<fieldset class="boxPrice">
 
-				<div class="MaterialBoks" role="group">
-					<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-						<form method="post" asp-page-handler="Fugtsparre">
-							<label> Fugtspærre </label>
-							<button type="submit" class="btn btn-secondary">
-								Vis Fugtspærre muligheder
-							</button>
-							@if (Model.ShowFugtsparre==true)
-							{
+			<div class="MaterialBoks" role="group">
+				<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+					<form method="post" asp-page-handler="Fugtsparre">
+						<label> Fugtspærre </label>
+						<button type="submit" class="btn btn-secondary">
+							Vis Fugtspærre muligheder
+						</button>
+						@if (Model.ShowFugtsparre == true)
+						{
 
-								<div class="mb-3 col-20">
-									<br />
-									<label style="">Pris for Filt </label>
-									<p style="font-weight: bold;">@Model.PriceOfFugtsparre -,Kr</p>
-									<label>Fugtspærre pris  </label>
-									<label style="">Antal rulle(r) </label>
-									<p style="font-weight: bold;">@Model.AmountOFFugtsparre rulle(r)</p>
-									<label>Fugtspærre  </label>
+							<div class="mb-3 col-20">
+								<br />
+								<label style="">Pris for Fugtspærre </label>
+								<p style="font-weight: bold;">@Model.PriceOfFugtsparre -,Kr</p>
+								<label style="">Antal rulle(r) </label>
+								<p style="font-weight: bold;">@Model.AmountOFFugtsparre rulle(r)</p>
+								<label>Fugtspærre  </label>
 
-									<select asp-for="FugtsparreMaterialId">
-										@foreach (Materials item in Model.Materials)
-										{
-											<option value="@item.MaterialId">
-												@item.Name
-											</option>
-										}
-									</select>
-									<button type="submit" class="btn btn-secondary">
-										Se pris!
-									</button>
-								</div>
+								<select asp-for="FugtsparreMaterialId">
+									@foreach (Materials item in Model.Materials)
+									{
+										<option value="@item.MaterialId">
+											@item.Name
+										</option>
+									}
+								</select>
+								<button type="submit" class="btn btn-secondary">
+									Se pris!
+								</button>
+							</div>
 
-							}
-						</form>
+						}
+					</form>
 
-						<div class="btn-group-custom-center" role="group">
-							@if (Model.PriceOfFugtsparre > 0)
-							{
-								<form method="post" asp-page-handler="FugtsparreConfirm">
-									<input type="hidden" asp-for="AmountOFFugtsparre" />
-									<input type="hidden" asp-for="FugtsparreMaterialId" />
-									<button type="submit" class="btn btn-secondary"> Gem valgte!  </button>
-								</form>
+					<div class="btn-group-custom-center" role="group">
+						@if (Model.PriceOfFugtsparre > 0)
+						{
+							<form method="post" asp-page-handler="FugtsparreConfirm">
+								<input type="hidden" asp-for="AmountOFFugtsparre" />
+								<input type="hidden" asp-for="FugtsparreMaterialId" />
+								<button type="submit" class="btn btn-secondary"> Gem valgte!  </button>
+							</form>
 
-							}
-						</div>
+						}
 					</div>
 				</div>
-			</fieldset>
+			</div>
+		</fieldset>
+
+		@*tjærre sektion *@
+
+		<fieldset class="boxPrice">
+
+			<div class="MaterialBoks" role="group">
+				<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+					<form method="post" asp-page-handler="Tjaerre">
+						<label> Tjær </label>
+						<button type="submit" class="btn btn-secondary">
+							Vis tjære
+						</button>
+						@if (Model.ShowTjaerre == true)
+						{
+
+							<div class="mb-3 col-20">
+								<br />
+								<label style="">Pris for tjære </label>
+								<p style="font-weight: bold;">@Model.PriceOfTjaerre300 -,Kr</p>
+								<label style="">Antal stykke(r) </label>
+								<p style="font-weight: bold;">@Model.TjaerreAmount300 </p>
+								<label>Tjære  </label>
+
+								<select asp-for="TjaerreMaterialId">
+									@foreach (Materials item in Model.Materials)
+									{
+										<option value="@item.MaterialId">
+											@item.Name
+										</option>
+									}
+								</select>
+								<button type="submit" class="btn btn-secondary">
+									Se pris!
+								</button>
+							</div>
+						}
+					</form>
+
+					<div class="btn-group-custom-center" role="group">
+						@if (Model.PriceOfTjaerre300 > 0)
+						{
+							<form method="post" asp-page-handler="TjaerreConfirm">
+								<input type="hidden" asp-for="TjaerreAmount300" />
+								<input type="hidden" asp-for="TjaerreMaterialId" />
+								<button type="submit" class="btn btn-secondary"> Gem valgte!  </button>
+							</form>
+						}
+					</div>
+				</div>
+			</div>
+		</fieldset>
+
+		@*tudsventil sektion *@
+
+		<fieldset class="boxPrice">
+
+			<div class="MaterialBoks" role="group">
+				<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+					<form method="post" asp-page-handler="Studsventil">
+						<label> Studsventil </label>
+						<button type="submit" class="btn btn-secondary">
+							Vis studsventil
+						</button>
+						@if (Model.ShowStudsventil == true)
+						{
+
+							<p> Studsventil bruges til at der kan ventilere i hulmuren for at holde cirkelsion og holde hulmuren tør , vælge farven som matcher til din valg af mursten, </p>
+
+							<br />
+							<br />
+
+							<img src="~/Picture/Studsventil.png"
+								 class="thumbnail"
+								 onclick="showImage(this.src)"
+								 alt="Hulfuge">
+							<img />
+
+							<div class="mb-3 col-20">
+								<br />
+								<label style="">Pris for Studsventil </label>
+								<p style="font-weight: bold;">@Model.PriceOfStudsventil -,Kr</p>
+								<label style="">Antal stykke(r) </label>
+								<p style="font-weight: bold;">@Model.StudsventilAmount </p>
+								<label>Studsventil  </label>
+
+								<select asp-for="StudsventilMaterialId">
+									@foreach (Materials item in Model.Materials)
+									{
+										<option value="@item.MaterialId">
+											@item.Name
+										</option>
+									}
+								</select>
+								<button type="submit" class="btn btn-secondary">
+									Se pris!
+								</button>
+							</div>
+						}
+					</form>
+					<div class="btn-group-custom-center" role="group">
+						@if (Model.PriceOfStudsventil > 0)
+						{
+							<form method="post" asp-page-handler="StudsventilConfirm">
+								<input type="hidden" asp-for="StudsventilAmount" />
+								<input type="hidden" asp-for="StudsventilMaterialId" />
+								<button type="submit" class="btn btn-secondary"> Gem valgte!  </button>
+							</form>
+						}
+					</div>
+				</div>
+			</div>
+		</fieldset>
+
+		<form method="post" asp-page-handler="AddAddition">
+
+			<button type="submit" class="btn btn-secondary"> Tilføj Tillæg   </button>
+		</form>
 	</fieldset>
 </div>

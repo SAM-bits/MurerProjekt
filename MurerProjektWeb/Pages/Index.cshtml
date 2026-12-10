@@ -2,6 +2,9 @@
 @model IndexModel
 @{
 	ViewData["Title"] = "Home page";
+
+	Layout ="_UserLayout";
+
 }
 
 <div class="text-center">
@@ -10,25 +13,25 @@
 </div>
 
 <div class="btn-group-custom" role="group" aria-label="Aktiviteter">
-
-	<a asp-page="/TestOnly/PersonCreater" class="btn btn-secondary">
-		Søg efter personer
-	</a>
-	<a asp-page="/Project/CreateProject" class="btn btn-secondary">
-		Opret projekt
-	</a>
-	<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
-		Valgmuligheder
-	</a>
-	<a asp-page="/Project/MaterialsOptions" class="btn btn-secondary">
-		MaterialsOptions
-	</a>
-	<a asp-page="CreateUser" class="btn btn-secondary">
-		Opret Konto
-	</a>
-	<a asp-page="LogIn" class="btn btn-secondary">
-		Login
-	</a>
+</a>
+<a asp-page="/Project/ProjectOverview" class="btn btn-secondary">
+	Vis Alt valgte
+</a>
+<a asp-page="/Project/CreateProject" class="btn btn-secondary">
+	Opret projekt
+</a>
+<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
+	Valgmuligheder
+</a>
+<a asp-page="/Project/MaterialsOptions" class="btn btn-secondary">
+	MaterialsOptions
+</a>
+<a asp-page="CreateUser" class="btn btn-secondary">
+	Opret Konto
+</a>
+<a asp-page="LogIn" class="btn btn-secondary">
+	Login
+</a>
 </div>
 
 <br />

@@ -66,5 +66,11 @@ namespace MurerProjekt.Enum
         Skifer1800,
         Skifer2000,
         Skifer2200,
+
+        // sokkelgrus
+        SokkelGrus,
+
+        //SokkelCement
+        SokkelCement
     }
 }

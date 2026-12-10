@@ -6,6 +6,9 @@ namespace MurerProjekt.Model
 {
     public class ProjectHouseChoices
     {
+        // id
+        public int ProjectHouseChoicesId { get; set; }
+
         //mortel type
         public bool IsBakkeMortel { get; set; }
 
@@ -33,6 +36,8 @@ namespace MurerProjekt.Model
         public bool HasCarlsberg { get; set; }
 
         public bool HasDoubleOverLigger { get; set; }
+
+        public bool HasEnkeltOverligger { get; set; }
 
         //såbænk
         public bool IsSkifer { get; set; }
@@ -67,9 +72,33 @@ namespace MurerProjekt.Model
         public bool Is1_2Stensforbandt { get; set; }
         public bool IsBlokforbandt { get; set; }
 
-       // fugtspærre
-       public bool IsMurpap { get; set; }
+        // fugtspærre
+        public bool IsMurpap { get; set; }
+
         public bool IsMurfolie { get; set; }
+
+        //Hustype
+        public bool IsParcelHus { get; set; }
+
+        public bool IsBoksHus { get; set; }
+        public bool IsEtageHus { get; set; }
+
+        //binder
+        public bool HasBinder { get; set; } = true;
+
+        public bool BinderKingspan { get; set; }
+
+        // falsisolering
+        public bool IsFalsIsolering { get; set; }
+
+        //kontakt firma
+        public bool ContactFirma { get; set; }
+
+        //oprydning
+        public bool IsOprydning { get; set; }
+
+        // Sokkel puds
+        public bool IsSokkelPuds { get; set; }
 
         public int AmountOfWindows
         {

@@ -14,16 +14,18 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IPersonRepo, PersonRepo>();
 builder.Services.AddScoped<MaterialsRepo>();
 builder.Services.AddScoped<ProjectHouse>();
-builder.Services.AddScoped<AmountRegister>();
+//builder.Services.AddScoped<AmountRegister>();
 builder.Services.AddScoped<AmountService>();
 builder.Services.AddScoped<ProjektHouseRepo>();
 builder.Services.AddScoped<AdditionsInput>();
 builder.Services.AddScoped<Addition>();
 builder.Services.AddScoped<AdditionRepo>();
 builder.Services.AddScoped<AdditionRegister>();
-builder.Services.AddScoped<AdditionRegisterRepo>();
+//builder.Services.AddScoped<AdditionRegisterRepo>();
 builder.Services.AddScoped<ProjectHouseChoicesRepo>();
 builder.Services.AddScoped<ProjectHouseChoices>();
+builder.Services.AddScoped<ProjectMaterialsPicked>();
+builder.Services.AddScoped<ReadAllRepo>();
 
 var app = builder.Build();
 

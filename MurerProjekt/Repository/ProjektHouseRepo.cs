@@ -246,17 +246,17 @@ namespace MurerProjekt.Repository
             return project;
         }
 
-        public List<ProjectHouse> ReadList(int personid)
+        public List<ProjectHouse> ReadAsList(int? id)
         {
             DBConnector.ConnectToDB();
 
-            string sqlComm = @"Select ProjectHouseId,
+            string sqlComm = @"Select
+                            ProjectHouseId,
                             Name,
                             LenghtOfHouse,
                             HouseOverallM2,
                             AmountOfWindowsM2,
                             AmountOfDoorsM2,
-                            PersonId,
                             HouseHeight,
                             AmountWindowSaalBaenk,
                             AmountOfSpidsGavl,
@@ -266,18 +266,38 @@ namespace MurerProjekt.Repository
                             AmountOfHjorner,
                             AmountOfCarlsberg,
                             AmountOfDoubleOverligger,
-                            HeightOfSojler
+                            HeightOfSojler,
+                            WindowsLenght1,
+                            WindowsLenght2,
+                            WindowsLenght3,
+                            WindowsLenght4,
+                            WindowsLenght5,
+                            WindowsLenght6,
+                            WindowsLenght7,
+                            WindowsLenght8,
+                            WindowsLenght9,
+                            WindowsLenght10,
+                            WindowsLenght11,
+                            WindowsLenght12,
+                            WindowsLenght13,
+                            WindowsLenght14,
+                            WindowsLenght15,
+                            WindowsLenght16,
+                            WindowsLenght17,
+                            WindowsLenght18,
+                            WindowsLenght19,
+                            WindowsLenght20,
+                            ProjectHouseChoicesId
 
                             from Murer.ProjectHouse
-                            where PersonId = @id ";
+                            where PersonId = @id";
 
             SqlCommand cmd = new SqlCommand(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"id", personid);
+            cmd.Parameters.AddWithValue(@"id", id);
 
+            List<ProjectHouse> emptyList = new();
             SqlDataReader reader = cmd.ExecuteReader();
-            List<ProjectHouse> emptylist = new();
-
             while (reader.Read())
             {
                 ProjectHouse project = new();
@@ -297,14 +317,34 @@ namespace MurerProjekt.Repository
                 project.AmountOfCarlsberg = reader.GetDouble(13);
                 project.AmountOfDoubleOverligger = reader.GetDouble(14);
                 project.HeightOfSojler = reader.GetDouble(15);
-
-                emptylist.Add(project);
+                project.WindowsLenght1 = reader.GetDouble(16);
+                project.WindowsLenght2 = reader.GetDouble(17);
+                project.WindowsLenght3 = reader.GetDouble(18);
+                project.WindowsLenght4 = reader.GetDouble(19);
+                project.WindowsLenght5 = reader.GetDouble(20);
+                project.WindowsLenght6 = reader.GetDouble(21);
+                project.WindowsLenght7 = reader.GetDouble(22);
+                project.WindowsLenght8 = reader.GetDouble(23);
+                project.WindowsLenght9 = reader.GetDouble(24);
+                project.WindowsLenght10 = reader.GetDouble(25);
+                project.WindowsLenght11 = reader.GetDouble(26);
+                project.WindowsLenght12 = reader.GetDouble(27);
+                project.WindowsLenght13 = reader.GetDouble(28);
+                project.WindowsLenght14 = reader.GetDouble(29);
+                project.WindowsLenght15 = reader.GetDouble(30);
+                project.WindowsLenght16 = reader.GetDouble(31);
+                project.WindowsLenght17 = reader.GetDouble(32);
+                project.WindowsLenght18 = reader.GetDouble(33);
+                project.WindowsLenght19 = reader.GetDouble(34);
+                project.WindowsLenght20 = reader.GetDouble(35);
+                project.ProjectHouseChoicesId = reader.GetInt32(36);
+                emptyList.Add(project);
             }
 
             reader.Close();
             DBConnector.DisconnectToDB();
 
-            return emptylist;
+            return emptyList;
         }
 
         public void Update(ProjectHouse project, int personid, int projectId)

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MurerProjekt.Model;
 using MurerProjekt.Repository;
+using System.Reflection.Metadata.Ecma335;
 
 namespace MurerProjektWeb.Pages.Project
 {
@@ -26,7 +27,7 @@ namespace MurerProjektWeb.Pages.Project
         public string ErrorSaalbaenk { get; set; }
         public string ErrorLoberforbandt { get; set; }
         public string ErrorFugtsparre { get; set; }
-
+        public string ErrorTypeHus { get; set; }
 
         #region PersonId and ProjectId From Session
 
@@ -39,8 +40,9 @@ namespace MurerProjektWeb.Pages.Project
 
         public int? ProjectId()
         {
+            int? test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectId");
-            return ProjectId;
+            return test;
         }
 
         #endregion PersonId and ProjectId From Session
@@ -139,7 +141,6 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion Mørteltype eller funktion ?
 
-
             #region Murpap eller murfolie ?
 
             int fugtsparre = 0;
@@ -163,8 +164,35 @@ namespace MurerProjektWeb.Pages.Project
                 return Page();
             }
 
-            #endregion Mørteltype eller funktion ?
+            #endregion Murpap eller murfolie ?
 
+            #region
+
+            int typeHus = 0;
+            if (Choices.IsParcelHus == true)
+            {
+                typeHus++;
+            }
+            if (Choices.IsBoksHus == true)
+            {
+                typeHus++;
+            }
+            if (Choices.IsEtageHus == true)
+            {
+                typeHus++;
+            }
+            if (typeHus > 1)
+            {
+                ErrorTypeHus = "Der kan kun vælges et type hus ";
+                return Page();
+            }
+            if (typeHus < 1)
+            {
+                ErrorTypeHus = "Der skal vælges hus type.  ";
+                return Page();
+            }
+
+            #endregion
 
             Console.WriteLine(Choices.IsMurpap);
             Console.WriteLine(Choices.IsMurfolie);
@@ -196,9 +224,9 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion
 
+            Console.WriteLine(PersonId());
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            int projectHouseChoices = 0;
-            projectHouseChoices = _choices.CreateChoices(Choices, PersonId());
+            int projectHouseChoices = _choices.CreateChoices(Choices, PersonId());
             HttpContext.Session.SetInt32("ProjectHouseChoicesId", projectHouseChoices);
 
             #region debuggin med CW
@@ -227,7 +255,7 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion debuggin med CW
 
-            return Redirect("/Project/CreateProject");
+            return RedirectToPage("/Project/CreateProject");
         }
 
         public void OnGet()

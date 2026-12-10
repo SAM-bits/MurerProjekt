@@ -111,38 +111,11 @@ CREATE TABLE Murer.ProjectHouseChoices
     IsVandfaldsFuge BIT NOT NULL DEFAULT 0
 );
 
-exec sp_help 'Murer.ProjectHouseChoices'
-
-update Murer.ProjectHouseChoices
-set IsFilt=0
-where PersonId = 7
-
-alter table Murer.ProjectHouseChoices
-add IsFilt BIT Default 0
-
-alter table Murer.ProjectHouseChoices
-drop column IsFilt 
-
-
-
-select * from Murer.AmountRegister
-select * from Murer.AdditionRegister
-
-
-alter table Murer.AdditionRegister 
-drop column HouseHeight
-
-alter table Murer.Addition 
-drop column AmounterRegisterId
-
-drop table Murer.AdditionTest
-
-
-
 CREATE table Murer.Addition
 (
-AdditionId Nvarchar(50) primary key,
-AdditionPrice Decimal (10,2)
+AdditionId INT primary key IDENTITY,
+Name NVarchar(50) Not null , 
+Price Decimal (10,2) Not null,
 
 );
 
@@ -150,9 +123,9 @@ AdditionPrice Decimal (10,2)
 
 Create table Murer.AdditionRegister 
 (
-AdditionRegister int primary key Identity,
-AmountRegisterId int foreign key (AmountRegisterId) references Murer.AmountRegister (AmounterRegisterId),
-AdditionId Nvarchar(50) foreign key (AdditionId) references Murer.Addition (AdditionId)
+AdditionRegisterId int primary key Identity,
+ProjectHouseChoicesId int foreign key (ProjectHouseChoicesId) references Murer.ProjectHouseChoices(ProjectHouseChoicesId),
+AdditionId int foreign key (AdditionId) references Murer.Addition (AdditionId)
 
 );
 

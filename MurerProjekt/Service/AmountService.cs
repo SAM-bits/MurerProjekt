@@ -15,7 +15,6 @@ namespace MurerProjekt.Service
 {
     public class AmountService
     {
-        private readonly Materials _materials;
         private readonly MaterialsRepo _getItemNumber;
         private readonly ProjectHouse _projectHouse;
         private readonly AdditionRepo _addition;
@@ -232,27 +231,27 @@ namespace MurerProjekt.Service
             return (double)price;
         }
 
-        public void AddBrickAmountPriceDB(int? projectId, double brikcAmout, double brickPrice)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddBrickAmountPriceDB(int? projectId, double brikcAmout, double brickPrice)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,BrickAmount,BrickPrice)
-                               Select ProjectHouseId, @BrickAmount,@BrickPrice
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,BrickAmount,BrickPrice)
+        //                       Select ProjectHouseId, @BrickAmount,@BrickPrice
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", projectId);
-            cmd.Parameters.AddWithValue(@"BrickAmount", brikcAmout);
-            cmd.Parameters.AddWithValue(@"BrickPrice", brickPrice);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", projectId);
+        //    cmd.Parameters.AddWithValue(@"BrickAmount", brikcAmout);
+        //    cmd.Parameters.AddWithValue(@"BrickPrice", brickPrice);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("BrickPrice oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("BrickPrice oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Mursten sektion
 
@@ -295,27 +294,27 @@ namespace MurerProjekt.Service
             return (double)price;
         }
 
-        public void AddFunktionsMortelPriceDB(int? id, double amount, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddFunktionsMortelPriceDB(int? id, double amount, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,FunktionsMortelAmount,FunktionsMortelPrice)
-                               Select ProjectHouseId, @Amount,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,FunktionsMortelAmount,FunktionsMortelPrice)
+        //                       Select ProjectHouseId, @Amount,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Amount", amount);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Amount", amount);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("FunktionsMortelPrice oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("FunktionsMortelPrice oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Funktionmørtel sektion
 
@@ -338,27 +337,27 @@ namespace MurerProjekt.Service
             return (double)price;
         }
 
-        public void AddCementPriceDB(int? id, double amount, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddCementPriceDB(int? id, double amount, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,CementAmount,CementPrice)
-                               Select ProjectHouseId, @Amount,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,CementAmount,CementPrice)
+        //                       Select ProjectHouseId, @Amount,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Amount", amount);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Amount", amount);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("CementPrice oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("CementPrice oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        ////    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Cement sektion
 
@@ -369,113 +368,113 @@ namespace MurerProjekt.Service
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public decimal GetStilladsPriceFromHouseHeight(ProjectHouse amount)
-        {
-            string stillads = "";
-            double hojde = amount.HouseHeight;
-            decimal price = 0;
-            if (hojde < 3)
-            {
-                stillads = "Stillads2m";
-            }
-            if (hojde >= 3 && hojde < 4)
-            {
-                stillads = "Stillads3m";
-            }
-            if (hojde >= 4 && hojde < 5)
-            {
-                stillads = "Stillads4m";
-            }
-            if (hojde >= 5 && hojde < 6)
-            {
-                stillads = "Stillads5m";
-            }
-            if (hojde >= 6 && hojde < 7)
-            {
-                stillads = "Stillads6m";
-            }
-            if (hojde >= 7)
-            {
-                stillads = "KontaktFirma";
-            }
-            price = _addition.ReadByAdditionIdPriceOnly(stillads);
+        //public decimal GetStilladsPriceFromHouseHeight(ProjectHouse amount)
+        //{
+        //    string stillads = "";
+        //    double hojde = amount.HouseHeight;
+        //    decimal price = 0;
+        //    if (hojde < 3)
+        //    {
+        //        stillads = "Stillads2m";
+        //    }
+        //    if (hojde >= 3 && hojde < 4)
+        //    {
+        //        stillads = "Stillads3m";
+        //    }
+        //    if (hojde >= 4 && hojde < 5)
+        //    {
+        //        stillads = "Stillads4m";
+        //    }
+        //    if (hojde >= 5 && hojde < 6)
+        //    {
+        //        stillads = "Stillads5m";
+        //    }
+        //    if (hojde >= 6 && hojde < 7)
+        //    {
+        //        stillads = "Stillads6m";
+        //    }
+        //    if (hojde >= 7)
+        //    {
+        //        stillads = "KontaktFirma";
+        //    }
+        //    price = _addition.ReadByAdditionIdPriceOnly(stillads);
 
-            return price;
-        }
+        //    return price;
+        //}
 
         /// <summary>
         /// Hvis husets højde er under 3 meter og har højere kan du bruge den her methode.
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public decimal GetStilladsPriceFromGavlHeight(ProjectHouse amount)
-        {
-            string stillads = "";
-            double hojde = amount.HeightOfGavl;
-            decimal price = 0;
-            if (hojde < 3)
-            {
-                stillads = "Gavlstillads2m";
-            }
-            if (hojde >= 3 && hojde < 4)
-            {
-                stillads = "Gavlstillads3m";
-            }
-            if (hojde >= 4 && hojde < 5)
-            {
-                stillads = "Gavlstillads4m";
-            }
-            if (hojde >= 5 && hojde < 6)
-            {
-                stillads = "Gavlstillads5m";
-            }
-            if (hojde >= 7)
-            {
-                stillads = "KontaktFirma";
-            }
+        //public decimal GetStilladsPriceFromGavlHeight(ProjectHouse amount)
+        //{
+        //    string stillads = "";
+        //    double hojde = amount.HeightOfGavl;
+        //    decimal price = 0;
+        //    if (hojde < 3)
+        //    {
+        //        stillads = "Gavlstillads2m";
+        //    }
+        //    if (hojde >= 3 && hojde < 4)
+        //    {
+        //        stillads = "Gavlstillads3m";
+        //    }
+        //    if (hojde >= 4 && hojde < 5)
+        //    {
+        //        stillads = "Gavlstillads4m";
+        //    }
+        //    if (hojde >= 5 && hojde < 6)
+        //    {
+        //        stillads = "Gavlstillads5m";
+        //    }
+        //    if (hojde >= 7)
+        //    {
+        //        stillads = "KontaktFirma";
+        //    }
 
-            price = _addition.ReadByAdditionIdPriceOnly(stillads);
+        //    price = _addition.ReadByAdditionIdPriceOnly(stillads);
 
-            return price;
-        }
+        //    return price;
+        //}
 
         /// <summary>
         /// Du få pris retur udfra antal gavle med udhæng som bruger har angivet .
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public decimal AmountOfUdhaengsGavlByUserPrice(ProjectHouse amount)
-        {
-            string gavl = "UdhaengsGavl";
-            decimal total = 0;
-            decimal priceOfGavl = _addition.ReadByAdditionIdPriceOnly(gavl);
-            double gavlAmount = amount.AmountOfUdhaengGavl;
-            if (gavlAmount > 0)
-            {
-                total = (decimal)gavlAmount * priceOfGavl;
-            }
+        //public decimal AmountOfUdhaengsGavlByUserPrice(ProjectHouse amount)
+        //{
+        //    string gavl = "UdhaengsGavl";
+        //    decimal total = 0;
+        //    decimal priceOfGavl = _addition.ReadByAdditionIdPriceOnly(gavl);
+        //    double gavlAmount = amount.AmountOfUdhaengGavl;
+        //    if (gavlAmount > 0)
+        //    {
+        //        total = (decimal)gavlAmount * priceOfGavl;
+        //    }
 
-            return total;
-        }
+        //    return total;
+        //}
 
         /// <summary>
         /// Du få pris retur udfra antal Spids gavl som bruger har angivet. det er ink. gavl tillæg og skæring
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public decimal AmountOfSpidsGavlByUserPrice(ProjectHouse amount)
-        {
-            string gavl = "SpidsGavlInkSkaering";
-            decimal total = 0;
-            decimal priceOfGavl = _addition.ReadByAdditionIdPriceOnly(gavl);
-            double gavlAmount = amount.AmountOfSpidsGavl;
-            if (gavlAmount > 0)
-            {
-                total = (decimal)gavlAmount * priceOfGavl;
-            }
+        //public decimal AmountOfSpidsGavlByUserPrice(ProjectHouse amount)
+        //{
+        //    string gavl = "SpidsGavlInkSkaering";
+        //    decimal total = 0;
+        //    decimal priceOfGavl = _addition.ReadByAdditionIdPriceOnly(gavl);
+        //    double gavlAmount = amount.AmountOfSpidsGavl;
+        //    if (gavlAmount > 0)
+        //    {
+        //        total = (decimal)gavlAmount * priceOfGavl;
+        //    }
 
-            return total;
-        }
+        //    return total;
+        //}
 
         /// <summary>
         /// Dette er Spidsgavl tillæg  .
@@ -483,26 +482,26 @@ namespace MurerProjekt.Service
         /// <param name="id"></param>
         /// <param name="amount"></param>
         /// <param name="price"></param>
-        public void AddSpidsGavlAdditionPriceToDB(int? id, double amount, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddSpidsGavlAdditionPriceToDB(int? id, double amount, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,SpidsGavlAmount,SpidsGavlPrice)
-                               Select ProjectHouseId, @Amount,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,SpidsGavlAmount,SpidsGavlPrice)
+        //                       Select ProjectHouseId, @Amount,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Amount", amount);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Amount", amount);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("SpidsGavlPrice oprettet. ");
-            }
-            DBConnector.DisconnectToDB();
-        }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("SpidsGavlPrice oprettet. ");
+        //    }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         /// <summary>
         /// Dette er Udhængs gavl tillæg.
@@ -510,26 +509,26 @@ namespace MurerProjekt.Service
         /// <param name="id"></param>
         /// <param name="amount"></param>
         /// <param name="price"></param>
-        public void AddUdhaengsGavlAdditionPriceToDB(int? id, double amount, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddUdhaengsGavlAdditionPriceToDB(int? id, double amount, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,UdhaengsGavlAmount,UdhaengsGavlPrice)
-                               Select ProjectHouseId, @Amount,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,UdhaengsGavlAmount,UdhaengsGavlPrice)
+        //                       Select ProjectHouseId, @Amount,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Amount", amount);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Amount", amount);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("UdhaengsGavlPrice oprettet. ");
-            }
-            DBConnector.DisconnectToDB();
-        }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("UdhaengsGavlPrice oprettet. ");
+        //    }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         /// <summary>
         /// det her tillægs stillads for hele huset
@@ -537,53 +536,53 @@ namespace MurerProjekt.Service
         /// <param name="id"></param>
         /// <param name="amount"></param>
         /// <param name="price"></param>
-        public void AddStilladsPriceToDB(int? id, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddStilladsPriceToDB(int? id, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,StilladsAllPrice)
-                               Select ProjectHouseId,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,StilladsAllPrice)
+        //                       Select ProjectHouseId,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("StilladsAllPrice oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("StilladsAllPrice oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
-        /// <summary>
-        /// det her er hvis huset er under 3 meter og gavl er højrer end 3 meter .
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="amount"></param>
-        /// <param name="price"></param>
-        public void AddGavlStilladsPriceToDB(int? id, double price)
-        {
-            DBConnector.ConnectToDB();
+        ///// <summary>
+        ///// det her er hvis huset er under 3 meter og gavl er højrer end 3 meter .
+        ///// </summary>
+        ///// <param name="id"></param>
+        ///// <param name="amount"></param>
+        ///// <param name="price"></param>
+        //public void AddGavlStilladsPriceToDB(int? id, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,StilladsGavlOnly)
-                               Select ProjectHouseId,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,StilladsGavlOnly)
+        //                       Select ProjectHouseId,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("StilladsGavlOnly oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("StilladsGavlOnly oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Husets højde og stillads samt gavl
 
@@ -594,17 +593,17 @@ namespace MurerProjekt.Service
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public double GetPriceOfIsFugningDoorsAndWindow(ProjectHouse amount)
-        {
-            string fugning = "FugningDoorsAndWindowPrM";
-            double price = 0;
-            double door = GetAmountOfFalsIsoleringByDoorM2(amount);
-            double windows = GetAmountOfFalsIsoleringByWindowsM2(amount);
+        //public double GetPriceOfIsFugningDoorsAndWindow(ProjectHouse amount)
+        //{
+        //    string fugning = "FugningDoorsAndWindowPrM";
+        //    double price = 0;
+        //    double door = GetAmountOfFalsIsoleringByDoorM2(amount);
+        //    double windows = GetAmountOfFalsIsoleringByWindowsM2(amount);
 
-            price = door + windows * (double)_addition.ReadByAdditionIdPriceOnly(fugning);
+        //    price = door + windows * (double)_addition.ReadByAdditionIdPriceOnly(fugning);
 
-            return price;
-        }
+        //    return price;
+        //}
 
         public double GetAmountOfFalsIsoleringByDoorM2(ProjectHouse amount)
         {
@@ -620,26 +619,26 @@ namespace MurerProjekt.Service
             return Math.Ceiling(result);  //2.1 m2 vindue skal give 5,5
         }
 
-        public void AddFugningDoorsAndWindowPrMPriceToDB(int? id, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddFugningDoorsAndWindowPrMPriceToDB(int? id, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,FugningDoorsAndWindowPricePrM)
-                               Select ProjectHouseId,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,FugningDoorsAndWindowPricePrM)
+        //                       Select ProjectHouseId,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", id);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("FugningDoorsAndWindowPricePrM oprettet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("FugningDoorsAndWindowPricePrM oprettet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Pris på fugning hvis bruger har valgt ja (fals fugning ) samt alt beregninger til fals isolering
 
@@ -666,14 +665,14 @@ namespace MurerProjekt.Service
             return price;
         }
 
-        public double FiltPriceAddition(double amount)
-        {
-            string filts = "FiltsningPrM2";
-            double price = 0;
-            price = amount * (double)_addition.ReadByAdditionIdPriceOnly(filts);
+        //public double FiltPriceAddition(double amount)
+        //{
+        //    int filts = 11;
+        //    double price = 0;
+        //    price = amount * (double)_addition.ReadByAdditionIdPriceOnly(filts);
 
-            return price;
-        }
+        //    return price;
+        //}
 
         #endregion filt
 
@@ -687,44 +686,44 @@ namespace MurerProjekt.Service
             return kvaderamount;
         }
 
-        public double GetAmountOfKvaderHjornerPrice(ProjectHouse amount)
-        {
-            string kvader = "KvaderHjoner"; // skal hentes fra Addition i sql
-            double totalPrice = 0;
-            double kvaderamount = 0;
-            kvaderamount = GetAmountOfKvaderHjorner(amount);
-            totalPrice = kvaderamount * (double)_addition.ReadByAdditionIdPriceOnly(kvader);
-            return totalPrice;
-        }
+        //public double GetAmountOfKvaderHjornerPrice(ProjectHouse amount)
+        //{
+        //    int kvader = 1; // skal hentes fra Addition i sql
+        //    double totalPrice = 0;
+        //    double kvaderamount = 0;
+        //    kvaderamount = GetAmountOfKvaderHjorner(amount);
+        //    totalPrice = kvaderamount * (double)_addition.ReadByAdditionIdPriceOnly(kvader);
+        //    return totalPrice;
+        //}
 
-        public void AddKvaderHjornerPriceToDB(int? personid, double amount, double price)
-        {
-            DBConnector.ConnectToDB();
+        //public void AddKvaderHjornerPriceToDB(int? personid, double amount, double price)
+        //{
+        //    DBConnector.ConnectToDB();
 
-            string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,KvaderHjorneAmount,KvaderHjornePrice)
-                               Select ProjectHouseId, @Amount,@Price
-                               from murer.ProjectHouse
-                               where ProjectHouseId = @ProjectHouseId";
-            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+        //    string sqlComm = @"insert into Murer.AmountRegister (ProjectHouseId,KvaderHjorneAmount,KvaderHjornePrice)
+        //                       Select ProjectHouseId, @Amount,@Price
+        //                       from murer.ProjectHouse
+        //                       where ProjectHouseId = @ProjectHouseId";
+        //    SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"ProjectHouseId", personid);
-            cmd.Parameters.AddWithValue(@"Amount", amount);
-            cmd.Parameters.AddWithValue(@"Price", price);
+        //    cmd.Parameters.AddWithValue(@"ProjectHouseId", personid);
+        //    cmd.Parameters.AddWithValue(@"Amount", amount);
+        //    cmd.Parameters.AddWithValue(@"Price", price);
 
-            if (cmd.ExecuteNonQuery() > 0)
-            {
-                Console.WriteLine("Kvaderhjørne er tilføjet. ");
-            }
+        //    if (cmd.ExecuteNonQuery() > 0)
+        //    {
+        //        Console.WriteLine("Kvaderhjørne er tilføjet. ");
+        //    }
 
-            DBConnector.DisconnectToDB();
-        }
+        //    DBConnector.DisconnectToDB();
+        //}
 
         #endregion Kvaderhjørne beregner
 
         #region Skifer Sektion
 
         /// <summary>
-        /// her skal du smide i razor reader med id og projekt id for at fange de rigtige mål .
+        /// Methoden er retunere antal meter for at beregnet tillæg pr meter.
         /// </summary>
         /// <param name="amount"></param>
         /// <returns></returns>
@@ -762,7 +761,7 @@ namespace MurerProjekt.Service
         /// <returns></returns>
         public double GetSkiferPriceAddition(double amount)
         {
-            string addition = "SaalbaenkSkiferPrMeter";
+            int addition = 41;
             double price = 0;
 
             price = amount * (double)_addition.ReadByAdditionIdPriceOnly(addition);
@@ -770,6 +769,12 @@ namespace MurerProjekt.Service
             return Math.Round(price, 2);
         }
 
+        /// <summary>
+        /// Den her methode berenger hvilken størrelse skifer der skal retuneres , feks. hvis vinduet er <1210 så bestiller den skifer 1210
+        /// hvis størrelse på vinduet er 5400 vil den bestille 3x1800 skifer.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double SkiferPriceMaterials(ProjectHouse amount)
         {
             double price = 0;
@@ -917,7 +922,7 @@ namespace MurerProjekt.Service
                 }
                 if (windowLength > 2900 && windowLength < 3600)
                 {
-                    //Console.WriteLine("du er i 2900-3600 som bestiler 2x1554mm  ");
+                    //Console.WriteLine("du er i 2900-3600 som bestiler 2x1800mm  ");
                     price += GetAnyPriceFromItemNumberMaterials(36) * 2;
                 }
                 if (windowLength > 3600 && windowLength < 4400)
@@ -928,7 +933,7 @@ namespace MurerProjekt.Service
                 if (windowLength > 4400 && windowLength < 5400)
                 {
                     //Console.WriteLine("du er i 4400-5400 som bestiler 3x1800  ");
-                    price += GetAnyPriceFromItemNumberMaterials(36) * 2;
+                    price += GetAnyPriceFromItemNumberMaterials(36) * 3;
                 }
             }
 
@@ -939,6 +944,8 @@ namespace MurerProjekt.Service
         /// den er methode gøre at den tilføjer med fast værdier de valgte antal vinduer samt deres størrelse i CreateProjekt for mål og Choices for antal .
         /// jeg har gjort sådan at hvert if længde vil den returner materialle id , type mængende og id ved hjælp af min parameter.
         /// hent og placere _ProjectHouseRepo.read(id,projectid) ind i parametern . på den måde vil den kende til amount samt id men ikke mængenden da den er skrevet som fast værdi.
+        ///
+        /// Husk på at den tilføjer automatisk til MaterialPicked table i min DB
         /// </summary>
         /// <param name="amount"></param>
         public void AddSkiferAmountToDb(ProjectHouse amount)
@@ -1108,7 +1115,7 @@ namespace MurerProjekt.Service
         #region Isolering både Glas og Kingspan
 
         /// <summary>
-        /// Retuner antal stykker for glasisolering
+        /// Beregner antal mængde af valg af isolering .
         /// </summary>
         /// <param name="amount"></param>
         /// <param name="materialId"></param>
@@ -1153,6 +1160,12 @@ namespace MurerProjekt.Service
             return Math.Ceiling(amountTotal);
         }
 
+        /// <summary>
+        /// Beregner pris udfra antal givet fra methoden GetAmountOfGlasIsolering()
+        /// </summary>
+        /// <param name="materialId"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetPriceOfGlasuld(int materialId, double amount)
         {
             int iso32h200 = 1;
@@ -1194,7 +1207,7 @@ namespace MurerProjekt.Service
         }
 
         /// <summary>
-        /// kingspan
+        /// Beregner antal mængde udefra brugerens valg.
         /// </summary>
         /// <param name="amount"></param>
         /// <param name="materialId"></param>
@@ -1248,6 +1261,12 @@ namespace MurerProjekt.Service
             return Math.Ceiling(amountTotal);
         }
 
+        /// <summary>
+        /// Beregner pris udfra det valgte og antal materialle fra GetAmountOfKingspan().
+        /// </summary>
+        /// <param name="materialId"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetPriceOfKingspan(int materialId, double amount)
         {
             int King63 = 22;
@@ -1300,6 +1319,12 @@ namespace MurerProjekt.Service
 
         #region Fugtspærre (murfolie eller pap)
 
+        /// <summary>
+        /// Beregner antal murfolie/murpap , da der er forskellig længde på fugtspærre 15m og 50m vil den retunere antal i den korrekte valgte material.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="materialId"></param>
+        /// <returns></returns>
         public double AmountOfFugtsparre(ProjectHouse amount, int materialId)
         {
             double totalAmount = 0;
@@ -1312,6 +1337,12 @@ namespace MurerProjekt.Service
             return Math.Ceiling(totalAmount);
         }
 
+        /// <summary>
+        /// Beregner pris udefra antal som bliver givet retur fra AmountOfFugtsparre()
+        /// </summary>
+        /// <param name="materialId"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetPriceOfFugtsparre(int materialId, double amount)
         {
             double totalPrice = 0;
@@ -1327,77 +1358,520 @@ namespace MurerProjekt.Service
 
         #region denne her sektion er primært til de materialer hvor det er nødvendigt at have udfra de mål som er angivet fra brugeren for huset så som tjære grus osv.
 
-        // nogle ting kan jeg godt ændre så som murfolie eller pap ? det kan evt. komme ind i options .
-
-        //tjær
-        public double GetAmoutOfTjear300(ProjectHouse amount)
+        /// <summary>
+        /// Beregner antal tjær udefra længden af huset .
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="materialId"></param>
+        /// <returns></returns>
+        public double GetAmoutOfTjear300(ProjectHouse amount, int materialId)
         {
-            double result = amount.LenghtOfHouse / 2.2;
-            return Math.Ceiling(result);
+            double amountTotal = 0;
+
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+            {
+                amountTotal = amount.LenghtOfHouse / item.AmountPerM2;
+            }
+
+            return Math.Ceiling(amountTotal);
         }
 
-        public double GetAmoutOfTjear600(ProjectHouse amount)
+        /// <summary>
+        /// Beregner pris udfra antal fra (GetAmoutOfTjear300())
+        /// </summary>
+        /// <param name="materialId"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
+        public double GetPriceOfTjear300(int materialId, double amount)
         {
-            double result = amount.LenghtOfHouse / 4.4;
-            return Math.Ceiling(result);
+            double totalPrice = 0;
+
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+            {
+                totalPrice = amount * (double)item.Price;
+            }
+
+            return Math.Ceiling(totalPrice);
         }
 
-        // materialer til sokkel puds
+        /// <summary>
+        /// Beregner antal cement til sokkelpuds , den har fået sin egen materialletype så den ikke komme i konflikt med opmurings mørtel hvis huset er tilvalgt bakkemørtel løsning
+        /// den beregnet længden af huset og 25 cm ned og 2.2 cm i tykkelse .
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetAmountOfGrusCement(ProjectHouse amount)
         {
             double result = amount.LenghtOfHouse * 0.25 * 0.022 * 1000 / 75;
             return Math.Ceiling(result);
         }
 
+        /// <summary>
+        /// Beregner antal Grus udefra længden af huset , en bigbag er 750kg så jeg har lavet hvis der er mere end 750 til 1500 skal den retunere 2x750 osv.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetAmountOfGrus(ProjectHouse amount)
         {
-            double result = amount.LenghtOfHouse * 0.25 * 0.022 * 1000;
-            return Math.Ceiling(result);
+            double total = 0;
+            double Amountresult = amount.LenghtOfHouse * 0.25 * 0.022 * 1000;
+
+            if (Amountresult <= 750)
+            {
+                total = 1;
+            }
+            if (Amountresult > 750 && Amountresult <= 1500)
+            {
+                total = 2;
+            }
+            if (Amountresult >= 1500 && Amountresult <= 2250)
+            {
+                total = 3;
+            }
+            if (Amountresult >= 2250 && Amountresult >= 3000)
+            {
+                total = 4;
+            }
+            return Math.Ceiling(total);
         }
 
-        //murfolie eller murerpap
-        public double GetAmountOfMurerFolie(ProjectHouse amount)
+        //Studsventil
+        /// <summary>
+        /// her regnes længeden af huset og divideres med antal studsventil som bliver sendt tilbage udfra længden af huset.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="materialid"></param>
+        /// <returns></returns>
+        public double GetAmountOfStudsVentil(ProjectHouse amount, int materialid)
         {
-            return Math.Ceiling(amount.LenghtOfHouse / 47);
+            double totalAmount = 0;
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialid))
+            {
+                totalAmount = amount.LenghtOfHouse / item.AmountPerM2;
+            }
+
+            return Math.Ceiling(totalAmount);
         }
 
-        public double GetAmountOfMurerPap(ProjectHouse amount)
+        /// <summary>
+        /// beregner pris udefra antal fra (GetAmountOfStudsVentil())
+        /// </summary>
+        /// <param name="materialId"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
+        public double GetPriceStudsventil(int materialId, double amount)
         {
-            return Math.Ceiling(amount.LenghtOfHouse / 14);
+            double totalPrice = 0;
+
+            foreach (Materials item in _getItemNumber.ReadMaterialId(materialId))
+            {
+                totalPrice = amount * (double)item.Price;
+            }
+
+            return Math.Ceiling(totalPrice);
         }
 
-        //ventilationts
-        public double GetAmountOfStudsVentil(ProjectHouse amount)
-        {
-            return Math.Round(amount.LenghtOfHouse * 0.96 / 2.6);
-        }
-
-        //værktøj slide dele
+        /// <summary>
+        /// bruges til at bestille antal vaksebrædder men ligenu er sat på pause .
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetAmountOfVaskeBreadderByM2(ProjectHouse amount)
         {
             return Math.Round(amount.HouseOverAllM2 * 66 / 800);
         }
 
-        // bruges primært til af dække mursten af .
+        /// <summary>
+        /// det indtastet m2 for hele huset vil blive omregnet til antal paller , og antal paller giver us den mængde m2 som bliver regnet udfra det til at bestemme antal presninger som skal bestilles
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetAmountOfPresenning40M2ByM2(ProjectHouse amount)
         {
             return Math.Ceiling(amount.HouseOverAllM2 * 66 / 80 / 4 / 40); // her ganger jeg med antal sten og presenning som er 40m2 i alt .
         }
 
-        // bruges til afdækning af vinduer og dør , beregnes udfra vindues/døre m2.
+        /// <summary>
+        /// regner antal ruller udfra de angivet m2 for vinduer og døre.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public double GetAmountOfAfdaekningPlastByM2(ProjectHouse amount)
         {
-            double byDoorM2 = Math.Ceiling(amount.AmountOfDoorsM2 / 50);
-            double byWindowM2 = Math.Ceiling(amount.AmountOfWindowsM2 / 50);
-            return byDoorM2 + byWindowM2;
-        }
+            double total = 0;
+            double byDoorM2 = Math.Ceiling(amount.AmountOfDoorsM2);
+            double byWindowM2 = Math.Ceiling(amount.AmountOfWindowsM2);
 
-        // bruges til hvis der ikke er binder i forvejen , den burde være med i option .
-        public double GetAmountOfBinderByBrickAmount(ProjectHouse amount)
-        {
-            return Math.Ceiling(amount.HouseOverAllM2 * 5);
+            total = (byDoorM2 + byWindowM2) / 50;
+
+            return Math.Ceiling(total);
         }
 
         #endregion denne her sektion er primært til de materialer hvor det er nødvendigt at have udfra de mål som er angivet fra brugeren for huset så som tjære grus osv.
+
+        /// <summary>
+        /// den er sat privat da AddAdditionsByChoice() sørger for at regne tillæg ud og placere dem her .
+        /// </summary>
+        /// <param name="projectId"></param>
+        /// <param name="additionId"></param>
+        /// <param name="choiceId"></param>
+        private void ChoicesPicked(int projectId, int additionId, int? choiceId)
+        {
+            Console.WriteLine("Du er i ChoicesPicked");
+            DBConnector.ConnectToDB();
+            string sqlComm = @"insert into Murer.AdditionRegister(ProjectHouseId,AdditionId,ProjectHouseChoicesId)
+                                values(@ProjectHouseId,@AdditionId,@ProjectHouseChoicesId)";
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+            cmd.Parameters.AddWithValue(@"ProjectHouseId", projectId);
+            cmd.Parameters.AddWithValue(@"AdditionId", additionId);
+            cmd.Parameters.AddWithValue(@"ProjectHouseChoicesId", choiceId);
+
+            Console.WriteLine("ProjectHouseId : " + projectId);
+            Console.WriteLine("ProjectHouseChoicesId : " + choiceId);
+            Console.WriteLine("AdditionId : " + additionId);
+            if (cmd.ExecuteNonQuery() > 0)
+            {
+                Console.WriteLine("Tillæg er tilføjet ");
+            }
+
+            DBConnector.DisconnectToDB();
+        }
+
+        /// <summary>
+        /// her vil den tilføj tillæg til table som er en fast tillæg uden antal mængde eller enhed. hvis brugen har tilvaglt en enhed med tillæg vil den ved if statment tilføj den
+        /// til ChoicesPicked() methode til min DB table
+        /// </summary>
+        /// <param name="choices"></param>
+        /// <param name="amount"></param>
+        /// <param name="choiseId"></param>
+        public void AddAdditionsByChoice(ProjectHouseChoices choices, ProjectHouse amount, int? choiseId)
+        {
+            if (choices.IsBakkeMortel == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 1, choiseId);
+            }
+            if (choices.IsBoksHus == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 4, choiseId);
+            }
+            if (choices.IsEtageHus == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 8, choiseId);
+            }
+            if (choices.IsFalsIsolering == false)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 9, choiseId);
+            }
+            if (choices.IsFugningDoorWindows == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 13, choiseId);
+            }
+            if (amount.HeightOfGavl < 2)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 14, choiseId);
+            }
+            if (amount.HeightOfGavl > 2 && amount.HeightOfGavl <= 3)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 15, choiseId);
+            }
+            if (amount.HeightOfGavl > 3 && amount.HeightOfGavl <= 4)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 16, choiseId);
+            }
+            if (amount.HeightOfGavl > 4 && amount.HeightOfGavl <= 5)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 17, choiseId);
+            }
+            if (choices.ContactFirma == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 24, choiseId);
+            }
+            if (choices.IsMurpap == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 26, choiseId);
+            }
+            if (choices.IsOprydning == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 27, choiseId);
+            }
+            if (choices.IsKingSpan == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 28, choiseId);
+            }
+            if (choices.IsParcelHus == true)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 30, choiseId);
+            }
+            if (choices.HasGavl == true && choices.IsUdhaeng == false)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 35, choiseId); // dette er spids gavl tillæg
+            }
+            if (amount.HouseHeight <= 2)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 36, choiseId);
+            }
+            if (amount.HouseHeight > 2 && amount.HouseHeight >= 3)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 37, choiseId);
+            }
+            if (amount.HouseHeight > 3 && amount.HouseHeight >= 4)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 38, choiseId);
+            }
+            if (amount.HouseHeight > 4 && amount.HouseHeight >= 5)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 39, choiseId);
+            }
+            if (amount.HouseHeight > 5 && amount.HouseHeight >= 6)
+            {
+                ChoicesPicked(amount.ProjectHouseId, 40, choiseId);
+            }
+        }
+
+        /// <summary>
+        /// her vil den tilføje antal tillæg pr enhed i meter eller antal. den har sin separat table
+        /// </summary>
+        /// <param name="projectId"></param>
+        /// <param name="additionId"></param>
+        /// <param name="amount"></param>
+        /// <param name="price"></param>
+        private void AddAdditionOnAmount(int? projectId, int additionId, double amount, double price)
+        {
+            Console.WriteLine("Du er i tillæg og antal DB  ");
+            DBConnector.ConnectToDB();
+            string sqlComm = @"insert into Murer.AdditionOnAmount(ProjectHouseId,AdditionId,Amount,Price)
+                                values(@ProjectHouseId,@AdditionId,@Amount,@Price)";
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+            cmd.Parameters.AddWithValue(@"ProjectHouseId", projectId);
+            cmd.Parameters.AddWithValue(@"AdditionId", additionId);
+            cmd.Parameters.AddWithValue(@"Amount", amount);
+            cmd.Parameters.AddWithValue(@"Price", price);
+
+            Console.WriteLine("ProjectHouseId : " + projectId);
+            Console.WriteLine("AdditionId : " + additionId);
+            Console.WriteLine("Amount : " + amount);
+            Console.WriteLine("Price : " + price);
+            if (cmd.ExecuteNonQuery() > 0)
+            {
+                Console.WriteLine("antal med tillæg er tilføjet  ");
+            }
+
+            DBConnector.DisconnectToDB();
+        }
+
+        /// <summary>
+        /// methoden her regner udfra brugerens input og retunere antal enhed som bliver lagt i min table AddAdditionOnAmount() som er privat.
+        /// </summary>
+        /// <param name="choice"></param>
+        /// <param name="amount"></param>
+        public void GetAdditionOnAmount(ProjectHouseChoices choice, ProjectHouse amount)
+        {
+            Console.WriteLine("Du er i tillæg og antal methode ");
+            Console.WriteLine("binder" + choice.HasBinder);
+            double binderTotal = 0;
+            double binderPrice = 0;
+            if (choice.HasBinder == false)
+            {
+                binderTotal = amount.HouseOverAllM2 * 4;
+                binderPrice = binderTotal * _addition.ReadAdditionById(2);
+                AddAdditionOnAmount(amount.ProjectHouseId, 2, binderTotal, binderPrice);
+            }
+
+            //kingspan
+            double kingspanBinderTotal = 0;
+            double KingspanBinderPrice = 0;
+            if (choice.IsKingSpan == true && choice.HasBinder == false)
+            {
+                kingspanBinderTotal = amount.HouseOverAllM2 * 4;
+                KingspanBinderPrice = kingspanBinderTotal * _addition.ReadAdditionById(3);
+                AddAdditionOnAmount(amount.ProjectHouseId, 3, kingspanBinderTotal, KingspanBinderPrice);
+            }
+
+            //double overligger
+            double doublerOverliggerTotal = 0;
+            double doublerOverliggerPrice = 0;
+            if (choice.HasDoubleOverLigger == true)
+            {
+                doublerOverliggerTotal = amount.AmountOfDoubleOverligger;
+                doublerOverliggerPrice = doublerOverliggerTotal * _addition.ReadAdditionById(6);
+                AddAdditionOnAmount(amount.ProjectHouseId, 6, doublerOverliggerTotal, doublerOverliggerPrice);
+            }
+            //filts
+            double filtsTotal = 0;
+            double filtsPrice = 0;
+            if (choice.IsFilt == true)
+            {
+                filtsTotal = amount.HouseOverAllM2;
+                filtsPrice = filtsTotal * _addition.ReadAdditionById(11);
+                AddAdditionOnAmount(amount.ProjectHouseId, 11, filtsTotal, filtsPrice);
+            }
+
+            //gesims
+            double gesimsTotal = 0;
+            double gesimsPrice = 0;
+            if (choice.IsGesims == true)
+            {
+                gesimsTotal = amount.LenghtOfHouse;
+                gesimsPrice = gesimsTotal * _addition.ReadAdditionById(19);
+                AddAdditionOnAmount(amount.ProjectHouseId, 19, gesimsTotal, gesimsPrice);
+            }
+
+            //spidsgavl tillæg
+            double gavlTotal = 0;
+            double gavlPrice = 0;
+            if (choice.HasGavl == true && choice.IsUdhaeng == false)
+            {
+                gavlTotal = amount.AmountOfSpidsGavl;
+                gavlPrice = gavlTotal * _addition.ReadAdditionById(35);
+                AddAdditionOnAmount(amount.ProjectHouseId, 35, gavlTotal, gavlPrice);
+            }
+            double udheangGavlTotal = 0;
+            double udheangGavlPrice = 0;
+            if (choice.HasGavl == true && choice.IsUdhaeng == true)
+            {
+                udheangGavlTotal = amount.AmountOfUdhaengGavl;
+                udheangGavlPrice = udheangGavlTotal * _addition.ReadAdditionById(46);
+                AddAdditionOnAmount(amount.ProjectHouseId, 46, udheangGavlTotal, udheangGavlPrice);
+            }
+
+            //sålbænk
+            double SkiferlTotal = 0;
+            double SkiferlPrice = 0;
+            if (choice.IsSkifer == true)
+            {
+                double total =
+                                amount.WindowsLenght1 +
+                                amount.WindowsLenght2 +
+                                amount.WindowsLenght3 +
+                                amount.WindowsLenght4 +
+                                amount.WindowsLenght5 +
+                                amount.WindowsLenght6 +
+                                amount.WindowsLenght7 +
+                                amount.WindowsLenght8 +
+                                amount.WindowsLenght9 +
+                                amount.WindowsLenght10 +
+                                amount.WindowsLenght11 +
+                                amount.WindowsLenght12 +
+                                amount.WindowsLenght13 +
+                                amount.WindowsLenght14 +
+                                amount.WindowsLenght15 +
+                                amount.WindowsLenght16 +
+                                amount.WindowsLenght17 +
+                                amount.WindowsLenght18 +
+                                amount.WindowsLenght19 +
+                                amount.WindowsLenght20;
+
+                SkiferlTotal = total / 1000;
+                SkiferlPrice = SkiferlTotal * _addition.ReadAdditionById(42);
+                AddAdditionOnAmount(amount.ProjectHouseId, 42, SkiferlTotal, SkiferlPrice);
+            }
+            double rulleSaalbaenkTotal = 0;
+            double rulleSaalbaenkPrice = 0;
+            if (choice.IsRulleSkifte == true)
+            {
+                double total =
+                                amount.WindowsLenght1 +
+                                amount.WindowsLenght2 +
+                                amount.WindowsLenght3 +
+                                amount.WindowsLenght4 +
+                                amount.WindowsLenght5 +
+                                amount.WindowsLenght6 +
+                                amount.WindowsLenght7 +
+                                amount.WindowsLenght8 +
+                                amount.WindowsLenght9 +
+                                amount.WindowsLenght10 +
+                                amount.WindowsLenght11 +
+                                amount.WindowsLenght12 +
+                                amount.WindowsLenght13 +
+                                amount.WindowsLenght14 +
+                                amount.WindowsLenght15 +
+                                amount.WindowsLenght16 +
+                                amount.WindowsLenght17 +
+                                amount.WindowsLenght18 +
+                                amount.WindowsLenght19 +
+                                amount.WindowsLenght20;
+
+                rulleSaalbaenkTotal = total / 1000;
+                rulleSaalbaenkPrice = rulleSaalbaenkTotal * _addition.ReadAdditionById(41);
+                AddAdditionOnAmount(amount.ProjectHouseId, 41, rulleSaalbaenkTotal, rulleSaalbaenkPrice);
+            }
+            double sojleTotal = 0;
+            double sojlePrice = 0;
+            if (choice.IsRulleSkifte == true)
+            {
+                sojleTotal = amount.AmountOfSojler;
+                sojlePrice = sojleTotal * _addition.ReadAdditionById(34);
+                AddAdditionOnAmount(amount.ProjectHouseId, 34, sojleTotal, sojlePrice);
+            }
+
+            //kvader sektion
+
+            double kvaderTotal = 0;
+            double kvaderPrice = 0;
+            if (choice.IsKvader == true)
+            {
+                kvaderTotal = Math.Round((amount.HouseHeight * 1000 * amount.AmountOfHjorner) / 333);
+                kvaderPrice = kvaderTotal * _addition.ReadAdditionById(25);
+                AddAdditionOnAmount(amount.ProjectHouseId, 25, kvaderTotal, kvaderPrice);
+            }
+
+            //fuge sektion
+            double fladskaarenFugeTotal = 0;
+            double fladskaarenFugePrice = 0;
+            if (choice.IsfladskaarenFuge == true)
+            {
+                fladskaarenFugeTotal = amount.HouseOverAllM2;
+                fladskaarenFugePrice = fladskaarenFugeTotal * _addition.ReadAdditionById(12);
+                AddAdditionOnAmount(amount.ProjectHouseId, 12, fladskaarenFugeTotal, fladskaarenFugePrice);
+            }
+            double hamborgFugeTotal = 0;
+            double hamborgFugePrice = 0;
+            if (choice.IsHamborgFuge == true)
+            {
+                hamborgFugeTotal = amount.HouseOverAllM2;
+                hamborgFugePrice = hamborgFugeTotal * _addition.ReadAdditionById(21);
+                AddAdditionOnAmount(amount.ProjectHouseId, 21, hamborgFugeTotal, hamborgFugePrice);
+            }
+            double indadkeletFugeTotal = 0;
+            double indadkeletFugePrice = 0;
+            if (choice.IsIndadkeletFuge == true)
+            {
+                indadkeletFugeTotal = amount.HouseOverAllM2;
+                indadkeletFugePrice = indadkeletFugeTotal * _addition.ReadAdditionById(23);
+                AddAdditionOnAmount(amount.ProjectHouseId, 23, indadkeletFugeTotal, indadkeletFugePrice);
+            }
+            double rygeFugeTotal = 0;
+            double rygeFugePrice = 0;
+            if (choice.IsRygFuge == true)
+            {
+                rygeFugeTotal = amount.HouseOverAllM2;
+                rygeFugePrice = rygeFugeTotal * _addition.ReadAdditionById(32);
+                AddAdditionOnAmount(amount.ProjectHouseId, 32, rygeFugeTotal, rygeFugePrice);
+            }
+            double tilbagelaeggendeFugeTotal = 0;
+            double tilbagelaeggendeFugePrice = 0;
+            if (choice.IsTilbageliggendeFuge == true)
+            {
+                tilbagelaeggendeFugeTotal = amount.HouseOverAllM2;
+                tilbagelaeggendeFugePrice = tilbagelaeggendeFugeTotal * _addition.ReadAdditionById(44);
+                AddAdditionOnAmount(amount.ProjectHouseId, 44, tilbagelaeggendeFugeTotal, tilbagelaeggendeFugePrice);
+            }
+            double trykketfugeTotal = 0;
+            double trykketfugePrice = 0;
+            if (choice.IsTrykketFuge == true)
+            {
+                trykketfugeTotal = amount.HouseOverAllM2;
+                trykketfugePrice = trykketfugeTotal * _addition.ReadAdditionById(45);
+                AddAdditionOnAmount(amount.ProjectHouseId, 45, trykketfugeTotal, trykketfugePrice);
+            }
+            double vandFaldsTotal = 0;
+            double vandFaldsPrice = 0;
+            if (choice.IsVandfaldsFuge == true)
+            {
+                vandFaldsTotal = amount.HouseOverAllM2;
+                vandFaldsPrice = vandFaldsTotal * _addition.ReadAdditionById(47);
+                AddAdditionOnAmount(amount.ProjectHouseId, 47, vandFaldsTotal, vandFaldsPrice);
+            }
+        }
     }
 }

@@ -12,8 +12,17 @@ select * from Murer.ProjectHouseChoices
 select * from Murer.ProjectMaterialsPicked
 select * from Murer.AdditionRegister
 
+select Murer.Addition.Price from Murer.Addition
+where AdditionId=17
 
 
+
+
+
+
+
+
+select * from Murer.ProjectHouseChoices where PersonId=7 and ProjectHouseChoicesId=1
 
 
 

@@ -3,7 +3,7 @@
  
 
 
- select * from Murer.ProjectMaterialsPicked
+select * from Murer.ProjectMaterialsPicked
  
 
 
@@ -16,7 +16,7 @@
  select 
  Murer.ProjectMaterialsPicked.MaterialsId as MaterialId,
  Murer.ProjectMaterialsPicked.ProjectMaterialsPickedId as PickedId ,
- Murer.ProjectMaterialsPicked.ProjectHouseId as ProjectId ,
+ --Murer.ProjectMaterialsPicked.ProjectHouseId as ProjectId ,
  Murer.ProjectMaterialsPicked.Amount as Antalstk ,
  Murer.ProjectMaterialsPicked.AmountKg as AntalKg ,
  Murer.ProjectMaterialsPicked.MaterialsType as MaterialType ,
@@ -35,10 +35,36 @@
  Murer.ProjectMaterialsPicked.Amount,
  Murer.ProjectMaterialsPicked.AmountKg,
  Murer.ProjectMaterialsPicked.MaterialsType,
-  Murer.ProjectMaterialsPicked.ProjectHouseId,
+ --Murer.ProjectMaterialsPicked.ProjectHouseId,
  Murer.Materials.Name,
  Murer.Materials.ItemNumber,
  Murer.Materials.Price
+
+
+
+
+ -- kun til test 
+  -- vigtigt kom tilbag her hvis du er i tvivl 
+select
+
+                                     Murer.Materials.Name as MaterialsName ,
+                                     Murer.Materials.ItemNumber as ItemNumber ,
+                                     Murer.ProjectMaterialsPicked.Amount as Antalstk ,
+                                     Murer.ProjectMaterialsPicked.AmountKg as AntalKg ,
+                                     Murer.Materials.Price as Price,
+                                     SUM(Murer.Materials.Price * Murer.ProjectMaterialsPicked.Amount) AS TotalPriceAmount,
+                                     SUM(Murer.Materials.Price * Murer.ProjectMaterialsPicked.AmountKg) AS TotalPriceAmountKg
+                                     from Murer.ProjectMaterialsPicked
+                                     inner join Murer.ProjectHouse on Murer.ProjectHouse.ProjectHouseId = Murer.ProjectMaterialsPicked.ProjectHouseId
+                                     inner join Murer.Materials on Murer.Materials.MaterialsId = Murer.ProjectMaterialsPicked.MaterialsId
+                                     where Murer.ProjectHouse.ProjectHouseId = 1
+
+                                     group by
+                                     Murer.ProjectMaterialsPicked.Amount,
+                                     Murer.ProjectMaterialsPicked.AmountKg,
+                                     Murer.Materials.Name,
+                                     Murer.Materials.ItemNumber,
+                                     Murer.Materials.Price
 
 
 
@@ -79,7 +105,9 @@ from Murer.ProjectMaterialsPicked
 inner join Murer.Materials on Murer.Materials.MaterialsId = Murer.ProjectMaterialsPicked.ProjectHouseId
 where ProjectHouseId=1 and Murer.Materials.MaterialsId=9 and Murer.Materials.MaterialsType=3
 
-
+--delete 
+delete from Murer.ProjectMaterialsPicked
+where ProjectMaterialsPickedId = 14
  --Update sektion 
  update Murer.ProjectMaterialsPicked
  set MaterialsId=30 , Amount = 9800 , MaterialsType = 15

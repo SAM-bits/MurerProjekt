@@ -13,17 +13,36 @@ AdditionRepo getPrice = new();
 ProjectHouseChoicesRepo choices = new();
 AmountService service = new(materialsCreater, test, getPrice);
 List<Materials> listeBack = new();
+ReadAllRepo readAll = new();
 
+//readAll.ReadPickMaterials(1);
 
+//double total = 0;
+//foreach (ProjectMaterialsPicked item in readAll.ReadPickMaterials(1))
+//{
+//    total += item.PriceAmount + item.PriceAmountKg;
+//}
 
+//Console.WriteLine(total);
+//double kvaderTotal = 0;
+//double kvaderPrice = 0;
+
+//kvaderTotal = Math.Round((2.5 * 1000 * 4) / 333);
+//kvaderPrice = kvaderTotal * 350;
+
+//Console.WriteLine(kvaderTotal);
+//Console.WriteLine(kvaderPrice);
+
+//double total = 0;
+//double byDoorM2 = 15;
+//double byWindowM2 = 16;
+
+//total = (byDoorM2 + byWindowM2) / 50;
+
+//Console.WriteLine("antal ruller " + Math.Round(total));
 
 //double amount = service.AmountOfMurpap(opretProjekt.Read(7, 1), 6);
 //double price = service.GetPriceOfMurpap(6, amount);
-
-
-
-
-
 
 //double price = 0;
 //double amount = 0;

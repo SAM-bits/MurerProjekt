@@ -23,7 +23,7 @@ namespace MurerProjektWeb.Pages
         {
             _person.CreatePerson(CreatePerson);
 
-            return RedirectToPage();
+            return RedirectToPage("/LogIn");
         }
 
         public void OnGet()

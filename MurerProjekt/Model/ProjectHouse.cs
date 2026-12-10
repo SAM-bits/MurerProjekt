@@ -7,6 +7,8 @@ namespace MurerProjekt.Model
         // indtastning information :
         public int ProjectHouseId { get; set; }
 
+        public int ProjectHouseChoicesId { get; set; }
+
         private string _name;
 
         private double _lenghtOfHouse;
@@ -419,6 +421,7 @@ namespace MurerProjekt.Model
         {
             return
                    $"Projekt Id : {ProjectHouseId}\n" +
+                   $"Projekt valg Id : {ProjectHouseChoicesId}\n" +
                    $"Projekt navn : {Name}\n" +
                    $"Husets længende : {LenghtOfHouse} m \n" +
                    $"Husets areal: {HouseOverAllM2} m² \n" +

@@ -50,20 +50,42 @@ namespace MurerProjekt.Repository
             return emptyList;
         }
 
-        public decimal ReadByAdditionIdPriceOnly(string additionName)
+        public decimal ReadByAdditionIdPriceOnly(int additionId)
         {
             DBConnector.ConnectToDB();
-            string sqlComm = @"select AdditionPrice from Murer.Addition
-                                where AdditionId=@additionName";
+            string sqlComm = @"select Murer.Addition.Price from Murer.Addition
+                                where AdditionId=@additionId";
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 
-            cmd.Parameters.AddWithValue(@"additionName", additionName);
+            cmd.Parameters.AddWithValue(@"additionId", additionId);
             SqlDataReader reader = cmd.ExecuteReader();
 
             decimal price = 0;
             if (reader.Read())
             {
                 price = reader.GetDecimal(0);
+            }
+
+            reader.Close();
+
+            DBConnector.DisconnectToDB();
+            return price;
+        }
+
+        public double ReadAdditionById(int additionId)
+        {
+            DBConnector.ConnectToDB();
+            string sqlComm = @"select Price from Murer.Addition
+                                where AdditionId=@additionId";
+            SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
+
+            cmd.Parameters.AddWithValue(@"additionId", additionId);
+            SqlDataReader reader = cmd.ExecuteReader();
+
+            double price = 0;
+            if (reader.Read())
+            {
+                price = (double)reader.GetDecimal(0);
             }
 
             reader.Close();

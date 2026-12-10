@@ -129,7 +129,30 @@ namespace MurerProjektWeb.Pages.Project
 
         [BindProperty]
         public int FugtsparreMaterialId { get; set; }
+
         public bool ShowFugtsparre { get; set; } = false;
+
+        //tjærre 300
+        [BindProperty]
+        public double TjaerreAmount300 { get; set; }
+
+        public double PriceOfTjaerre300 { get; set; }
+
+        [BindProperty]
+        public int TjaerreMaterialId { get; set; }
+
+        public bool ShowTjaerre { get; set; } = false;
+
+        //studsventil sektion
+        [BindProperty]
+        public double StudsventilAmount { get; set; }
+
+        public double PriceOfStudsventil { get; set; }
+
+        [BindProperty]
+        public int StudsventilMaterialId { get; set; }
+
+        public bool ShowStudsventil { get; set; } = false;
 
         #endregion BindProperty Sektion
 
@@ -143,7 +166,7 @@ namespace MurerProjektWeb.Pages.Project
         {
             int test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return test;
+            return personId;
         }
 
         /// <summary>
@@ -154,14 +177,14 @@ namespace MurerProjektWeb.Pages.Project
         {
             int test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectId");
-            return test;
+            return ProjectId;
         }
 
         public int? ProjectChoiseId()
         {
             int? test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
-            return test;
+            return ProjectId;
         }
 
         /// <summary>
@@ -227,7 +250,7 @@ namespace MurerProjektWeb.Pages.Project
         public IActionResult OnPostBakkemortelConfirm()
         {
             LoadChoices();
-            _amount.MaterialsPicked(BakkeMortelId, ProjectId(), 3, BakkeMortelAmount);
+            _amount.MaterialsPicked(BakkeMortelId, ProjectId(), 3, 0, BakkeMortelAmount);
             return RedirectToPage();
         }
 
@@ -385,6 +408,73 @@ namespace MurerProjektWeb.Pages.Project
             LoadChoices();
             _amount.MaterialsPicked(FiltMaterialsId, ProjectId(), 16, AmountOfFilt, 0);
             return RedirectToPage();
+        }
+
+        // tjærre sektion
+        public void OnPostTjaerre()
+        {
+            ShowTjaerre = true;
+            LoadChoices();
+            Materials = _materials.ReadType(8);
+            TjaerreAmount300 = _amount.GetAmoutOfTjear300(_project.Read(PersonId(), ProjectId()), TjaerreMaterialId);
+            if (TjaerreMaterialId > 0)
+            {
+                PriceOfTjaerre300 = _amount.GetPriceOfTjear300(TjaerreMaterialId, TjaerreAmount300);
+            }
+        }
+
+        public IActionResult OnPostTjaerreConfirm()
+        {
+            Console.WriteLine("Tjære id : " + TjaerreMaterialId);
+            Console.WriteLine("tjære personid " + ProjectId());
+            Console.WriteLine("tjære mængende " + TjaerreAmount300);
+            Console.WriteLine();
+            LoadChoices();
+            _amount.MaterialsPicked(TjaerreMaterialId, ProjectId(), 8, TjaerreAmount300, 0);
+            return RedirectToPage();
+        }
+
+        // studsventil sektion
+        public void OnPostStudsventil()
+        {
+            ShowStudsventil = true;
+            LoadChoices();
+            Materials = _materials.ReadType(7);
+            StudsventilAmount = _amount.GetAmountOfStudsVentil(_project.Read(PersonId(), ProjectId()), StudsventilMaterialId);
+            if (StudsventilMaterialId > 0)
+            {
+                PriceOfStudsventil = _amount.GetPriceStudsventil(StudsventilMaterialId, StudsventilAmount);
+            }
+
+            Console.WriteLine("studs id : " + StudsventilMaterialId);
+
+            Console.WriteLine("studs mængende " + StudsventilAmount);
+        }
+
+        public IActionResult OnPostStudsventilConfirm()
+        {
+            Console.WriteLine("Tjære id : " + StudsventilMaterialId);
+            Console.WriteLine("tjære mængende " + StudsventilAmount);
+            LoadChoices();
+            _amount.MaterialsPicked(StudsventilMaterialId, ProjectId(), 7, StudsventilAmount, 0);
+            return RedirectToPage();
+        }
+
+        // automatisk tilføjelser
+        public IActionResult OnPostAddAddition()
+        {
+            Console.WriteLine("du er i tillæg ");
+            LoadChoices();
+            _amount.AddAdditionsByChoice(Choices, _project.Read(PersonId(), ProjectId()), ProjectChoiseId());
+            _amount.GetAdditionOnAmount(_choice.ReadChoicesById(PersonId(), ProjectChoiseId()), _project.Read(PersonId(), ProjectId()));
+
+            // materialer som ikke behøver brugerens input men skal være med i købet .
+
+            _amount.MaterialsPicked(12, ProjectId(), 10, (int)_amount.GetAmountOfPresenning40M2ByM2(_project.Read(PersonId(), ProjectId())), 0);
+            _amount.MaterialsPicked(20, ProjectId(), 12, (int)_amount.GetAmountOfAfdaekningPlastByM2(_project.Read(PersonId(), ProjectId())), 0);
+            _amount.MaterialsPicked(44, ProjectId(), 25, (int)_amount.GetAmountOfGrusCement(_project.Read(PersonId(), ProjectId())), 0);
+            _amount.MaterialsPicked(45, ProjectId(), 24, (int)_amount.GetAmountOfGrus(_project.Read(PersonId(), ProjectId())), 0);
+            return RedirectToPage("/Project/ProjectOverview");
         }
     }
 }

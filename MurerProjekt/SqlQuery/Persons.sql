@@ -4,7 +4,8 @@ DELETE FROM Murer.Person ; DBCC CHECKIDENT ('Murer.Person', RESEED, 0);
 -- vise alle 
 select * from Murer.Person
 
-
+delete Murer.Person
+where PersonId = 12
 
 -- tilføj person
 Insert Into Murer.Person(IsAdmin,IsEmployee,FirstName,LastName,Email,PhoneNumber,Address,CityId,UserName,UserPassword,Age)
