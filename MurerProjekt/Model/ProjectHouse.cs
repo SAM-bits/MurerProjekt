@@ -18,7 +18,7 @@ namespace MurerProjekt.Model
 
         //windows amount
 
-        #region
+        #region windows deminsions
         private double _amountOfWindowsM2;
 
         private double _amountOfDoorsM2;

@@ -99,7 +99,7 @@
 		@*Murpap    *@
 		<fieldset class="box">
 
-			<fieldset class="box">
+@* 			<fieldset class="box"> *@
 				<legend>Skrå fugtspærre </legend>
 				<fieldset class="boxPrice">
 					<label style="font-weight: bold;">Fakta boks:</label>
@@ -145,11 +145,11 @@
 						<p class="text-danger"> @Model.ErrorFugtsparre	</p>
 
 					}
-				</fieldset>
+@* 				</fieldset> *@
 			</fieldset>
 
 			@*Murfolie   *@
-			<fieldset class="box">
+			@* <fieldset class="box"> *@
 				<legend>Vinklet fugtspærre  </legend>
 				<fieldset class="boxPrice">
 					<label style="font-weight: bold;">Fakta boks:</label>
@@ -192,7 +192,7 @@
 
 					}
 				</fieldset>
-			</fieldset>
+			@* </fieldset> *@
 		</fieldset>
 
 		@*Med binder ?   *@
@@ -385,7 +385,7 @@
 		@*Bakkemortel eller funktions mortel *@
 		<fieldset class="box">
 			<legend>Mørtel valg </legend>
-			<fieldset class="box">
+			@* <fieldset class="box"> *@
 				<legend>Bakke mørtel  </legend>
 				<fieldset class="boxPrice">
 					<label style="font-weight: bold;">Fakta boks:</label>
@@ -427,7 +427,7 @@
 						<input type="checkbox" asp-for="Choices.IsBakkeMortel" />
 					</div>
 				</fieldset>
-			</fieldset>
+			@* </fieldset> *@
 
 			<legend>Funktions mørtel </legend>
 			<fieldset class="boxPrice">
@@ -477,9 +477,9 @@
 					<input type="checkbox" asp-for="Choices.IsFunktionsMortel" />
 				</div>
 
-				@if (!string.IsNullOrEmpty(Model.ErrorSaalbaenk))
+				@if (!string.IsNullOrEmpty(Model.ErrorMortelType))
 				{
-					<P class="text-danger"> @Model.ErrorSaalbaenk</P>
+					<P class="text-danger"> @Model.ErrorMortelType</P>
 				}
 			</fieldset>
 		</fieldset>

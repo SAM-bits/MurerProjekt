@@ -35,14 +35,14 @@ namespace MurerProjektWeb.Pages.Project
         {
             int? test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return test;
+            return personId;
         }
 
         public int? ProjectId()
         {
             int? test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectId");
-            return test;
+            return ProjectId;
         }
 
         #endregion PersonId and ProjectId From Session
@@ -166,7 +166,7 @@ namespace MurerProjektWeb.Pages.Project
 
             #endregion Murpap eller murfolie ?
 
-            #region
+            #region typehuse sektion 
 
             int typeHus = 0;
             if (Choices.IsParcelHus == true)
@@ -196,7 +196,7 @@ namespace MurerProjektWeb.Pages.Project
 
             Console.WriteLine(Choices.IsMurpap);
             Console.WriteLine(Choices.IsMurfolie);
-            #region
+            #region løberforbandt sektion 
 
             int loberforbandt = 0;
             if (Choices.IsKrydsforbandt.ToString() == "True")

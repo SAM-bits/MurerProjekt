@@ -2,4 +2,5 @@
   <Project Path="MurerProjekt/MurerProjekt.csproj" />
   <Project Path="MurerProjektWeb/MurerProjektWeb.csproj" />
   <Project Path="MurerTest/MurerTest.csproj" />
+  <Project Path="Xunit/Xunit.csproj" Id="6c2f6081-5937-445a-950e-7798b4622097" />
 </Solution>
