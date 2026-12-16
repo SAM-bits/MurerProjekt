@@ -18,12 +18,6 @@ namespace MurerProjektWeb.Pages
         }
 
         [BindProperty]
-        public string Name { get; set; }
-
-        [BindProperty]
-        public double NumberInput { get; set; }
-
-        [BindProperty]
         public ProjectHouse NewHouseProject { get; set; }
 
         [BindProperty]

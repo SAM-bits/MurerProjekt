@@ -18,7 +18,13 @@
 				<a class="navbar-brand me-2" asp-page="/Index">
 					MitHjem
 				</a>
-				<span> Velkommen tilbage , @Context.Session.GetString("FirstLastName") </span>
+				@if (string.IsNullOrEmpty(@Context.Session.GetString("FirstLastName")) == false)
+					{
+
+					<span> Velkommen tilbage , @Context.Session.GetString("FirstLastName") </span>
+
+					}
+
 				<div class="d-flex align-items-center gap-2" role="group" aria-label="Aktiviteter">
 
 					<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">

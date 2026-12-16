@@ -14,9 +14,31 @@ namespace MurerProjekt.Model
 
         public static void ConnectToDB()
         {
-            IConfigurationRoot config = new ConfigurationBuilder().AddUserSecrets(Assembly.GetExecutingAssembly(), optional: true).Build();
+            // min egen som fungere lokalt
 
-            string ConnectionString = config["SaifsConnectionString"];
+            //IConfigurationRoot config = new ConfigurationBuilder().AddUserSecrets(Assembly.GetExecutingAssembly(), optional: true).Build();
+
+            //string ConnectionString = config["SaifsConnectionString"];
+
+            //_sql = new SqlConnection(ConnectionString);
+            //_sql.Open();
+
+            // AI oprettet for at fungere i simply , da åbentbart fungere usersecret ikke med simply da den kun fungere lokalt.
+
+            IConfigurationRoot config = new ConfigurationBuilder()
+            .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+            .AddJsonFile("appsettings.json")
+            .AddJsonFile("appsettings.Production.json", optional: true)
+            .AddUserSecrets(Assembly.GetExecutingAssembly(), optional: true)
+            .Build();
+
+            string ConnectionString =
+                config.GetConnectionString("SaifsConnectionString");
+
+            if (string.IsNullOrEmpty(ConnectionString))
+            {
+                throw new Exception("ConnectionString blev ikke fundet.");
+            }
 
             _sql = new SqlConnection(ConnectionString);
             _sql.Open();
