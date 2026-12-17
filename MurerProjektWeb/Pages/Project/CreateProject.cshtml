@@ -59,158 +59,162 @@
 			<label style="font-weight: bold;"> Vinduer og døre	</label>
 			<br />
 			<br />
-			<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-
-				@for (int i = 0; i <= @Model.Choices.AmountOfWindows; ++i)
+			@if (Model.Choices.IsSkifer == true)
 				{
-					@switch (i)
+				<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+
+					@for (int i = 0; i <= @Model.Choices.AmountOfWindows; ++i)
 					{
+						@switch (i)
+						{
 
-						case 1:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (1)</label>
-								<input asp-for="NewHouseProject.WindowsLenght1" class="form-control" placeholder="mål i mm" />
-							</div>
+							case 1:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (1)</label>
+									<input asp-for="NewHouseProject.WindowsLenght1" class="form-control" placeholder="mål i mm" />
+								</div>
 
-							break;
+								break;
 
-						case 2:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (2)</label>
-								<input asp-for="NewHouseProject.WindowsLenght2" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 2:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (2)</label>
+									<input asp-for="NewHouseProject.WindowsLenght2" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 3:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (3)</label>
-								<input asp-for="NewHouseProject.WindowsLenght3" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 3:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (3)</label>
+									<input asp-for="NewHouseProject.WindowsLenght3" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 4:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (4)</label>
-								<input asp-for="NewHouseProject.WindowsLenght4" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 4:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (4)</label>
+									<input asp-for="NewHouseProject.WindowsLenght4" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 5:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (5)</label>
-								<input asp-for="NewHouseProject.WindowsLenght5" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 5:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (5)</label>
+									<input asp-for="NewHouseProject.WindowsLenght5" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 6:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (6)</label>
-								<input asp-for="NewHouseProject.WindowsLenght6" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 6:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (6)</label>
+									<input asp-for="NewHouseProject.WindowsLenght6" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 7:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (7)</label>
-								<input asp-for="NewHouseProject.WindowsLenght7" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 7:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (7)</label>
+									<input asp-for="NewHouseProject.WindowsLenght7" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 8:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (8)</label>
-								<input asp-for="NewHouseProject.WindowsLenght8" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 8:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (8)</label>
+									<input asp-for="NewHouseProject.WindowsLenght8" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 9:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (9)</label>
-								<input asp-for="NewHouseProject.WindowsLenght9" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 9:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (9)</label>
+									<input asp-for="NewHouseProject.WindowsLenght9" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 10:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (10)</label>
-								<input asp-for="NewHouseProject.WindowsLenght10" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 10:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (10)</label>
+									<input asp-for="NewHouseProject.WindowsLenght10" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 11:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (11)</label>
-								<input asp-for="NewHouseProject.WindowsLenght11" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 11:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (11)</label>
+									<input asp-for="NewHouseProject.WindowsLenght11" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 12:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (12)</label>
-								<input asp-for="NewHouseProject.WindowsLenght12" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 12:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (12)</label>
+									<input asp-for="NewHouseProject.WindowsLenght12" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 13:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (13)</label>
-								<input asp-for="NewHouseProject.WindowsLenght13" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 13:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (13)</label>
+									<input asp-for="NewHouseProject.WindowsLenght13" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 14:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (14)</label>
-								<input asp-for="NewHouseProject.WindowsLenght14" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 14:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (14)</label>
+									<input asp-for="NewHouseProject.WindowsLenght14" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 15:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (15)</label>
-								<input asp-for="NewHouseProject.WindowsLenght15" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 15:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (15)</label>
+									<input asp-for="NewHouseProject.WindowsLenght15" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 16:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (16)</label>
-								<input asp-for="NewHouseProject.WindowsLenght16" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 16:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (16)</label>
+									<input asp-for="NewHouseProject.WindowsLenght16" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 17:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (17)</label>
-								<input asp-for="NewHouseProject.WindowsLenght17" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 17:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (17)</label>
+									<input asp-for="NewHouseProject.WindowsLenght17" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 18:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (18)</label>
-								<input asp-for="NewHouseProject.WindowsLenght18" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 18:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (18)</label>
+									<input asp-for="NewHouseProject.WindowsLenght18" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 19:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (19)</label>
-								<input asp-for="NewHouseProject.WindowsLenght19" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 19:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (19)</label>
+									<input asp-for="NewHouseProject.WindowsLenght19" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
 
-						case 20:
-							<div class="mb-3">
-								<label for="Name">Vindues bredde (20)</label>
-								<input asp-for="NewHouseProject.WindowsLenght20" class="form-control" placeholder="mål i mm." />
-							</div>
-							break;
+							case 20:
+								<div class="mb-3">
+									<label for="Name">Vindues bredde (20)</label>
+									<input asp-for="NewHouseProject.WindowsLenght20" class="form-control" placeholder="mål i mm." />
+								</div>
+								break;
+
+						}
 
 					}
+				</div>
 
 				}
-			</div>
 
 			<div class="mb-3">
 				<label for="Name">Areal på vinduer</label>

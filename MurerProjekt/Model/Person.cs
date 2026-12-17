@@ -70,18 +70,15 @@ namespace MurerProjekt.Model
                     throw new ArgumentException("Navn skal være min. 2 bogstaver ");
                 }
 
-                foreach (char name in value)
+                foreach (char name in value.Trim())
                 {
-                    if (char.IsLetter(name) == false)
+                    if (char.IsLetter(name) == false && name != '-')
                     {
-                        if (!value.Contains('-'))
-                        {
-                            throw new ArgumentException("Navn må kun indeholde bogstaver og bindstreg (-) ");
-                        }
+                        throw new ArgumentException("Navn må kun indeholde bogstaver og bindstreg (-) ");
                     }
                 }
 
-                _firstName = value;
+                _firstName = value.Trim();
             }
         }
 
@@ -95,14 +92,11 @@ namespace MurerProjekt.Model
                     throw new ArgumentException("Navn skal være min. 2 bogstaver ");
                 }
 
-                foreach (char name in value)
+                foreach (char name in value.Trim())
                 {
-                    if (char.IsLetter(name) == false)
+                    if (char.IsLetter(name) == false && name != '-')
                     {
-                        if (!value.Contains('-'))
-                        {
-                            throw new ArgumentException("Navn må kun indeholde bogstaver og bindstreg (-) ");
-                        }
+                        throw new ArgumentException("Navn må kun indeholde bogstaver og bindstreg (-) ");
                     }
                 }
                 _lastName = value;
@@ -210,6 +204,8 @@ namespace MurerProjekt.Model
                 bool hasSymbol = false;
                 bool hasLetter = false;
                 bool hasNumber = false;
+                bool isUpper = false;
+                bool isLower = false;
                 if (string.IsNullOrWhiteSpace(value) || value.Trim().Length < 8)
                 {
                     throw new ArgumentException("kodet skal indeholde min. 8 tegn består af bogstaver , cifre og symbol.");
@@ -229,6 +225,14 @@ namespace MurerProjekt.Model
                     {
                         hasNumber = true;
                     }
+                    if (char.IsUpper(pass))
+                    {
+                        isUpper = true;
+                    }
+                    if (char.IsLower(pass))
+                    {
+                        isLower = true;
+                    }
                 }
 
                 if (hasSymbol == false)
@@ -242,6 +246,14 @@ namespace MurerProjekt.Model
                 if (hasNumber == false)
                 {
                     throw new ArgumentException("koden mangler tal , prøv igen. ");
+                }
+                if (isUpper == false)
+                {
+                    throw new ArgumentException("koden skal indeholde stor bogstaver, prøv igen. ");
+                }
+                if (isLower == false)
+                {
+                    throw new ArgumentException("koden skal indeholde små bogstaver, prøv igen. ");
                 }
                 _userPassword = value;
             }

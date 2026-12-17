@@ -183,8 +183,8 @@ namespace MurerProjektWeb.Pages.Project
         public int? ProjectChoiseId()
         {
             int? test = 1;
-            int? ProjectId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
-            return ProjectId;
+            int? ProjectChoiceId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
+            return ProjectChoiceId;
         }
 
         /// <summary>

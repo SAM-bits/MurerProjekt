@@ -14,18 +14,40 @@ namespace Xunit
             MaterialsRepo materialsCreater = new();
             AdditionRepo getPrice = new();
 
-
-
-            //Arrange 
+            //Arrange
             AmountService amount = new(materialsCreater, test, getPrice);
             test.HouseOverAllM2 = 150;
 
             //Act
-             double result = amount.AmountOfBrickByM2(test);
+            double result = amount.AmountOfBrickByM2(test);
 
             //Assert
             Assert.Equal(9900, result);
+        }
 
+        [Theory]
+        [InlineData("saif123")]
+        [InlineData("saif!")]
+        [InlineData("S")]
+        [InlineData("    ")]
+        [InlineData("Anne Marie")]
+        public void PersonCreater(string name)
+        {
+            //Arrange
+            Person person = new();
+
+            //Act
+            try
+            {
+                person.FirstName = name;
+            }
+            catch (ArgumentException)
+            {
+                //Assert
+                return;
+            }
+
+            Assert.Fail("Fejl opstaået");
         }
     }
 }

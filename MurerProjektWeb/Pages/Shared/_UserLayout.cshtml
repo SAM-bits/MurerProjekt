@@ -16,22 +16,25 @@
 		<nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
 			<div class="container d-flex align-items-center">
 				<a class="navbar-brand me-2" asp-page="/Index">
-					MitHjem
+
+					<img src="~/picture/mithjem hvid.png" alt="logo" width="150"
+						 height="50" />
 				</a>
 				@if (string.IsNullOrEmpty(@Context.Session.GetString("FirstLastName")) == false)
-					{
+				{
 
-					<span> Velkommen tilbage , @Context.Session.GetString("FirstLastName") </span>
+					<span> Velkommen  @Context.Session.GetString("FirstLastName") </span>
 
-					}
+				}
 
 				<div class="d-flex align-items-center gap-2" role="group" aria-label="Aktiviteter">
 
-					<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
-						Opret et projekt.
-					</a>
 					<a asp-page="/User/ShowProjects" class="btn btn-secondary">
-						Vis projekter.
+						Vis projekter
+					</a>
+
+					<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
+						Opret projekt
 					</a>
 				</div>
 			</div>

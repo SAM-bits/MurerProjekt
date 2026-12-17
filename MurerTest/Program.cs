@@ -15,6 +15,26 @@ AmountService service = new(materialsCreater, test, getPrice);
 List<Materials> listeBack = new();
 ReadAllRepo readAll = new();
 
+Person person1 = new();
+PersonRepo person = new PersonRepo();
+
+person1.IsAdmin = 0;
+person1.IsEmployee = 1;
+person1.FirstName = "Noora ";
+person1.LastName = "Madie ";
+person1.Email = "Noora@gmail.com";
+person1.PhoneNumber = "+52177699";
+person1.Address = "Majengen 12";
+person1.CityName = "Solrød Strand";
+person1.PostCode = 2680;
+person1.DateOfBirth = new DateOnly(2019, 10, 22);
+person1.UserName = "NooraMadie";
+person1.UserPassword = "ASDASDASDa@1";
+person1.UserPasswordConfirm = "ASDASDASDa@1";
+
+Console.WriteLine(person1);
+//Console.WriteLine(testPerson);
+
 //readAll.ReadPickMaterials(1);
 
 //double total = 0;

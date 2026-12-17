@@ -3,42 +3,55 @@
 @{
 	ViewData["Title"] = "Home page";
 
-	Layout ="_UserLayout";
+	Layout = "_Layout";
 
 }
 
-<div class="text-center">
-	<h1 class="display-4">Welcome</h1>
-	<p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
+
+	@* Info til bruger *@
+	<div class="text-center">
+		<h1 class="display-4">Velkommen til MitHjem</h1>
+	</div>
+
+	<body style="background-color: white;">
+
+		<div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
+
+			<img src="~/picture/mithjem hvid.png" alt="Logo" width="1500"
+				 height="750" />
+		</div>
+	</body>
 </div>
+
+@* Test sektion *@
+
+@*
 
 <div class="btn-group-custom" role="group" aria-label="Aktiviteter">
-</a>
-<a asp-page="/Project/ProjectOverview" class="btn btn-secondary">
-	Vis Alt valgte
-</a>
-<a asp-page="/Project/CreateProject" class="btn btn-secondary">
-	Opret projekt
-</a>
-<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
-	Valgmuligheder
-</a>
-<a asp-page="/Project/MaterialsOptions" class="btn btn-secondary">
-	MaterialsOptions
-</a>
-<a asp-page="CreateUser" class="btn btn-secondary">
-	Opret Konto
-</a>
-<a asp-page="LogIn" class="btn btn-secondary">
-	Login
-</a>
+
+	<a asp-page="/Project/ProjectOverview" class="btn btn-secondary">
+		Vis Alt valgte
+	</a>
+	<a asp-page="/Project/CreateProject" class="btn btn-secondary">
+		Opret projekt
+	</a>
+	<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
+		Valgmuligheder
+	</a>
+	<a asp-page="/Project/MaterialsOptions" class="btn btn-secondary">
+		MaterialsOptions
+	</a>
+	<a asp-page="CreateUser" class="btn btn-secondary">
+		Opret Konto
+	</a>
+	<a asp-page="LogIn" class="btn btn-secondary">
+		Login
+	</a>
 </div>
 
 <br />
 <br />
 <br />
-<<<<<<< HEAD
-=======
 
-<p> Test med sletning  </p>
->>>>>>> 24fa9b4f099d2343241957c096df6ac7b17a4760
+*@

@@ -7,17 +7,18 @@
 	<div style="border: 1px solid #ccc; padding: 25px; margin-bottom: 15px;">
 
 		<form method="post" asp-page-handler="CreatePerson">
-			<div class="mb-3">
+			@* 			<div class="mb-3">
 				<label for="Name">Er Admin  </label>
 				<input asp-for="CreatePerson.IsAdmin" class="form-control" placeholder="Indtast en kode hvis du er amdin." />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Er Du en ansat? </label>
 				<input asp-for="CreatePerson.IsEmployee" class="form-control" placeholder="Indtast en kode hvis du er en ansat" />
-			</div>
+			</div> *@
+
 			<div class="mb-3">
 				<label for="Name">Fornavn </label>
-				<input asp-for="CreatePerson.FirstName" class="form-control" placeholder="eks. Ali eller Jesper" />
+				<input asp-for="CreatePerson.FirstName" class="form-control" placeholder="eks. Hamza eller Jesper " />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Eternavn </label>
@@ -33,7 +34,7 @@
 			</div>
 			<div class="mb-3">
 				<label for="Name">Adresse </label>
-				<input asp-for="CreatePerson.Address" class="form-control" placeholder="eks. vejnavn 12b" />
+				<input asp-for="CreatePerson.Address" class="form-control" placeholder="Vejnavn 12b" />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Bynavn </label>
@@ -41,11 +42,11 @@
 			</div>
 			<div class="mb-3">
 				<label for="Name">Postnummer </label>
-				<input asp-for="CreatePerson.PostCode" class="form-control" placeholder="4 cifre'4600'" />
+				<input asp-for="CreatePerson.PostCode" class="form-control" placeholder="eks. 4600" />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Fødseldags dato  </label>
-				<input asp-for="CreatePerson.PostCode" class="form-control" type="date" placeholder="" />
+				<input asp-for="CreatePerson.DateOfBirth" class="form-control" type="date" placeholder="" />
 			</div>
 			<div class="mb-3">
 				<label for="Name">Brugernavn</label>
@@ -55,8 +56,9 @@
 				<label for="Name">Kodeordet</label>
 				<input asp-for="CreatePerson.UserPassword" class="form-control" placeholder="12345678!A" />
 				<li>Mindst 8 tegn</li>
-				<li>Mindst 1 specialtegn (!" #¤%&)</li>
-				<li>Mindst 1 stort bogstav</li>
+				<li>Mindst 1 specialtegn (!"#¤%&)</li>
+				<li>Mindst et stort bogstav</li>
+				<li>Mindst et lille bogstav</li>
 			</div>
 			<div class="mb-3">
 				<label for="Name">Gentage kodetordet</label>
@@ -66,6 +68,12 @@
 			<button type="submit" class="btn btn-secondary">
 				Opret
 			</button>
+
+			@if (!string.IsNullOrEmpty(Model.Message))
+			{
+				<p class="text-danger"> @Model.Message	</p>
+
+			}
 		</form>
 	</div>
 </div>

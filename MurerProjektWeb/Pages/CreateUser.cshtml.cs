@@ -19,11 +19,26 @@ namespace MurerProjektWeb.Pages
         [BindProperty]
         public Person CreatePerson { get; set; }
 
+        public string Message { get; set; }
+
         public IActionResult OnPostCreatePerson()
         {
-            _person.CreatePerson(CreatePerson);
+            //// actuel
+            //_person.CreatePerson(CreatePerson);
 
-            return RedirectToPage("/LogIn");
+            //return RedirectToPage("/LogIn");
+
+            try
+            {
+                _person.CreatePerson(CreatePerson);
+
+                return RedirectToPage("/LogIn");
+            }
+            catch (ArgumentException ex)
+            {
+                Message = ex.Message;
+                return Page();
+            }
         }
 
         public void OnGet()

@@ -69,7 +69,7 @@
 
 				<img src="~/Picture/hustype.png"
 					 class="thumbnail"
-					 onclick="showImage(this.src)"
+				@* 					 onclick="showImage(this.src)" *@
 					 alt="Hulfuge">
 
 				<br />
@@ -99,99 +99,103 @@
 		@*Murpap    *@
 		<fieldset class="box">
 
-@* 			<fieldset class="box"> *@
-				<legend>Skrå fugtspærre </legend>
-				<fieldset class="boxPrice">
-					<label style="font-weight: bold;">Fakta boks:</label>
-					<p>
-						Den korrekte udførelsesmetode er at anvende murpap kombineret med skråhjørner. Denne løsning kræver cirka 2 ekstra arbejdsdage at udføre korrekt, og der vil derfor blive beregnet et ekstra tillæg for arbejdet.
+			@* 			<fieldset class="box"> *@
+			<legend>Fugtspærre type (vælg 1 af 2 muligheder) </legend>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks: Skrå fugtspærre</label>
+				<br />
+				<br />
+				<p>
+					Den korrekte udførelsesmetode er at anvende murpap kombineret med skråhjørner. Denne løsning kræver cirka 2 ekstra arbejdsdage at udføre korrekt, og der vil derfor blive beregnet et ekstra tillæg for arbejdet.
 
-						Alternativt kan du vælge den nuværende udførelsesmetode med murfolie, som udføres uden ekstra tillæg.
-					</p>
+					Alternativt kan du vælge den nuværende udførelsesmetode med murfolie, som udføres uden ekstra tillæg.
+				</p>
 
-					<h5>Fordele</h5>
-					<ul>
-						<li>Vandet ledes effektivt direkte ud gennem de lagte studsventiler. </li>
-						<li>Isoleringens bund holdes tør, da vandet ikke ophobes i konstruktionen.</li>
-						<li>Minimerer risikoen for vandskader og vandindtrængning i hulmuren</li>
-						<li>Metoden har været anvendt gennem årtier og er en gennemprøvet løsning med dokumenteret praktisk anvendelse. .</li>
-					</ul>
+				<h5>Fordele</h5>
+				<ul>
+					<li>Vandet ledes effektivt direkte ud gennem de lagte studsventiler. </li>
+					<li>Isoleringens bund holdes tør, da vandet ikke ophobes i konstruktionen.</li>
+					<li>Minimerer risikoen for vandskader og vandindtrængning i hulmuren</li>
+					<li>Metoden har været anvendt gennem årtier og er en gennemprøvet løsning med dokumenteret praktisk anvendelse. .</li>
+				</ul>
 
-					<h5>Ulemper</h5>
-					<ul>
-						<li>Ingen væsentlige ulemper, bortset fra at udførelsen tager lidt længere tid. Den ekstra arbejdstid er dog godt givet ud i forhold til løsningens kvalitet og holdbarhed</li>
-					</ul>
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Ingen væsentlige ulemper, bortset fra at udførelsen tager lidt længere tid. Den ekstra arbejdstid er dog godt givet ud i forhold til løsningens kvalitet og holdbarhed</li>
+				</ul>
 
-					<strong>Obs! en lille Ekstra tillæg kan forekomme ved flueben. </strong>
-					<br />
-					<br />
+				<strong>Obs! en lille Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
 
-					<img src="~/Picture/skraapap.png"
-						 class="thumbnail"
-						 onclick="showImage(this.src)"
-						 alt="Hulfuge">
+				<img src="~/Picture/skraapap.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
 
-					<br />
-					<br />
+				<br />
+				<br />
 
-					<div class="mb-3">
+				<div class="mb-3">
 
-						<label>Skal husets udførses med skrå løsning?</label>
-						<input type="checkbox" asp-for="Choices.IsMurpap" />
-					</div>
+					<label>Skal husets udførses med skrå løsning?</label>
+					<input type="checkbox" asp-for="Choices.IsMurpap" />
+				</div>
 
-					@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
-					{
-						<p class="text-danger"> @Model.ErrorFugtsparre	</p>
+				@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
+				{
+					<p class="text-danger"> @Model.ErrorFugtsparre	</p>
 
-					}
-@* 				</fieldset> *@
+				}
+				@* 				</fieldset> *@
 			</fieldset>
 
 			@*Murfolie   *@
 			@* <fieldset class="box"> *@
-				<legend>Vinklet fugtspærre  </legend>
-				<fieldset class="boxPrice">
-					<label style="font-weight: bold;">Fakta boks:</label>
-					<p>
-						Murfolie anvendes af mange byggefirmaer, da det er en hurtigere og nemmere løsning, som effektiviserer arbejdsprocessen.
-						Det er dog uklart, om denne metode er godkendt i henhold til Murbogen. Hvis man ønsker at følge Murbogens anbefalinger, anbefales det derfor at anvende murpapmetoden med skråhjørner, som er den traditionelle udførelsesmetode.
-					</p>
 
-					<h5>Fordele</h5>
-					<ul>
-						<li>Hurtig udførelse, lave materialeomkostninger og nem håndtering under arbejdet.  </li>
-					</ul>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks: Vinklet fugtspærre</label>
+				<br />
+				<br />
+				<p>
+					Murfolie anvendes af mange byggefirmaer, da det er en hurtigere og nemmere løsning, som effektiviserer arbejdsprocessen.
+					Det er dog uklart, om denne metode er godkendt i henhold til Murbogen. Hvis man ønsker at følge Murbogens anbefalinger, anbefales det derfor at anvende murpapmetoden med skråhjørner, som er den traditionelle udførelsesmetode.
+				</p>
 
-					<h5>Ulemper</h5>
-					<ul>
-						<li>Vandet kan blive stående i hulmuren, indtil det gradvist fordamper.</li>
-						<li>Bunden af isoleringen kan blive gennemvåd, hvilket kan medføre en væsentlig forringelse af isoleringsevnen.</li>
-						<li>Flere nyere huse, hvor denne metode er anvendt, har oplevet problemer med fugtskader i murværket. Det er dog uvist, om skaderne direkte skyldes metoden.</li>
-						<li>Selv et enkelt lille hul eller utilstrækkelig påføring af tjære kan medføre, at vand trænger ind i hulrummet og løber videre ned i fundamentet.</li>
-					</ul>
+				<h5>Fordele</h5>
+				<ul>
+					<li>Hurtig udførelse, lave materialeomkostninger og nem håndtering under arbejdet.  </li>
+				</ul>
 
-					<br />
-					<img src="~/Picture/murfolie.png"
-						 class="thumbnail"
-						 onclick="showImage(this.src)"
-						 alt="Hulfuge">
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Vandet kan blive stående i hulmuren, indtil det gradvist fordamper.</li>
+					<li>Bunden af isoleringen kan blive gennemvåd, hvilket kan medføre en væsentlig forringelse af isoleringsevnen.</li>
+					<li>Flere nyere huse, hvor denne metode er anvendt, har oplevet problemer med fugtskader i murværket. Det er dog uvist, om skaderne direkte skyldes metoden.</li>
+					<li>Selv et enkelt lille hul eller utilstrækkelig påføring af tjære kan medføre, at vand trænger ind i hulrummet og løber videre ned i fundamentet.</li>
+				</ul>
 
-					<br />
-					<br />
+				<br />
+				<img src="~/Picture/murfolie.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
 
-					<div class="mb-3">
+				<br />
+				<br />
 
-						<label>Skal husets udførses med vinklet fugtspærre ? </label>
-						<input type="checkbox" asp-for="Choices.IsMurfolie" />
-					</div>
+				<div class="mb-3">
 
-					@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
-					{
-						<p class="text-danger"> @Model.ErrorFugtsparre	</p>
+					<label>Skal husets udførses med vinklet fugtspærre ? </label>
+					<input type="checkbox" asp-for="Choices.IsMurfolie" />
+				</div>
 
-					}
-				</fieldset>
+				@if (!string.IsNullOrEmpty(Model.ErrorFugtsparre))
+				{
+					<p class="text-danger"> @Model.ErrorFugtsparre	</p>
+
+				}
+			</fieldset>
 			@* </fieldset> *@
 		</fieldset>
 
@@ -200,6 +204,8 @@
 			<legend>Binder </legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
+				<br />
+				<br />
 
 				<p>
 					Binder anvendes til at forbinde bagmuren og formuren, så de to murdele stabiliserer hinanden og fungerer som en samlet konstruktion.
@@ -231,9 +237,11 @@
 
 		@*Forbandt  ?   *@
 		<fieldset class="box">
-			<legend>Forbandt  </legend>
+			<legend>Forbandt (vælg 1 af 7 muligheder) </legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
+				<br />
+				<br />
 				<p>
 					Løberforbandtet har primært en æstetisk funktion og har ingen væsentlig betydning for murværkets stabilitet. Her kan du/i vælge mellem flere forskellige typer løberforbandt, alt efter hvilket udtryk I ønsker til jeres murværk.
 
@@ -301,7 +309,7 @@
 
 		@* fugning type ? *@
 		<fieldset class="box">
-			<legend>Fugning type </legend>
+			<legend>Fugning type (vælg 1 af 9 muligheder) </legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
 
@@ -384,63 +392,59 @@
 
 		@*Bakkemortel eller funktions mortel *@
 		<fieldset class="box">
-			<legend>Mørtel valg </legend>
+			<legend>Mørteltype (vælg 1 af 2 muligheder) </legend>
 			@* <fieldset class="box"> *@
-				<legend>Bakke mørtel  </legend>
-				<fieldset class="boxPrice">
-					<label style="font-weight: bold;">Fakta boks:</label>
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks: Bakke mørtel</label>
+				<br />
+				<br />
 
-					<p>
-						Bakkemørtel er en mørteltype, der typisk består af sand og kalk. Den har været anvendt i årtier og bruges stadig den dag i dag til almindeligt murerarbejde.
-						Bakkemørtel er kendt for sin gode bearbejdelighed og anvendes blandt andet til opmuring og fugning af murværk.
-					</p>
+				<p>
+					Bakkemørtel er en mørteltype, der typisk består af sand og kalk. Den har været anvendt i årtier og bruges stadig den dag i dag til almindeligt murerarbejde.
+					Bakkemørtel er kendt for sin gode bearbejdelighed og anvendes blandt andet til opmuring og fugning af murværk.
+				</p>
 
-					<h5>Fordele</h5>
-					<ul>
-						<li>Har en god bearbejdelighed og er nem at arbejde med.</li>
-						<li>Giver god vedhæftning til mursten.</li>
-						<li>Er velegnet til almindeligt murerarbejde.</li>
-						<li>Har været anvendt i årtier og er en gennemprøvet løsning.</li>
-					</ul>
+				<h5>Fordele</h5>
+				<ul>
+					<li>Har en god bearbejdelighed og er nem at arbejde med.</li>
+					<li>Giver god vedhæftning til mursten.</li>
+					<li>Er velegnet til almindeligt murerarbejde.</li>
+					<li>Har været anvendt i årtier og er en gennemprøvet løsning.</li>
+				</ul>
 
-					<h5>Ulemper</h5>
-					<ul>
-						<li>Har typisk en lavere trykstyrke end stærkere cementholdige mørtler(Perfket til typehuse).</li>
-						<li>Kan have længere hærdetid afhængigt af blandingen.(Anbefales at mure i +5/10 grader)</li>
-						<li>Er ikke egnet til alle konstruktioner med høje styrkekrav.</li>
-					</ul>
+				<h5>Ulemper</h5>
+				<ul>
+					<li>Har typisk en lavere trykstyrke end stærkere cementholdige mørtler(Perfket til typehuse).</li>
+					<li>Kan have længere hærdetid afhængigt af blandingen.(Anbefales at mure i +5/10 grader)</li>
+					<li>Er ikke egnet til alle konstruktioner med høje styrkekrav.</li>
+				</ul>
 
-					<strong>Obs! en lille Ekstra tillæg kan forekomme ved flueben. </strong>
-					<br />
-					<br />
+				<strong>Obs! en lille Ekstra tillæg kan forekomme ved flueben. </strong>
+				<br />
+				<br />
 
-					<img src="~/Picture/Bakkemortel.png"
-						 class="thumbnail"
-						 onclick="showImage(this.src)"
-						 alt="Hulfuge">
-					<img />
-					<br />
-					<br />
-					<div class="mb-3">
+				<img src="~/Picture/Bakkemortel.png"
+					 class="thumbnail"
+					 onclick="showImage(this.src)"
+					 alt="Hulfuge">
+				<img />
+				<br />
+				<br />
+				<div class="mb-3">
 
-						<label>Skal huset opmures med Bakkesmørtel? </label>
-						<input type="checkbox" asp-for="Choices.IsBakkeMortel" />
-					</div>
-				</fieldset>
+					<label>Skal huset opmures med bakkemørtel? </label>
+					<input type="checkbox" asp-for="Choices.IsBakkeMortel" />
+				</div>
+			</fieldset>
 			@* </fieldset> *@
 
-			<legend>Funktions mørtel </legend>
 			<fieldset class="boxPrice">
 
-				<label style="font-weight: bold;">Fakta boks:</label>
-
+				<label style="font-weight: bold;">Fakta boks: Funktions mørtel</label>
+				<br />
+				<br />
 				<p>
-					i min efaring som murer vil jeg fravælge i hvert tid at bruge funktionsmørtel , medmindre man ønsker mørke fuger eller andre fugefarve en grå .
-				</p>
-				<p>
-					Rulleskifte er derfor et godt valg for kunden, der ønsker
-					en traditionel og harmonisk løsning, hvor afslutningen
-					bliver en naturlig del af murværket.
+					Jeg vil som udgangspunkt fravælge funktionsmørtel, medmindre man ønsker mørke fuger eller andre fugefarver end grå. Funktionsmørtel er desuden særligt relevant til byggeri, hvor der stilles større krav til mørtelens styrke og egenskaber.
 				</p>
 
 				<h5>Fordele</h5>
@@ -490,7 +494,7 @@
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
 
-				<p>Et hus med udhæng beskytter facaden mod regn og sne, reducerer risikoen for fugtskader og giver samtidig skygge omkring vinduer og døre..</p>
+				<p>Et hus med udhæng beskytter facaden mod regn og sne, reducerer risikoen for fugtskader og giver samtidig skygge omkring vinduer og døre, er huset designet med et udhæng?</p>
 
 				<img src="~/Picture/udhaeng.png"
 					 class="thumbnail"
@@ -509,7 +513,7 @@
 
 		@* med gavle ? *@
 		<fieldset class="box">
-			<legend>Gavltillæg </legend>
+			<legend>Gavle </legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
 
@@ -531,11 +535,13 @@
 			</fieldset>
 		</fieldset>
 
-		@* KingSpan ? *@
 		<fieldset class="box">
-			<legend>KingSpan </legend>
+		@* KingSpan ? *@
+
+			<legend>Isolerings type (vælg 1 af 2 muligheder
+				) </legend>
 			<fieldset class="boxPrice">
-				<label style="font-weight: bold;">Fakta boks:</label>
+				<label style="font-weight: bold;">Fakta boks: Kingspan</label>
 				<br />
 				<br />
 				<p>
@@ -592,14 +598,13 @@
 					<input type="checkbox" asp-for="Choices.IsKingSpan" />
 				</div>
 			</fieldset>
-		</fieldset>
 
 		@* glasuld ? *@
-		<fieldset class="box">
-			<legend>Glasuld isolering </legend>
-			<fieldset class="boxPrice">
-				<label style="font-weight: bold;">Fakta boks:</label>
 
+			<fieldset class="boxPrice">
+				<label style="font-weight: bold;">Fakta boks: Glasuld isolering</label>
+				<br />
+				<br />
 				<p>
 					<strong>Fordele:</strong><br>
 					- God varmeisolering.<br>
@@ -629,7 +634,6 @@
 				</div>
 			</fieldset>
 		</fieldset>
-
 		@* vindues sektion  *@
 		<fieldset class="box">
 			<legend>Falsisolering med fugning </legend>
@@ -660,10 +664,11 @@
 
 		@* Sålbænke *@
 		<fieldset class="box">
-			<legend>Skifer </legend>
+			<legend>Sålbænketype (vælg 1 af 2 muligheder) </legend>
 			<fieldset class="boxPrice">
-				<label style="font-weight: bold;">Fakta boks:</label>
-
+				<label style="font-weight: bold;">Fakta boks: skifer</label>
+				<br />
+				<br />
 				<p>
 					Da en sålbænk er et krav i byggeriet, er det op til kunden
 					selv at vælge, hvilket materiale og hvilken løsning der ønskes.
@@ -718,10 +723,10 @@
 				}
 			</fieldset>
 
-			<legend>Rulleskifte </legend>
 			<fieldset class="boxPrice">
-
-				<label style="font-weight: bold;">Fakta boks:</label>
+				<br />
+				<br />
+				<label style="font-weight: bold;">Fakta boks: Rulleskifte</label>
 
 				<p>
 					Rulleskifte er en traditionel løsning til afslutning under
@@ -775,7 +780,7 @@
 
 		@* er med gesims ? *@
 		<fieldset class="box">
-			<legend>Skal huset mures med gesims?  </legend>
+			<legend>Gesims </legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks:</label>
 

@@ -66,7 +66,7 @@ namespace MurerProjektWeb.Pages.User
         {
             int test = 7;
             int? personId = HttpContext.Session.GetInt32("LoggedId");
-            return test;
+            return personId;
         }
 
         /// <summary>
@@ -77,14 +77,14 @@ namespace MurerProjektWeb.Pages.User
         {
             int test = 1;
             int? ProjectId = HttpContext.Session.GetInt32("ProjectId");
-            return test;
+            return ProjectId;
         }
 
         public int? ProjectChoiseId()
         {
             int? test = 1;
-            int? ProjectId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
-            return test;
+            int? ProjectChoiceId = HttpContext.Session.GetInt32("ProjectHouseChoicesId");
+            return ProjectChoiceId;
         }
 
         /// <summary>
