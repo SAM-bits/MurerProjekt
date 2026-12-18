@@ -1666,11 +1666,21 @@ namespace MurerProjekt.Service
         /// <param name="amount"></param>
         public void GetAdditionOnAmount(ProjectHouseChoices choice, ProjectHouse amount)
         {
+            //bare en test til at sætte pris på , kan slettes da jeg gerne vil tilføje firmaer med deres egen tillægs priser også
+            double stenPris = 0;
+            double stenAntal = 0;
+            if (choice.IsBoksHus == true || choice.IsEtageHus == true || choice.IsParcelHus == true)
+            {
+                stenAntal = amount.HouseOverAllM2 * 66;
+                stenPris = stenAntal * _addition.ReadAdditionById(48);
+                AddAdditionOnAmount(amount.ProjectHouseId, 48, stenAntal, stenPris);
+            }
+
             Console.WriteLine("Du er i tillæg og antal methode ");
             Console.WriteLine("binder" + choice.HasBinder);
             double binderTotal = 0;
             double binderPrice = 0;
-            if (choice.HasBinder == false)
+            if (choice.HasBinder == true)
             {
                 binderTotal = amount.HouseOverAllM2 * 4;
                 binderPrice = binderTotal * _addition.ReadAdditionById(2);

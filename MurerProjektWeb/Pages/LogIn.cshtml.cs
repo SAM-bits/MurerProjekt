@@ -53,6 +53,12 @@ namespace MurerProjektWeb.Pages
             return RedirectToPage();
         }
 
+        public IActionResult OnPostLogOut()
+        {
+            HttpContext.Session.Remove("LoggedId");
+            return RedirectToPage("/Index");
+        }
+
         public void OnGet()
         {
         }

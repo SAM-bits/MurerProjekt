@@ -36,6 +36,11 @@
 					<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
 						Opret projekt
 					</a>
+					<form method="post" asp-page="/LogIn" asp-page-handler="LogOut">
+						<button type="submit" class="btn btn-secondary">
+							Log af
+						</button>
+					</form>
 				</div>
 			</div>
 		</nav>

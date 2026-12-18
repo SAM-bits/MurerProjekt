@@ -158,8 +158,17 @@ namespace MurerProjekt.Repository
         {
             DBConnector.ConnectToDB();
 
-            string sqlComm = @"delete from Murer.ProjectHouse
-                                where ProjectHouseId =@projectId";
+            string sqlComm = @"     DELETE FROM Murer.ProjectMaterialsPicked
+                                    WHERE ProjectHouseId = @projectId
+
+                                    DELETE FROM Murer.AdditionOnAmount
+                                    WHERE ProjectHouseId = @projectId
+
+                                    DELETE FROM Murer.AdditionRegister
+                                    WHERE ProjectHouseId = @projectId
+
+                                    DELETE FROM Murer.ProjectHouse
+                                    WHERE ProjectHouseId = @projectId";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
 

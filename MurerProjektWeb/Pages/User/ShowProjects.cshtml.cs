@@ -128,10 +128,11 @@ namespace MurerProjektWeb.Pages.User
             TotalPrice = ((decimal)MaterialPrice + AdditionPrice + AdditionAmountPrice);
         }
 
-        public void OnPostDeleteProject(int projektId)
+        public IActionResult OnPostDeleteProject(int projektId)
         {
             LoadChoices();
             _readAll.DeleteProject(projektId);
+            return RedirectToPage();
         }
 
         public void OnGet()

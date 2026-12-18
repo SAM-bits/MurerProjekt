@@ -45,7 +45,7 @@ namespace MurerProjekt.Model
         private double _windowsLenght19;
         private double _windowsLenght20;
 
-        #endregion
+        #endregion windows deminsions
         private double _amountSpidsOfGavl;
 
         private double _amountUdhaengGavl;

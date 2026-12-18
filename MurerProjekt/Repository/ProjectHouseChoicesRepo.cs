@@ -52,7 +52,9 @@ namespace MurerProjekt.Repository
                             IsParcelHus,
                             IsBoksHus,
                             IsEtageHus,
-                            HasBinder
+                            HasBinder,
+                            IsFilt,
+                            HasDoubleOverLigger
                              )
                         output inserted.ProjectHouseChoicesId
                         VALUES
@@ -95,7 +97,9 @@ namespace MurerProjekt.Repository
                             @IsParcelHus,
                             @IsBoksHus,
                             @IsEtageHus,
-                            @HasBinder
+                            @HasBinder,
+                            @IsFilt,
+                            @HasDoubleOverLigger
                         )";
 
             SqlCommand cmd = new(sqlComm, DBConnector.sqlConnection);
@@ -123,6 +127,8 @@ namespace MurerProjekt.Repository
             cmd.Parameters.AddWithValue("@IsBoksHus", choices.IsBoksHus);
             cmd.Parameters.AddWithValue("@IsEtageHus", choices.IsEtageHus);
             cmd.Parameters.AddWithValue("@HasBinder", choices.HasBinder);
+            cmd.Parameters.AddWithValue("@IsFilt", choices.IsFilt);
+            cmd.Parameters.AddWithValue("@HasDoubleOverLigger", choices.HasDoubleOverLigger);
 
             // Fugetyper
             cmd.Parameters.AddWithValue("@IsbrandteFuge", choices.IsbrandteFuge);

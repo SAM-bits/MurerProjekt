@@ -1,6 +1,8 @@
 ﻿@page
 @model MurerProjektWeb.Pages.Project.YesNoOptionsModel
+
 @{
+	Layout = "_UserLayout";
 }
 
 <div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
@@ -536,10 +538,12 @@
 		</fieldset>
 
 		<fieldset class="box">
-		@* KingSpan ? *@
+			@* KingSpan ? *@
 
-			<legend>Isolerings type (vælg 1 af 2 muligheder
-				) </legend>
+			<legend>
+				Isolerings type (vælg 1 af 2 muligheder
+				)
+			</legend>
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks: Kingspan</label>
 				<br />
@@ -599,7 +603,7 @@
 				</div>
 			</fieldset>
 
-		@* glasuld ? *@
+			@* glasuld ? *@
 
 			<fieldset class="boxPrice">
 				<label style="font-weight: bold;">Fakta boks: Glasuld isolering</label>

@@ -2,8 +2,8 @@
 @using MurerProjekt.Model
 @model MurerProjektWeb.Pages.Project.MaterialsOptionsModel
 @{
+	Layout = "_UserLayout";
 }
-
 <div class="btn-group-custom-center" role="group" aria-label="Aktiviteter">
 
 	<fieldset class="box">
@@ -44,7 +44,7 @@
 							<button type="submit" class="btn btn-secondary">
 								Se pris
 							</button>
-							<div class="mb-3 col-10">
+								<div class="mb-3 col-10">
 								<br />
 								<label>pris for valgte mursten </label>
 								<p style="font-weight: bold; ">@Model.BrickPrice -,Kr</p>
@@ -59,9 +59,12 @@
 							<form method="post" asp-page-handler="BrickConfirm">
 								<input type="hidden" asp-for="BrickAmount" />
 								<input type="hidden" asp-for="BrickMaterialId" />
-								<button type="submit" class="btn btn-secondary">
-									Gem!
-								</button>
+								@if (Model.BrickPrice > 1)
+									{
+									<button type="submit" class="btn btn-secondary">
+										Gem!
+									</button>
+									}
 							</form>
 						</div>
 
@@ -118,9 +121,12 @@
 								<form method="post" asp-page-handler="BakkemortelConfirm">
 									<input type="hidden" asp-for="BakkeMortelAmount" />
 									<input type="hidden" asp-for="BakkeMortelId" />
-									<button type="submit" class="btn btn-secondary">
-										Gem!
-									</button>
+									@if (Model.BakkeMortelPrice > 0)
+										{
+										<button type="submit" class="btn btn-secondary">
+											Gem!
+										</button>
+										}
 								</form>
 							</div>
 
@@ -170,7 +176,10 @@
 								<form method="post" asp-page-handler="CementConfirm">
 									<input type="hidden" asp-for="CementAmount" />
 									<input type="hidden" asp-for="CementId" />
-									<button type="submit" class="btn btn-secondary"> Gem!  </button>
+									@if (Model.CementPrice > 0)
+										{
+										<button type="submit" class="btn btn-secondary"> Gem!  </button>
+										}
 								</form>
 							}
 						</div>
@@ -303,8 +312,7 @@
 							{
 								<div class="mb-3 col-20">
 									<br />
-									<label style="">Pris isolering </label>
-									<p style="font-weight: bold;">@Model.PriceOfGlasuldIso -,Kr</p>
+
 									<label>Glasuld isolering  </label>
 									<label style="">Antal stykker </label>
 									<p style="font-weight: bold;">@Model.AmountOfGlasuldIso pose(r)</p>
@@ -320,6 +328,12 @@
 									<button type="submit" class="btn btn-secondary">
 										Se pris!
 									</button>
+
+									<div class="mb-3 col-10">
+										<br />
+										<label>pris for valgte glasuld </label>
+										<p style="font-weight: bold; ">@Model.PriceOfGlasuldIso -,Kr</p>
+									</div>
 								</div>
 							}
 						</form>
@@ -369,6 +383,11 @@
 									<button type="submit" class="btn btn-secondary">
 										Se pris!
 									</button>
+									<div class="mb-3 col-10">
+										<br />
+										<label>pris for valgte kingspan </label>
+										<p style="font-weight: bold; ">@Model.PriceOfKingspan -,Kr</p>
+									</div>
 								</div>
 							}
 						</form>
@@ -404,8 +423,6 @@
 
 								<div class="mb-3 col-20">
 									<br />
-									<label style="">Pris for Filt </label>
-									<p style="font-weight: bold;">@Model.PriceOfFilt -,Kr</p>
 									<label>Glasuld isolering  </label>
 									<label style="">Antal Pose(r) </label>
 									<p style="font-weight: bold;">@Model.AmountOfFilt pose(r)</p>
@@ -422,6 +439,11 @@
 									<button type="submit" class="btn btn-secondary">
 										Se pris!
 									</button>
+									<div class="mb-3 col-10">
+										<br />
+										<label>pris for valgte filt </label>
+										<p style="font-weight: bold; ">@Model.PriceOfFilt -,Kr</p>
+									</div>
 								</div>
 
 							}
@@ -460,8 +482,6 @@
 
 							<div class="mb-3 col-20">
 								<br />
-								<label style="">Pris for Fugtspærre </label>
-								<p style="font-weight: bold;">@Model.PriceOfFugtsparre -,Kr</p>
 								<label style="">Antal rulle(r) </label>
 								<p style="font-weight: bold;">@Model.AmountOFFugtsparre rulle(r)</p>
 								<label>Fugtspærre  </label>
@@ -477,6 +497,11 @@
 								<button type="submit" class="btn btn-secondary">
 									Se pris!
 								</button>
+								<div class="mb-3 col-10">
+									<br />
+									<label>pris for valgte fugtspærre </label>
+									<p style="font-weight: bold; ">@Model.PriceOfFugtsparre -,Kr</p>
+								</div>
 							</div>
 
 						}
@@ -513,8 +538,6 @@
 
 							<div class="mb-3 col-20">
 								<br />
-								<label style="">Pris for tjære </label>
-								<p style="font-weight: bold;">@Model.PriceOfTjaerre300 -,Kr</p>
 								<label style="">Antal stykke(r) </label>
 								<p style="font-weight: bold;">@Model.TjaerreAmount300 </p>
 								<label>Tjære  </label>
@@ -530,6 +553,11 @@
 								<button type="submit" class="btn btn-secondary">
 									Se pris!
 								</button>
+								<div class="mb-3 col-10">
+									<br />
+									<label>pris for valgte tjærre </label>
+									<p style="font-weight: bold; ">@Model.PriceOfTjaerre300 -,Kr</p>
+								</div>
 							</div>
 						}
 					</form>
@@ -592,6 +620,11 @@
 								<button type="submit" class="btn btn-secondary">
 									Se pris!
 								</button>
+								<div class="mb-3 col-10">
+									<br />
+									<label>pris for valgte studsventil </label>
+									<p style="font-weight: bold; ">@Model.PriceOfStudsventil -,Kr</p>
+								</div>
 							</div>
 						}
 					</form>

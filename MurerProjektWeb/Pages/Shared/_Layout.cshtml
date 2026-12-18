@@ -25,15 +25,37 @@
 
 				}
 
-				<div class="d-flex align-items-center gap-2" role="group" aria-label="Aktiviteter">
+				@if (Context.Session.GetInt32("LoggedId") > 0)
+				{
+					<div class="d-flex align-items-center gap-2" role="group" aria-label="Aktiviteter">
 
-					<a asp-page="CreateUser" class="btn btn-secondary">
-						Opret Konto
-					</a>
-					<a asp-page="LogIn" class="btn btn-secondary">
-						Login
-					</a>
-				</div>
+						<a asp-page="/User/ShowProjects" class="btn btn-secondary">
+							Vis projekter
+						</a>
+
+						<a asp-page="/Project/YesNoOptions" class="btn btn-secondary">
+							Opret projekt
+						</a>
+
+						<form method="post" asp-page="/LogIn" asp-page-handler="LogOut">
+							<button type="submit" class="btn btn-secondary">
+								Log af
+							</button>
+						</form>
+					</div>
+
+				}
+				@if (Context.Session.GetInt32("LoggedId") == null || Context.Session.GetInt32("LoggedId") < 1)
+				{
+					<div class="d-flex align-items-center gap-2" role="group" aria-label="Aktiviteter">
+						<a asp-page="CreateUser" class="btn btn-secondary">
+							Opret Konto
+						</a>
+						<a asp-page="LogIn" class="btn btn-secondary">
+							Login
+						</a>
+					</div>
+				}
 			</div>
 		</nav>
 	</header>

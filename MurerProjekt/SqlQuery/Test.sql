@@ -16,10 +16,11 @@ select Murer.Addition.Price from Murer.Addition
 where AdditionId=17
 
 
+select * from Murer.ProjectHouseChoices where PersonId=7 and ProjectHouseChoicesId=21
 
 
-
-
+delete from Murer.ProjectHouse
+where ProjectHouseId =9
 
 
 select * from Murer.ProjectHouseChoices where PersonId=7 and ProjectHouseChoicesId=1
